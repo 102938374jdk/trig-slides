@@ -1,0 +1,182 @@
+
+<!-- ================= 單元 7 反三角與三角方程 ================= -->
+<section>
+<section class="cover" id="u7">
+  <div class="num">07</div>
+  <div class="ttl">反三角函數與三角方程式</div>
+  <div class="goal">學完你會：<br><b>① arcsin、arccos、arctan 的定義域、值域</b><br><b>② 反三角函數的常用性質</b><br><b>③ 解三角方程式（特解、一般解）與三角不等式</b></div>
+</section>
+
+<section>
+  <h2><span class="u">7-1</span>為什麼要「限制範圍」？</h2>
+  <div class="cols">
+    <div>
+      <p>問：「sin 值是 $\frac12$ 的角是多少？」</p>
+      <p class="fragment">答：30°、150°、390°、−210°…… <b>無限多個</b>！</p>
+      <p class="fragment">反函數需要「一個輸入 ↔ 一個輸出」，所以只挑出 sin 圖形中<b>一段遞增、值域又完整（−1 到 1）</b>的部分：</p>
+      <div class="box gold fragment">$y=\sin x$ 限制在 $\left[-\frac{\pi}{2},\frac{\pi}{2}\right]$ → 反函數 $y=\arcsin x$（也寫 $\sin^{-1}x$）</div>
+    </div>
+    <div>
+      <div class="warn fragment">$\sin^{-1}x$ 是反函數，<b>不是</b> $\dfrac{1}{\sin x}$！$\frac1{\sin x}$ 是 $\csc x$。</div>
+      <div class="why fragment">「$\arcsin\frac12$」唸作「sin 值為 ½ 的那個（主值）角」= $\frac{\pi}{6}$。arc 是「弧」：在單位圓上，弧長＝角（弧度）。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">7-2</span>三個反三角函數</h2>
+  <table style="margin:0 auto">
+    <tr><th></th><th>定義域</th><th>值域（主值）</th><th>意義</th></tr>
+    <tr><td class="s">$y=\arcsin x$</td><td>$[-1,1]$</td><td class="a">$\left[-\frac{\pi}{2},\frac{\pi}{2}\right]$</td><td>$\sin y=x$</td></tr>
+    <tr><td class="c">$y=\arccos x$</td><td>$[-1,1]$</td><td class="a">$[0,\pi]$</td><td>$\cos y=x$</td></tr>
+    <tr><td class="t">$y=\arctan x$</td><td>全體實數</td><td class="a">$\left(-\frac{\pi}{2},\frac{\pi}{2}\right)$</td><td>$\tan y=x$</td></tr>
+  </table>
+  <div class="tip fragment">值域對應單位圓：arcsin、arctan 落在<b>右半圓</b>（第一、四象限）；arccos 落在<b>上半圓</b>（第一、二象限）。</div>
+  <div class="cols fragment">
+    <div class="sol">$\arcsin\left(-\frac12\right)=-\frac{\pi}{6}$（不是 $\frac{7\pi}{6}$）</div>
+    <div class="sol">$\arccos\left(-\frac12\right)=\frac{2\pi}{3}$（不是 $-\frac{\pi}{3}$）</div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">7-3</span>互動：反函數＝對 y = x 鏡射</h2>
+  <div data-w="inverse"></div>
+</section>
+
+<section>
+  <h2><span class="u">7-4</span>反三角函數的性質</h2>
+  <div class="cols">
+    <div class="box">
+      <h3>互相抵消</h3>
+      <p>$\sin(\arcsin x)=x$（$-1\le x\le1$）</p>
+      <p>$\arcsin(\sin x)=x$　<b class="c">只在</b> $-\frac{\pi}{2}\le x\le\frac{\pi}{2}$</p>
+      <p class="sm m">例：$\arcsin(\sin\frac{5\pi}{6})=\arcsin\frac12=\frac{\pi}{6}\ne\frac{5\pi}{6}$</p>
+      <h3>負號</h3>
+      <p>$\arcsin(-x)=-\arcsin x$，$\arctan(-x)=-\arctan x$</p>
+      <p>$\arccos(-x)=\pi-\arccos x$</p>
+    </div>
+    <div class="box gold">
+      <h3>互餘</h3>
+      $$\arcsin x+\arccos x=\frac{\pi}{2}$$
+      $$\arctan x+\arctan\frac1x=\frac{\pi}{2}\ (x\gt0)$$
+      <h3>常用</h3>
+      <p>$\cos(\arcsin x)=\sqrt{1-x^2}$</p>
+      <p>$\sin(\arccos x)=\sqrt{1-x^2}$</p>
+      <p class="sm">（畫直角三角形最快！）</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">7-5</span>三角方程式：特解 → 一般解</h2>
+  <div class="cols">
+    <div>
+      <p>先找一個特解 α，再用週期與對稱性寫出全部解：</p>
+      <div class="box gold">
+        <p>$\sin x=\sin\alpha$ ⇔ $x=2n\pi+\alpha$ 或 $x=2n\pi+(\pi-\alpha)$<br><span class="sm">合併寫：$x=n\pi+(-1)^n\alpha$</span></p>
+        <p>$\cos x=\cos\alpha$ ⇔ $x=2n\pi\pm\alpha$</p>
+        <p>$\tan x=\tan\alpha$ ⇔ $x=n\pi+\alpha$</p>
+        <p class="sm">（n 為整數）</p>
+      </div>
+    </div>
+    <div>
+      <div class="why fragment">sin 對稱於 $x=\frac{\pi}{2}$：α 和 π − α 的 sin 一樣（單位圓上左右對稱的兩點高度相同）。<br>cos 對稱於 x 軸：α 和 −α 的 cos 一樣。<br>tan 週期 π，一個週期只有一解。</div>
+      <div class="tip fragment">解題四步：<br>① 化成只有一種函數（常用平方關係、倍角）<br>② 因式分解或換元解出 $\sin x=k$<br>③ |k| &gt; 1 的 sin、cos 要<b>捨去</b><br>④ 在題目範圍內列出所有解</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">7-6</span>互動：方程式＝曲線與水平線的交點</h2>
+  <div data-w="trigeq"></div>
+</section>
+
+<section>
+  <h2><span class="u">7-7</span>三角不等式</h2>
+  <div class="cols">
+    <div>
+      <div class="q"><span class="tag e">例題</span>解 $\sin x\gt\frac12$，$0\le x\lt2\pi$</div>
+      <div class="sol">
+        <span class="step fragment">先解等式 $\sin x=\frac12$：$x=\frac{\pi}{6},\frac{5\pi}{6}$</span>
+        <span class="step fragment">看圖（或單位圓）：在兩解之間，曲線在水平線<b>上方</b></span>
+        <span class="step fragment">答：<span class="ans">$\frac{\pi}{6}\lt x\lt\frac{5\pi}{6}$</span></span>
+      </div>
+    </div>
+    <div>
+      <div class="q"><span class="tag e">例題</span>解 $\cos x\le-\frac{\sqrt2}{2}$，$0\le x\lt2\pi$</div>
+      <div class="sol">
+        <span class="step fragment">等式解：$x=\frac{3\pi}{4},\frac{5\pi}{4}$</span>
+        <span class="step fragment">單位圓上 x 座標 ≤ $-\frac{\sqrt2}{2}$：左邊那一段弧</span>
+        <span class="step fragment">答：<span class="ans">$\frac{3\pi}{4}\le x\le\frac{5\pi}{4}$</span></span>
+      </div>
+    </div>
+  </div>
+  <div class="tip fragment">上一頁的互動圖把「關係」改成 &gt; 或 &lt;，綠色區域就是答案。</div>
+</section>
+
+<section>
+  <h2><span class="u">練習 7-1</span>求主值</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★☆☆</span><br>求 $\arcsin\left(-\frac12\right)$、$\arccos\left(-\frac{\sqrt3}{2}\right)$、$\arctan\sqrt3$、$\arctan(-1)$。</div>
+  <div class="sol">
+    <span class="step fragment">$\arcsin(-\frac12)=-\frac{\pi}{6}$（值域 $[-\frac\pi2,\frac\pi2]$）</span>
+    <span class="step fragment">$\arccos(-\frac{\sqrt3}{2})=\pi-\frac{\pi}{6}=\frac{5\pi}{6}$（值域 $[0,\pi]$）</span>
+    <span class="step fragment">$\arctan\sqrt3=\frac{\pi}{3}$；$\arctan(-1)=-\frac{\pi}{4}$</span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 7-2</span>畫三角形求值</h2>
+  <div class="q"><span class="tag f">分科題型</span><span class="lv">★★☆</span><br>求 (1) $\sin\left(\arccos\frac35\right)$　(2) $\tan\left(\arcsin\frac13\right)$　(3) $\sin(2\arctan3)$</div>
+  <div class="sol">
+    <span class="step fragment">(1) 令 $\theta=\arccos\frac35\in[0,\pi]$，sin 非負 ⇒ $\sin\theta=\frac45$</span>
+    <span class="step fragment">(2) $\theta=\arcsin\frac13$ 為銳角，對邊 1、斜邊 3、鄰邊 $2\sqrt2$ ⇒ $\tan\theta=\frac{1}{2\sqrt2}=\frac{\sqrt2}{4}$</span>
+    <span class="step fragment">(3) $\theta=\arctan3$，$\sin2\theta=\frac{2\tan\theta}{1+\tan^2\theta}=\frac{6}{10}=\frac35$</span>
+    <span class="step fragment">答：<span class="ans">$\frac45$；$\frac{\sqrt2}{4}$；$\frac35$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 7-3</span>兩個 arctan 相加</h2>
+  <div class="q"><span class="tag f">分科題型</span><span class="lv">★★☆</span><br>求 $\arctan\frac12+\arctan\frac13$。</div>
+  <div class="sol">
+    <span class="step fragment">令 $\alpha=\arctan\frac12,\ \beta=\arctan\frac13$，兩者都在 $(0,\frac{\pi}{4})$</span>
+    <span class="step fragment">$\tan(\alpha+\beta)=\dfrac{\frac12+\frac13}{1-\frac16}=\dfrac{5/6}{5/6}=1$</span>
+    <span class="step fragment">$0\lt\alpha+\beta\lt\frac{\pi}{2}$，所以 $\alpha+\beta=\frac{\pi}{4}$</span>
+    <span class="step fragment">答：<span class="ans">$\frac{\pi}{4}$</span></span>
+  </div>
+  <div class="warn fragment">一定要先確認 α + β 的範圍！tan 值為 1 的角還有 $\frac{5\pi}{4}$ 等。</div>
+</section>
+
+<section>
+  <h2><span class="u">練習 7-4</span>二次型三角方程</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>解 $2\sin^2x-3\sin x+1=0$，$0\le x\lt2\pi$。</div>
+  <div class="sol">
+    <span class="step fragment">因式分解：$(2\sin x-1)(\sin x-1)=0$</span>
+    <span class="step fragment">$\sin x=\frac12$ ⇒ $x=\frac{\pi}{6},\frac{5\pi}{6}$</span>
+    <span class="step fragment">$\sin x=1$ ⇒ $x=\frac{\pi}{2}$</span>
+    <span class="step fragment">答：<span class="ans">$x=\frac{\pi}{6},\ \frac{\pi}{2},\ \frac{5\pi}{6}$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 7-5</span>倍角型方程</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>解 $\cos2x=\cos x$，$0\le x\lt2\pi$。</div>
+  <div class="sol">
+    <span class="step fragment">$2\cos^2x-1=\cos x$ ⇒ $2\cos^2x-\cos x-1=0$ ⇒ $(2\cos x+1)(\cos x-1)=0$</span>
+    <span class="step fragment">$\cos x=1$ ⇒ $x=0$；$\cos x=-\frac12$ ⇒ $x=\frac{2\pi}{3},\frac{4\pi}{3}$</span>
+    <span class="step fragment">答：<span class="ans">$x=0,\ \frac{2\pi}{3},\ \frac{4\pi}{3}$</span></span>
+  </div>
+  <div class="tip fragment">另解：$\cos2x=\cos x$ ⇒ $2x=2n\pi\pm x$ ⇒ $x=2n\pi$ 或 $x=\frac{2n\pi}{3}$，結果一樣。</div>
+</section>
+
+<section>
+  <h2><span class="u">練習 7-6</span>一般解</h2>
+  <div class="q"><span class="tag f">分科題型</span><span class="lv">★★☆</span><br>寫出下列方程的一般解：(1) $\tan x=\sqrt3$　(2) $\sin x=\frac{\sqrt2}{2}$　(3) $\cos2x=\frac12$</div>
+  <div class="sol">
+    <span class="step fragment">(1) $x=n\pi+\frac{\pi}{3}$</span>
+    <span class="step fragment">(2) $x=n\pi+(-1)^n\frac{\pi}{4}$（即 $2n\pi+\frac\pi4$ 或 $2n\pi+\frac{3\pi}{4}$）</span>
+    <span class="step fragment">(3) $2x=2n\pi\pm\frac{\pi}{3}$ ⇒ $x=n\pi\pm\frac{\pi}{6}$</span>
+    <span class="step fragment">（以上 n 為整數）</span>
+  </div>
+</section>
+</section>

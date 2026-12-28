@@ -1,0 +1,140 @@
+
+<!-- ================= 單元 8 極式與棣美弗 ================= -->
+<section>
+<section class="cover" id="u8">
+  <div class="num">08</div>
+  <div class="ttl">複數極式與棣美弗定理</div>
+  <div class="goal">學完你會：<br><b>① 把複數寫成 r(cos θ + i sin θ)</b><br><b>② 乘除法的幾何意義：長度乘除、角度加減</b><br><b>③ 棣美弗定理算高次方、求 n 次方根</b></div>
+</section>
+
+<section>
+  <h2><span class="u">8-1</span>複數平面與極式</h2>
+  <div class="cols">
+    <div>
+      <p>複數 $z=a+bi$ 對應平面上的點 $(a,b)$（橫軸實部、縱軸虛部）</p>
+      <p class="fragment">長度（絕對值）$r=|z|=\sqrt{a^2+b^2}$</p>
+      <p class="fragment">輻角 θ：從正實軸轉到 $\overrightarrow{Oz}$ 的角，$a=r\cos\theta,\ b=r\sin\theta$</p>
+      <div class="box gold fragment">$$z=a+bi=r(\cos\theta+i\sin\theta)$$<p class="center sm">稱為 z 的<b>極式</b>；$0\le\theta\lt2\pi$ 的 θ 稱為<b>主輻角</b> Arg z</p></div>
+    </div>
+    <div>
+      <h3 class="fragment">例：$z=-1+\sqrt3i$</h3>
+      <p class="fragment">$r=\sqrt{1+3}=2$</p>
+      <p class="fragment">$\cos\theta=-\frac12,\ \sin\theta=\frac{\sqrt3}{2}$ ⇒ $\theta=\frac{2\pi}{3}$</p>
+      <p class="fragment">$z=2\left(\cos\frac{2\pi}{3}+i\sin\frac{2\pi}{3}\right)$</p>
+      <div class="warn fragment">極式中 r 必須 &gt; 0，而且是 <b>cos + i sin</b>（同一個角）。$2(\cos30^\circ-i\sin30^\circ)$ 不是極式，要改寫成 $2(\cos(-30^\circ)+i\sin(-30^\circ))$。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">8-2</span>乘法與除法：長度乘、角度加</h2>
+  <div class="cols">
+    <div>
+      <p>$z_1=r_1(\cos\theta_1+i\sin\theta_1)$，$z_2=r_2(\cos\theta_2+i\sin\theta_2)$</p>
+      <div class="box gold">
+        $$z_1z_2=r_1r_2[\cos(\theta_1+\theta_2)+i\sin(\theta_1+\theta_2)]$$
+        $$\frac{z_1}{z_2}=\frac{r_1}{r_2}[\cos(\theta_1-\theta_2)+i\sin(\theta_1-\theta_2)]$$
+      </div>
+    </div>
+    <div>
+      <div class="why fragment">展開：$(\cos\theta_1+i\sin\theta_1)(\cos\theta_2+i\sin\theta_2)$<br>$=(\cos\theta_1\cos\theta_2-\sin\theta_1\sin\theta_2)+i(\sin\theta_1\cos\theta_2+\cos\theta_1\sin\theta_2)$<br>正好就是<b>和角公式</b>！</div>
+      <div class="tip fragment">乘上 $\cos\theta+i\sin\theta$ ＝ 在平面上<b>逆時針旋轉 θ</b>。<br>乘上 $i$ ＝ 旋轉 90°。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">8-3</span>棣美弗定理</h2>
+  <div class="box gold big">$$(\cos\theta+i\sin\theta)^n=\cos n\theta+i\sin n\theta$$
+  <p class="center sm">更一般：$[r(\cos\theta+i\sin\theta)]^n=r^n(\cos n\theta+i\sin n\theta)$，n 為整數</p></div>
+  <div class="cols">
+    <div class="why fragment">乘 n 次自己：長度乘 n 次（$r^n$）、角度加 n 次（$n\theta$）。</div>
+    <div class="tip fragment">妙用：展開 $(\cos\theta+i\sin\theta)^3$ 比較實部、虛部，可以直接推出<b>三倍角公式</b>！</div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">8-4</span>n 次方根</h2>
+  <div class="cols">
+    <div>
+      <p>解 $z^n=w$，其中 $w=R(\cos\varphi+i\sin\varphi)$：</p>
+      <div class="box gold">$$z_k=\sqrt[n]{R}\left(\cos\frac{\varphi+2k\pi}{n}+i\sin\frac{\varphi+2k\pi}{n}\right)$$<p class="center sm">$k=0,1,2,\dots,n-1$，共 n 個根</p></div>
+      <p class="fragment">幾何：n 個根在半徑 $\sqrt[n]{R}$ 的圓上，形成<b>正 n 邊形</b>，相鄰夾角 $\frac{2\pi}{n}$</p>
+    </div>
+    <div>
+      <h3 class="fragment">1 的 n 次方根</h3>
+      <p class="fragment">$z^n=1$ 的根：$\omega^k$，$\omega=\cos\frac{2\pi}{n}+i\sin\frac{2\pi}{n}$</p>
+      <div class="box fragment">重要性質：$1+\omega+\omega^2+\cdots+\omega^{n-1}=0$<br><span class="sm">（因為 $\omega^n-1=(\omega-1)(1+\omega+\cdots+\omega^{n-1})=0$ 且 $\omega\ne1$）</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">8-5</span>互動：次方與方根</h2>
+  <div data-w="demoivre"></div>
+</section>
+
+<section>
+  <h2><span class="u">練習 8-1</span>化極式並求次方</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★☆☆</span><br>$z=1+\sqrt3i$，將 z 化為極式，並求 $z^6$。</div>
+  <div class="sol">
+    <span class="step fragment">$r=2$，$\cos\theta=\frac12,\sin\theta=\frac{\sqrt3}{2}$ ⇒ $z=2\left(\cos\frac\pi3+i\sin\frac\pi3\right)$</span>
+    <span class="step fragment">$z^6=2^6(\cos2\pi+i\sin2\pi)=64$</span>
+    <span class="step fragment">答：<span class="ans">$2(\cos\frac\pi3+i\sin\frac\pi3)$；$z^6=64$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 8-2</span>(1+i)¹⁰</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★☆☆</span><br>求 $(1+i)^{10}$。</div>
+  <div class="sol">
+    <span class="step fragment">$1+i=\sqrt2\left(\cos\frac\pi4+i\sin\frac\pi4\right)$</span>
+    <span class="step fragment">$(1+i)^{10}=(\sqrt2)^{10}\left(\cos\frac{10\pi}{4}+i\sin\frac{10\pi}{4}\right)=32\left(\cos\frac{\pi}{2}+i\sin\frac{\pi}{2}\right)$</span>
+    <span class="step fragment">答：<span class="ans">$32i$</span></span>
+  </div>
+  <div class="tip fragment">另解：$(1+i)^2=2i$，所以 $(1+i)^{10}=(2i)^5=32i^5=32i$。</div>
+</section>
+
+<section>
+  <h2><span class="u">練習 8-3</span>乘除</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★☆☆</span><br>$z_1=2(\cos75^\circ+i\sin75^\circ)$，$z_2=3(\cos15^\circ+i\sin15^\circ)$，求 $z_1z_2$ 與 $\dfrac{z_1}{z_2}$（化為 a + bi）。</div>
+  <div class="sol">
+    <span class="step fragment">$z_1z_2=6(\cos90^\circ+i\sin90^\circ)=6i$</span>
+    <span class="step fragment">$\dfrac{z_1}{z_2}=\dfrac23(\cos60^\circ+i\sin60^\circ)=\dfrac13+\dfrac{\sqrt3}{3}i$</span>
+    <span class="step fragment">答：<span class="ans">$6i$；$\frac13+\frac{\sqrt3}{3}i$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 8-4</span>解 z³ = 8i</h2>
+  <div class="q"><span class="tag f">分科題型</span><span class="lv">★★☆</span><br>解方程式 $z^3=8i$。</div>
+  <div class="sol">
+    <span class="step fragment">$8i=8\left(\cos\frac\pi2+i\sin\frac\pi2\right)$，$\sqrt[3]8=2$</span>
+    <span class="step fragment">$z_k=2\left(\cos\dfrac{\frac\pi2+2k\pi}{3}+i\sin\dfrac{\frac\pi2+2k\pi}{3}\right)$，角度為 $\frac\pi6,\ \frac{5\pi}{6},\ \frac{3\pi}{2}$</span>
+    <span class="step fragment">$z_0=\sqrt3+i$，$z_1=-\sqrt3+i$，$z_2=-2i$</span>
+    <span class="step fragment">答：<span class="ans">$\sqrt3+i,\ -\sqrt3+i,\ -2i$</span>（三點形成正三角形）</span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 8-5</span>1 的五次方根</h2>
+  <div class="q"><span class="tag f">分科題型</span><span class="lv">★★★</span><br>$\omega=\cos\frac{2\pi}{5}+i\sin\frac{2\pi}{5}$。求 (1) $1+\omega+\omega^2+\omega^3+\omega^4$　(2) $(1-\omega)(1-\omega^2)(1-\omega^3)(1-\omega^4)$</div>
+  <div class="sol">
+    <span class="step fragment">(1) $\omega^5=1,\ \omega\ne1$ ⇒ $(\omega-1)(1+\omega+\cdots+\omega^4)=0$ ⇒ 和為 0</span>
+    <span class="step fragment">(2) $x^5-1=(x-1)(x-\omega)(x-\omega^2)(x-\omega^3)(x-\omega^4)$</span>
+    <span class="step fragment">兩邊除以 $x-1$：$x^4+x^3+x^2+x+1=(x-\omega)(x-\omega^2)(x-\omega^3)(x-\omega^4)$，代 $x=1$</span>
+    <span class="step fragment">答：<span class="ans">(1) 0　(2) 5</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 8-6</span>何時為實數</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>求使 $(\sqrt3+i)^n$ 為實數的最小正整數 n；以及使它為純虛數的最小正整數 n。</div>
+  <div class="sol">
+    <span class="step fragment">$\sqrt3+i=2\left(\cos\frac\pi6+i\sin\frac\pi6\right)$，$(\sqrt3+i)^n=2^n\left(\cos\frac{n\pi}{6}+i\sin\frac{n\pi}{6}\right)$</span>
+    <span class="step fragment">實數 ⇔ $\sin\frac{n\pi}{6}=0$ ⇔ $\frac{n\pi}{6}=k\pi$ ⇔ n 是 6 的倍數 → 最小 6</span>
+    <span class="step fragment">純虛數 ⇔ $\cos\frac{n\pi}{6}=0$ ⇔ $\frac{n\pi}{6}=\frac\pi2+k\pi$ ⇔ $n=3+6k$ → 最小 3</span>
+    <span class="step fragment">答：<span class="ans">實數 n = 6；純虛數 n = 3</span></span>
+  </div>
+</section>
+</section>

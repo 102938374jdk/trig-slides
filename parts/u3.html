@@ -1,0 +1,234 @@
+
+<!-- ================= 單元 3 三角形 ================= -->
+<section>
+<section class="cover" id="u3">
+  <div class="num">03</div>
+  <div class="ttl">正弦定理、餘弦定理與三角形</div>
+  <div class="goal">學完你會：<br><b>① 三角形面積的 5 種算法</b><br><b>② 正弦定理、餘弦定理、投影定理</b><br><b>③ 解三角形（含 SSA 兩解）、中線與角平分線</b></div>
+</section>
+
+<section>
+  <h2><span class="u">3-0</span>符號約定</h2>
+  <div class="cols">
+    <div class="center">
+      <svg viewBox="0 0 320 240" width="380">
+        <polygon points="90,30 20,210 300,210" fill="#fff8ec" stroke="#1f2430" stroke-width="3"/>
+        <line x1="20" y1="210" x2="300" y2="210" stroke="#dc2626" stroke-width="5"/>
+        <line x1="300" y1="210" x2="90" y2="30" stroke="#2563eb" stroke-width="5"/>
+        <line x1="90" y1="30" x2="20" y2="210" stroke="#059669" stroke-width="5"/>
+        <text x="84" y="22" font-size="18" font-weight="700">A</text><text x="4" y="225" font-size="18" font-weight="700">B</text><text x="304" y="225" font-size="18" font-weight="700">C</text>
+        <text x="160" y="232" font-size="18" fill="#dc2626" font-weight="700">a</text>
+        <text x="205" y="110" font-size="18" fill="#2563eb" font-weight="700">b</text>
+        <text x="36" y="120" font-size="18" fill="#059669" font-weight="700">c</text>
+      </svg>
+    </div>
+    <div>
+      <p>小寫 a、b、c 是<b>對面</b>那個大寫角的對邊：</p>
+      <p>$a=\overline{BC}$（∠A 對面）<br>$b=\overline{CA}$（∠B 對面）<br>$c=\overline{AB}$（∠C 對面）</p>
+      <p>$s=\dfrac{a+b+c}{2}$（半周長）<br>R：外接圓半徑　r：內切圓半徑</p>
+      <div class="box gold">三角形基本事實：$A+B+C=180^\circ$；<b>大角對大邊</b>；任兩邊和 &gt; 第三邊</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">3-1</span>三角形面積公式</h2>
+  <div class="cols">
+    <div>
+      <p>從 A 作高 $h$ 到 BC：$h=c\sin B$</p>
+      <p>面積 $=\frac12\cdot a\cdot h=\frac12 ac\sin B$。同理：</p>
+      <div class="box gold">$$\Delta=\frac12ab\sin C=\frac12bc\sin A=\frac12ca\sin B$$<p class="center sm">「兩邊夾一角」：兩邊乘積的一半 × 夾角的 sin</p></div>
+      <div class="warn fragment">一定要用<b>夾角</b>！用錯角是最常見的錯。</div>
+    </div>
+    <div>
+      <h3 class="fragment">其他面積公式</h3>
+      <p class="fragment"><b>海龍公式</b>（三邊已知）：<br>$\Delta=\sqrt{s(s-a)(s-b)(s-c)}$</p>
+      <p class="fragment"><b>外接圓</b>：$\Delta=\dfrac{abc}{4R}$</p>
+      <p class="fragment"><b>內切圓</b>：$\Delta=rs$<br><span class="sm m">（從內心連三頂點，切成三個高都是 r 的三角形）</span></p>
+      <p class="fragment"><b>座標</b>：$\Delta=\frac12\left|x_1y_2-x_2y_1\right|$（向量 $(x_1,y_1),(x_2,y_2)$ 張成）</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">3-2</span>正弦定理</h2>
+  <div class="cols">
+    <div>
+      <div class="box gold">$$\frac{a}{\sin A}=\frac{b}{\sin B}=\frac{c}{\sin C}=2R$$</div>
+      <h3>為什麼？</h3>
+      <p class="fragment">① 由面積：$\frac12bc\sin A=\frac12ca\sin B$ ⇒ $\dfrac{a}{\sin A}=\dfrac{b}{\sin B}$</p>
+      <p class="fragment">② 等於 2R：作直徑 $BD=2R$，同弧所對圓周角 ∠D = ∠A，且 ∠BCD = 90°（半圓上的圓周角）⇒ $a=2R\sin A$</p>
+    </div>
+    <div>
+      <h3 class="fragment">常用變形</h3>
+      <p class="fragment">$a=2R\sin A,\ b=2R\sin B,\ c=2R\sin C$</p>
+      <p class="fragment">$a:b:c=\sin A:\sin B:\sin C$</p>
+      <div class="tip fragment">什麼時候用正弦定理？<br><b>知道「兩角一邊」</b>（ASA、AAS），或題目出現 <b>外接圓 R</b>，或「邊 ↔ 角的 sin」互換。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">3-3</span>餘弦定理</h2>
+  <div class="cols">
+    <div>
+      <div class="box gold">
+        $$a^2=b^2+c^2-2bc\cos A$$
+        $$b^2=c^2+a^2-2ca\cos B$$
+        $$c^2=a^2+b^2-2ab\cos C$$
+      </div>
+      <p class="fragment">移項得「求角版」：$\cos A=\dfrac{b^2+c^2-a^2}{2bc}$</p>
+      <div class="tip fragment">什麼時候用？<br><b>SAS（兩邊夾角）求第三邊</b><br><b>SSS（三邊）求角</b></div>
+    </div>
+    <div>
+      <div class="why fragment">把 A 放原點、AB 放 x 軸：$B=(c,0)$、$C=(b\cos A,\ b\sin A)$。<br>$a^2=(b\cos A-c)^2+(b\sin A)^2=b^2-2bc\cos A+c^2$ ✔</div>
+      <p class="fragment">A = 90° 時 $\cos A=0$ → 就是<b>畢氏定理</b>！餘弦定理是畢氏定理的「加強版」。</p>
+      <div class="tip fragment">判斷銳角／鈍角：<br>$a^2\lt b^2+c^2$ ⇔ A 銳角　$a^2=b^2+c^2$ ⇔ 直角　$a^2\gt b^2+c^2$ ⇔ 鈍角</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">3-4</span>投影定理</h2>
+  <div class="cols c64">
+    <div>
+      <div class="box gold">
+        $$a=b\cos C+c\cos B$$
+        $$b=c\cos A+a\cos C$$
+        $$c=a\cos B+b\cos A$$
+      </div>
+      <p class="fragment">意思：BC 這條邊，被 A 的垂足切成兩段，分別是 AB、AC 在 BC 上的<b>投影</b>。</p>
+      <div class="warn fragment">若 B 是鈍角，$\cos B\lt0$，公式依然成立（投影變成「減掉」）。</div>
+    </div>
+    <div class="center">
+      <svg viewBox="0 0 300 220" width="320">
+        <polygon points="110,30 20,190 280,190" fill="#fff8ec" stroke="#1f2430" stroke-width="3"/>
+        <line x1="110" y1="30" x2="110" y2="190" stroke="#9ca3af" stroke-width="2" stroke-dasharray="5 4"/>
+        <line x1="20" y1="196" x2="110" y2="196" stroke="#059669" stroke-width="5"/>
+        <line x1="110" y1="196" x2="280" y2="196" stroke="#2563eb" stroke-width="5"/>
+        <text x="30" y="215" font-size="15" fill="#059669">c·cosB</text><text x="170" y="215" font-size="15" fill="#2563eb">b·cosC</text>
+        <text x="104" y="22" font-size="16">A</text><text x="4" y="196" font-size="16">B</text><text x="284" y="196" font-size="16">C</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">3-5</span>互動：拖曳三角形驗證所有定理</h2>
+  <div data-w="tri"></div>
+</section>
+
+<section>
+  <h2><span class="u">3-6</span>解三角形：已知什麼 → 用什麼</h2>
+  <table style="margin:0 auto;font-size:.85em">
+    <tr><th>已知</th><th>先用</th><th>解的個數</th></tr>
+    <tr><td>SSS 三邊</td><td>餘弦定理求角</td><td>唯一</td></tr>
+    <tr><td>SAS 兩邊夾角</td><td>餘弦定理求第三邊</td><td>唯一</td></tr>
+    <tr><td>ASA／AAS 兩角一邊</td><td>內角和求第三角 → 正弦定理</td><td>唯一</td></tr>
+    <tr><td class="a">SSA 兩邊一對角</td><td>正弦定理 或 餘弦定理列二次方程</td><td class="a">0、1 或 2 個！</td></tr>
+  </table>
+  <div class="tip fragment">SSA 用<b>餘弦定理</b>最安全：已知 A、a、b，列 $a^2=b^2+c^2-2bc\cos A$，這是 c 的一元二次方程，<b>正根個數 = 三角形個數</b>。</div>
+</section>
+
+<section>
+  <h2><span class="u">3-7</span>互動：SSA 為什麼可能有兩解？</h2>
+  <div data-w="ssa"></div>
+</section>
+
+<section>
+  <h2><span class="u">3-8</span>中線定理、角平分線</h2>
+  <div class="cols">
+    <div class="box blue">
+      <h3>中線定理（巴布斯定理）</h3>
+      <p>M 為 BC 中點：</p>
+      $$\overline{AB}^2+\overline{AC}^2=2\left(\overline{AM}^2+\overline{BM}^2\right)$$
+      <p class="sm">證明：在 △ABM、△ACM 對 ∠AMB、∠AMC 用餘弦定理，兩角互補 cos 相反，相加消掉。</p>
+    </div>
+    <div class="box green">
+      <h3>內角平分線</h3>
+      <p>AD 平分 ∠A，D 在 BC 上：</p>
+      $$\frac{\overline{BD}}{\overline{DC}}=\frac{\overline{AB}}{\overline{AC}}=\frac{c}{b}$$
+      <p>長度（面積拆分）：$\frac12bc\sin A=\frac12c\,t\sin\frac A2+\frac12b\,t\sin\frac A2$</p>
+      $$\Rightarrow\ t=\overline{AD}=\frac{2bc\cos\frac A2}{b+c}$$
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 3-1</span>三邊求最大角</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★☆☆</span><br>△ABC 中 $a=7,\ b=5,\ c=3$，求最大角的度數與 △ABC 面積。</div>
+  <div class="sol">
+    <span class="step fragment">大角對大邊 → 最大角是 A</span>
+    <span class="step fragment">$\cos A=\dfrac{5^2+3^2-7^2}{2\cdot5\cdot3}=\dfrac{-15}{30}=-\dfrac12$ ⇒ $A=120^\circ$</span>
+    <span class="step fragment">面積 $=\frac12\cdot5\cdot3\cdot\sin120^\circ=\frac{15}{2}\cdot\frac{\sqrt3}{2}=\frac{15\sqrt3}{4}$</span>
+    <span class="step fragment">答：<span class="ans">120°；$\frac{15\sqrt3}{4}$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 3-2</span>SAS：第三邊、面積、外接圓</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>△ABC 中 $A=60^\circ,\ b=4,\ c=6$，求 $a$、面積、外接圓半徑 R。</div>
+  <div class="sol">
+    <span class="step fragment">餘弦定理：$a^2=16+36-2\cdot4\cdot6\cdot\frac12=28$ ⇒ $a=2\sqrt7$</span>
+    <span class="step fragment">面積 $=\frac12\cdot4\cdot6\cdot\frac{\sqrt3}{2}=6\sqrt3$</span>
+    <span class="step fragment">正弦定理：$2R=\dfrac{a}{\sin A}=\dfrac{2\sqrt7}{\sqrt3/2}=\dfrac{4\sqrt7}{\sqrt3}$ ⇒ $R=\dfrac{2\sqrt{21}}{3}$</span>
+    <span class="step fragment">答：<span class="ans">$a=2\sqrt7$，面積 $6\sqrt3$，$R=\frac{2\sqrt{21}}{3}$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 3-3</span>SSA 有幾個三角形？</h2>
+  <div class="q"><span class="tag f">分科題型</span><span class="lv">★★☆</span><br>△ABC 中 $A=30^\circ,\ b=8,\ a=5$。這樣的三角形有幾個？分別求 c。</div>
+  <div class="sol">
+    <span class="step fragment">餘弦定理：$25=64+c^2-2\cdot8\cdot c\cdot\frac{\sqrt3}{2}$ ⇒ $c^2-8\sqrt3c+39=0$</span>
+    <span class="step fragment">$c=\dfrac{8\sqrt3\pm\sqrt{192-156}}{2}=\dfrac{8\sqrt3\pm6}{2}=4\sqrt3\pm3$</span>
+    <span class="step fragment">$4\sqrt3\approx6.93\gt3$，兩根都是正的 → <b>兩個三角形</b></span>
+    <span class="step fragment">答：<span class="ans">2 個；$c=4\sqrt3+3$ 或 $4\sqrt3-3$</span></span>
+  </div>
+  <div class="tip fragment">快速判斷：$b\sin A=4\lt a=5\lt b=8$ → 兩解（回上一頁的互動圖驗證）。</div>
+</section>
+
+<section>
+  <h2><span class="u">練習 3-4</span>三邊 5、6、7 全套</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>三邊長 5、6、7 的三角形，求面積、內切圓半徑 r、外接圓半徑 R。</div>
+  <div class="sol">
+    <span class="step fragment">$s=\frac{5+6+7}{2}=9$，海龍：$\Delta=\sqrt{9\cdot4\cdot3\cdot2}=\sqrt{216}=6\sqrt6$</span>
+    <span class="step fragment">$r=\dfrac{\Delta}{s}=\dfrac{6\sqrt6}{9}=\dfrac{2\sqrt6}{3}$</span>
+    <span class="step fragment">$R=\dfrac{abc}{4\Delta}=\dfrac{210}{24\sqrt6}=\dfrac{35}{4\sqrt6}=\dfrac{35\sqrt6}{24}$</span>
+    <span class="step fragment">答：<span class="ans">$6\sqrt6$；$\frac{2\sqrt6}{3}$；$\frac{35\sqrt6}{24}$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 3-5</span>sin 比 → 邊比</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>△ABC 中 $\sin A:\sin B:\sin C=3:5:7$，求最大內角。</div>
+  <div class="sol">
+    <span class="step fragment">正弦定理：$a:b:c=\sin A:\sin B:\sin C=3:5:7$，設 $a=3k,\ b=5k,\ c=7k$</span>
+    <span class="step fragment">最大角 C：$\cos C=\dfrac{9k^2+25k^2-49k^2}{2\cdot3k\cdot5k}=\dfrac{-15}{30}=-\dfrac12$</span>
+    <span class="step fragment">答：<span class="ans">$C=120^\circ$</span></span>
+  </div>
+  <div class="tip fragment">只有比例時，設 $k$；k 最後會消掉。</div>
+</section>
+
+<section>
+  <h2><span class="u">練習 3-6</span>中線長</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>△ABC 中 $\overline{AB}=5,\ \overline{AC}=7,\ \overline{BC}=8$，M 為 BC 中點，求 $\overline{AM}$。</div>
+  <div class="sol">
+    <span class="step fragment">中線定理：$5^2+7^2=2(\overline{AM}^2+4^2)$</span>
+    <span class="step fragment">$74=2\overline{AM}^2+32$ ⇒ $\overline{AM}^2=21$</span>
+    <span class="step fragment">答：<span class="ans">$\sqrt{21}$</span></span>
+  </div>
+  <div class="tip fragment">另解：先用餘弦定理求 cos B，再在 △ABM 中用餘弦定理。</div>
+</section>
+
+<section>
+  <h2><span class="u">練習 3-7</span>角平分線長（面積拆分）</h2>
+  <div class="q"><span class="tag f">分科題型</span><span class="lv">★★☆</span><br>△ABC 中 $\overline{AB}=6,\ \overline{AC}=3,\ \angle A=120^\circ$，AD 平分 ∠A 交 BC 於 D，求 $\overline{AD}$。</div>
+  <div class="sol">
+    <span class="step fragment">△ABC = △ABD + △ADC，設 $\overline{AD}=t$，兩個小角都是 60°</span>
+    <span class="step fragment">$\frac12\cdot6\cdot3\sin120^\circ=\frac12\cdot6\cdot t\sin60^\circ+\frac12\cdot3\cdot t\sin60^\circ$</span>
+    <span class="step fragment">兩邊約掉 $\frac12\sin60^\circ$（因 $\sin120^\circ=\sin60^\circ$）：$18=9t$</span>
+    <span class="step fragment">答：<span class="ans">$\overline{AD}=2$</span></span>
+  </div>
+</section>
+</section>

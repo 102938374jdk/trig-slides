@@ -1,0 +1,174 @@
+
+<!-- ================= 單元 5 圖形 ================= -->
+<section>
+<section class="cover" id="u5">
+  <div class="num">05</div>
+  <div class="ttl">三角函數的圖形</div>
+  <div class="goal">學完你會：<br><b>① 畫出 y = sin x、cos x、tan x，說出週期、值域、對稱性</b><br><b>② 看懂 y = a sin(bx + c) + d 的四個參數</b><br><b>③ 疊合：a sin x + b cos x 化成一個 sin，求最大最小</b></div>
+</section>
+
+<section>
+  <h2><span class="u">5-1</span>週期函數</h2>
+  <div class="cols">
+    <div>
+      <div class="box gold">若存在正數 p，使得對所有 x 都有 $f(x+p)=f(x)$，則 f 為<b>週期函數</b>；最小的這種 p 叫<b>（最小正）週期</b>。</div>
+      <p class="fragment">轉一圈回到原點 ⇒ $\sin(x+2\pi)=\sin x$、$\cos(x+2\pi)=\cos x$，週期 $2\pi$</p>
+      <p class="fragment">$\tan(x+\pi)=\tan x$（對面的點 x、y 都變號，比值不變），週期 $\pi$</p>
+    </div>
+    <div>
+      <div class="why fragment">生活中的週期：潮汐、聲波、交流電、四季日照、摩天輪高度……都可以用 sin、cos 描述。</div>
+      <div class="tip fragment">畫一個週期的圖，然後一直「複製貼上」就是整個圖形。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">5-2</span>互動：從單位圓「長」出正弦波</h2>
+  <div data-w="wavegen"></div>
+</section>
+
+<section>
+  <h2><span class="u">5-3</span>三個圖形的性質比較</h2>
+  <table style="margin:0 auto;font-size:.8em">
+    <tr><th></th><th class="s">y = sin x</th><th class="c">y = cos x</th><th class="t">y = tan x</th></tr>
+    <tr><td>定義域</td><td>全體實數</td><td>全體實數</td><td>$x\ne\frac{\pi}{2}+k\pi$</td></tr>
+    <tr><td>值域</td><td>$[-1,1]$</td><td>$[-1,1]$</td><td>全體實數</td></tr>
+    <tr><td>週期</td><td>$2\pi$</td><td>$2\pi$</td><td>$\pi$</td></tr>
+    <tr><td>奇偶</td><td>奇函數（對稱原點）</td><td>偶函數（對稱 y 軸）</td><td>奇函數</td></tr>
+    <tr><td>最大值</td><td>1，在 $x=\frac{\pi}{2}+2k\pi$</td><td>1，在 $x=2k\pi$</td><td>無</td></tr>
+    <tr><td>最小值</td><td>−1，在 $x=-\frac{\pi}{2}+2k\pi$</td><td>−1，在 $x=\pi+2k\pi$</td><td>無</td></tr>
+    <tr><td>零點</td><td>$x=k\pi$</td><td>$x=\frac{\pi}{2}+k\pi$</td><td>$x=k\pi$</td></tr>
+    <tr><td>漸近線</td><td>無</td><td>無</td><td>$x=\frac{\pi}{2}+k\pi$</td></tr>
+  </table>
+  <div class="tip fragment">$\cos x=\sin(x+\frac{\pi}{2})$：cos 的圖就是 sin 的圖<b>向左移 $\frac{\pi}{2}$</b>。</div>
+</section>
+
+<section>
+  <h2><span class="u">5-4</span>y = a sin(bx + c) + d 四個參數</h2>
+  <div class="cols">
+    <div>
+      <p><b class="a">a：振幅</b>　圖形上下拉伸 |a| 倍；a&lt;0 上下翻轉</p>
+      <p><b class="a">b：頻率</b>　週期變成 $\dfrac{2\pi}{|b|}$（tan 為 $\dfrac{\pi}{|b|}$）</p>
+      <p><b class="a">c：相位</b>　$bx+c=b\left(x+\frac{c}{b}\right)$ → 平移 $\left|\frac cb\right|$（c/b &gt; 0 向左）</p>
+      <p><b class="a">d：鉛直平移</b>　整個圖上移 d</p>
+    </div>
+    <div>
+      <div class="box gold">
+        最大值 $=|a|+d$，最小值 $=-|a|+d$<br>
+        週期 $T=\dfrac{2\pi}{|b|}$
+      </div>
+      <div class="warn fragment">$y=\sin(2x+\frac{\pi}{3})$ 是 $y=\sin2x$ 向左移 $\frac{\pi}{6}$，<b>不是</b> $\frac{\pi}{3}$！一定要先把 b 提出來。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">5-5</span>互動：四個參數一起玩</h2>
+  <div data-w="graph"></div>
+</section>
+
+<section>
+  <h2><span class="u">5-6</span>疊合（化成一個 sin）</h2>
+  <div class="cols">
+    <div>
+      <p>$a\sin x+b\cos x$，提出 $r=\sqrt{a^2+b^2}$：</p>
+      <p>$=r\left(\dfrac ar\sin x+\dfrac br\cos x\right)$</p>
+      <p class="fragment">令 $\cos\varphi=\dfrac ar,\ \sin\varphi=\dfrac br$（因為 $(\frac ar)^2+(\frac br)^2=1$，一定找得到 φ）</p>
+      <p class="fragment">$=r(\sin x\cos\varphi+\cos x\sin\varphi)=r\sin(x+\varphi)$</p>
+      <div class="box gold fragment">$$a\sin x+b\cos x=\sqrt{a^2+b^2}\,\sin(x+\varphi)$$
+      最大值 $\sqrt{a^2+b^2}$，最小值 $-\sqrt{a^2+b^2}$</div>
+    </div>
+    <div>
+      <h3 class="fragment">例：$\sin x+\sqrt3\cos x$</h3>
+      <p class="fragment">$r=\sqrt{1+3}=2$</p>
+      <p class="fragment">$=2\left(\frac12\sin x+\frac{\sqrt3}{2}\cos x\right)=2\left(\sin x\cos\frac{\pi}{3}+\cos x\sin\frac{\pi}{3}\right)$</p>
+      <p class="fragment">$=2\sin\left(x+\frac{\pi}{3}\right)$，最大值 2</p>
+      <div class="tip fragment">疊合後的函數週期<b>不變</b>（仍是 2π），只是振幅與相位改變。（用到下一單元的和角公式）</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">5-7</span>互動：疊合</h2>
+  <div data-w="superpose"></div>
+</section>
+
+<section>
+  <h2><span class="u">練習 5-1</span>讀出四個參數</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★☆☆</span><br>$y=3\sin\left(2x-\frac{\pi}{3}\right)+1$，求振幅、週期、最大值、最小值，以及它由 $y=3\sin2x$ 怎麼平移得到。</div>
+  <div class="sol">
+    <span class="step fragment">振幅 3；週期 $\frac{2\pi}{2}=\pi$</span>
+    <span class="step fragment">最大 $3+1=4$；最小 $-3+1=-2$</span>
+    <span class="step fragment">$2x-\frac{\pi}{3}=2\left(x-\frac{\pi}{6}\right)$ ⇒ 向<b>右</b>移 $\frac{\pi}{6}$，再向上移 1</span>
+    <span class="step fragment">答：<span class="ans">3；π；4；−2；右移 π/6、上移 1</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 5-2</span>疊合求最大值</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>$f(x)=\sin x+\sqrt3\cos x$。求 f 的最大值、週期，以及在 $0\le x\lt2\pi$ 中取得最大值的 x。</div>
+  <div class="sol">
+    <span class="step fragment">$f(x)=2\sin\left(x+\frac{\pi}{3}\right)$，最大值 2，週期 $2\pi$</span>
+    <span class="step fragment">最大時 $x+\frac{\pi}{3}=\frac{\pi}{2}+2k\pi$ ⇒ $x=\frac{\pi}{6}+2k\pi$</span>
+    <span class="step fragment">答：<span class="ans">最大值 2，週期 2π，$x=\frac{\pi}{6}$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 5-3</span>疊合求值域</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★☆☆</span><br>求 $y=3\sin x+4\cos x+1$ 的最大值與最小值。</div>
+  <div class="sol">
+    <span class="step fragment">$3\sin x+4\cos x=5\sin(x+\varphi)$，其中 $\cos\varphi=\frac35,\sin\varphi=\frac45$</span>
+    <span class="step fragment">$-5\le5\sin(x+\varphi)\le5$ ⇒ $-4\le y\le6$</span>
+    <span class="step fragment">答：<span class="ans">最大 6，最小 −4</span></span>
+  </div>
+  <div class="tip fragment">只問最大最小時，不用求 φ，直接 $\pm\sqrt{a^2+b^2}$。</div>
+</section>
+
+<section>
+  <h2><span class="u">練習 5-4</span>週期判斷（多選）</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>下列哪些函數的（最小正）週期為 π？（多選）
+  <div class="opts"><span>(1) $y=\sin2x$</span><span>(2) $y=|\sin x|$</span><span>(3) $y=\sin^2x$</span><span>(4) $y=\tan x$</span><span>(5) $y=\cos\frac{x}{2}$</span></div></div>
+  <div class="sol">
+    <span class="step fragment">(1) $\frac{2\pi}{2}=\pi$ ✔　(4) tan 週期 π ✔</span>
+    <span class="step fragment">(2) 把 sin 負的部分翻上來，一個「拱」長 π ✔</span>
+    <span class="step fragment">(3) $\sin^2x=\frac{1-\cos2x}{2}$，週期 $\frac{2\pi}{2}=\pi$ ✔</span>
+    <span class="step fragment">(5) $\frac{2\pi}{1/2}=4\pi$ ✘</span>
+    <span class="step fragment">答：<span class="ans">(1)(2)(3)(4)</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 5-5</span>由圖形求函數</h2>
+  <div class="q"><span class="tag f">分科題型</span><span class="lv">★★☆</span><br>$y=A\sin(\omega x+\varphi)$，$A\gt0,\ \omega\gt0,\ |\varphi|\lt\frac{\pi}{2}$。圖形在 $x=\frac{\pi}{12}$ 有最大值 2，下一個最小值在 $x=\frac{7\pi}{12}$。求 A、ω、φ。</div>
+  <div class="sol">
+    <span class="step fragment">最大值 2 ⇒ $A=2$</span>
+    <span class="step fragment">最大到相鄰最小是半個週期：$\frac T2=\frac{7\pi}{12}-\frac{\pi}{12}=\frac{\pi}{2}$ ⇒ $T=\pi$ ⇒ $\omega=\frac{2\pi}{T}=2$</span>
+    <span class="step fragment">最大值處：$2\cdot\frac{\pi}{12}+\varphi=\frac{\pi}{2}+2k\pi$ ⇒ $\varphi=\frac{\pi}{3}+2k\pi$，取 $\varphi=\frac{\pi}{3}$</span>
+    <span class="step fragment">答：<span class="ans">$y=2\sin\left(2x+\frac{\pi}{3}\right)$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 5-6</span>換元成二次函數</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>求 $f(x)=\cos2x+2\sin x$ 的最大值與最小值。</div>
+  <div class="sol">
+    <span class="step fragment">$\cos2x=1-2\sin^2x$（倍角公式），令 $t=\sin x$，$-1\le t\le1$</span>
+    <span class="step fragment">$f=1-2t^2+2t=-2\left(t-\frac12\right)^2+\frac32$</span>
+    <span class="step fragment">$t=\frac12$ 時最大 $\frac32$；t 離 $\frac12$ 最遠的 $t=-1$ 時最小 $1-2-2=-3$</span>
+    <span class="step fragment">答：<span class="ans">最大 $\frac32$，最小 −3</span></span>
+  </div>
+  <div class="warn fragment">換元後一定要寫 t 的範圍 $[-1,1]$，頂點不在範圍內時答案會不同！</div>
+</section>
+
+<section>
+  <h2><span class="u">練習 5-7</span>圖形交點個數</h2>
+  <div class="q"><span class="tag f">分科題型</span><span class="lv">★★★</span><br>方程式 $\sin x=\frac{x}{10}$ 有幾個實數解？</div>
+  <div class="sol">
+    <span class="step fragment">畫 $y=\sin x$ 與直線 $y=\frac{x}{10}$；直線在 $|x|\gt10$ 時 $|y|\gt1$，不可能相交，只看 $[-10,10]$（$10\approx3.18\pi$）</span>
+    <span class="step fragment">x &gt; 0：$(0,\pi)$ 一個；$(\pi,2\pi)$ sin 為負，無；$(2\pi,3\pi)$ 拱高 1 &gt; 直線約 0.63～0.94，兩個；$(3\pi,10]$ sin 為負，無 → 共 3 個</span>
+    <span class="step fragment">兩個都是奇函數 → x &lt; 0 也 3 個；再加上 x = 0</span>
+    <span class="step fragment">答：<span class="ans">7 個</span></span>
+  </div>
+</section>
+</section>

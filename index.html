@@ -1,0 +1,2919 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三角函數完全教學｜從三角比到棣美弗定理</title>
+<link rel="stylesheet" href="lib/reveal/reset.css">
+<link rel="stylesheet" href="lib/reveal/reveal.css">
+<link rel="stylesheet" href="lib/katex/katex.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- ================= 封面 ================= -->
+<section class="cover" data-background-color="#1e293b">
+  <div class="num" style="font-size:3.2em">sin · cos · tan</div>
+  <div class="ttl">三角函數完全教學</div>
+  <div class="goal">從「直角三角形的比」一路走到「棣美弗定理」<br>
+  <b>8 個單元 ＋ 學測／分科題型練習 ＋ 競賽題專區 ＋ 公式總表</b><br>
+  每個單元都有可以<b>拖曳、拉滑桿</b>的互動圖</div>
+</section>
+
+<section>
+  <h2>怎麼使用這份簡報</h2>
+  <div class="cols">
+    <div>
+      <h3>⌨ 翻頁</h3>
+      <p><span class="kbd">→</span> <span class="kbd">←</span> 換單元（左右）</p>
+      <p><span class="kbd">↓</span> <span class="kbd">↑</span> 單元內的下一頁（上下）</p>
+      <p><span class="kbd">空白鍵</span> 依序往下走（包含詳解的每一步）</p>
+      <p><span class="kbd">Esc</span> 鳥瞰全部投影片</p>
+      <p><span class="kbd">F</span> 全螢幕　<span class="kbd">B</span> 黑屏暫停</p>
+      <h3>🖊 上課工具（左下角工具列也可點）</h3>
+      <p class="sm"><span class="kbd">D</span> 畫筆（再按換色）<span class="kbd">H</span> 螢光筆 <span class="kbd">E</span> 橡皮擦 <span class="kbd">X</span> 清除本頁</p>
+      <p class="sm"><span class="kbd">Q</span> 雷射筆 <span class="kbd">W</span> 聚光燈 <span class="kbd">M</span> 音效 <span class="kbd">Esc</span> 離開工具</p>
+      <p class="sm m">📌 筆跡和「上次教到哪」會自動存檔，下次打開直接接著上。</p>
+    </div>
+    <div>
+      <h3>🎨 顏色約定（全份通用）</h3>
+      <p><span class="s">藍色 = sin</span>、<span class="c">紅色 = cos</span>、<span class="t">綠色 = tan</span></p>
+      <h3>🏷 題目標籤</h3>
+      <p><span class="tag g">學測真題</span><span class="tag f">指考／分科真題</span>歷屆原題</p><p><span class="tag e">例題</span><span class="tag g" style="opacity:.6">學測題型</span><span class="tag f" style="opacity:.6">分科題型</span>自編仿真　<span class="tag k">競賽</span></p>
+      <p class="sm">★ 越多越難。詳解一步一步出現，先讓學生想！</p>
+      <p class="sm m">每單元先放「歷屆真題」（大考中心原題圖片＋自編詳解），再放自編「仿真練習」。</p>
+    </div>
+  </div>
+  <div class="tip">互動圖上的滑桿，拉完放開後就可以繼續用鍵盤翻頁。</div>
+</section>
+
+<section>
+  <h2>目錄</h2>
+  <div class="toc">
+    <a href="#/u1"><b>1</b>銳角三角比（高一）</a>
+    <a href="#/u2"><b>2</b>廣義角與單位圓（高一）</a>
+    <a href="#/u3"><b>3</b>正弦、餘弦定理與三角形（高一）</a>
+    <a href="#/u4"><b>4</b>弧度與扇形（高二）</a>
+    <a href="#/u5"><b>5</b>三角函數的圖形（高二）</a>
+    <a href="#/u6"><b>6</b>和差角、倍角、半角、積化和差（高二）</a>
+    <a href="#/u7"><b>7</b>反三角函數與三角方程（延伸）</a>
+    <a href="#/u8"><b>8</b>複數極式與棣美弗定理（延伸）</a>
+    <a href="#/comp"><b>★</b>競賽題專區（17 題）</a>
+    <a href="#/sheet"><b>∑</b>公式總表（考前一頁看完）</a>
+  </div>
+</section>
+
+<!-- ================= 單元 1 銳角三角比 ================= -->
+<section>
+<section class="cover" data-background-color="#1e3a5f" id="u1">
+  <div class="num">01</div>
+  <div class="ttl">銳角三角比</div>
+  <div class="goal">學完你會：<br><b>① 說出 sin、cos、tan（及 cot、sec、csc）的定義</b><br><b>② 背熟 30°、45°、60° 的值，而且知道怎麼來的</b><br><b>③ 會用倒數、商數、平方、餘角關係化簡</b></div>
+</section>
+
+<section>
+  <h2><span class="u">1-1</span>為什麼要有「三角比」？</h2>
+  <div class="cols c64">
+    <div>
+      <p>兩個直角三角形，只要有一個銳角 θ 相同，它們就<strong>相似</strong>（AA 相似）。</p>
+      <p class="fragment">相似 ⇒ 對應邊<strong>成比例</strong>，所以「對邊 ÷ 斜邊」這種比值<span class="a">只跟 θ 有關</span>，跟三角形大小無關。</p>
+      <p class="fragment">於是我們把這些比值取名字，當作「角度 θ 的函數」 → 這就是<strong>三角函數</strong>的起點。</p>
+      <div class="why fragment">測量山高、樓高時，我們量得到「角度」和「一段距離」，但量不到高度。三角比就是把「角度」翻譯成「長度比例」的工具。</div>
+    </div>
+    <div class="center">
+      <svg viewBox="0 0 300 240" width="380">
+        <polygon points="20,220 140,220 140,140" fill="#fff4e0" stroke="#1f2430" stroke-width="3"/>
+        <polygon points="20,220 280,220 280,46" fill="none" stroke="#d97706" stroke-width="3" stroke-dasharray="7 5"/>
+        <path d="M60,220 A40,40 0 0,0 53,198" fill="none" stroke="#d97706" stroke-width="3"/>
+        <text x="66" y="210" font-size="18" fill="#d97706" font-weight="700">θ</text>
+        <text x="150" y="185" font-size="16">小</text><text x="250" y="140" font-size="16" fill="#d97706">大</text>
+      </svg>
+      <p class="sm">大小不同，形狀相同 → 比值相同</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">1-2</span>六個三角比的定義</h2>
+  <div class="cols c46">
+    <div class="center">
+      <svg viewBox="0 0 300 230" width="340">
+        <polygon points="20,200 260,200 260,40" fill="#fff8ec" stroke="#1f2430" stroke-width="3"/>
+        <rect x="244" y="184" width="16" height="16" fill="none" stroke="#1f2430" stroke-width="2"/>
+        <line x1="20" y1="200" x2="260" y2="200" stroke="#dc2626" stroke-width="6"/>
+        <line x1="260" y1="200" x2="260" y2="40" stroke="#2563eb" stroke-width="6"/>
+        <path d="M62,200 A42,42 0 0,0 55,177" fill="none" stroke="#d97706" stroke-width="3"/>
+        <text x="68" y="190" font-size="20" fill="#d97706" font-weight="700">θ</text>
+        <text x="120" y="222" font-size="18" fill="#dc2626" font-weight="700">鄰邊 b</text>
+        <text x="268" y="128" font-size="18" fill="#2563eb" font-weight="700">對邊 a</text>
+        <text x="100" y="105" font-size="18" font-weight="700">斜邊 c</text>
+        <text x="4" y="210" font-size="16">A</text><text x="266" y="215" font-size="16">C</text><text x="266" y="36" font-size="16">B</text>
+      </svg>
+      <p class="sm">∠C = 90°，θ = ∠A</p>
+    </div>
+    <div>
+      <table>
+        <tr><th>名稱</th><th>定義</th><th>符號</th></tr>
+        <tr><td>正弦 sine</td><td>對邊／斜邊</td><td class="s">$\sin\theta=\dfrac{a}{c}$</td></tr>
+        <tr><td>餘弦 cosine</td><td>鄰邊／斜邊</td><td class="c">$\cos\theta=\dfrac{b}{c}$</td></tr>
+        <tr><td>正切 tangent</td><td>對邊／鄰邊</td><td class="t">$\tan\theta=\dfrac{a}{b}$</td></tr>
+        <tr class="fragment"><td>餘切 cot</td><td>鄰邊／對邊</td><td>$\cot\theta=\dfrac{b}{a}$</td></tr>
+        <tr class="fragment"><td>正割 sec</td><td>斜邊／鄰邊</td><td>$\sec\theta=\dfrac{c}{b}$</td></tr>
+        <tr class="fragment"><td>餘割 csc</td><td>斜邊／對邊</td><td>$\csc\theta=\dfrac{c}{a}$</td></tr>
+      </table>
+      <div class="tip">s-o-h、c-a-h、t-o-a：<b>sin＝對／斜，cos＝鄰／斜，tan＝對／鄰</b>。下面三個就是上面三個「倒過來」。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">1-3</span>互動：自己拉拉看</h2>
+  <div data-w="rtri"></div>
+</section>
+
+<section>
+  <h2><span class="u">1-4</span>特殊角：30°、45°、60° 從哪裡來？</h2>
+  <div class="cols">
+    <div>
+      <h3>① 45°：等腰直角三角形</h3>
+      <p>兩股都是 1，斜邊 $=\sqrt{1^2+1^2}=\sqrt2$</p>
+      <p>$\sin45^\circ=\cos45^\circ=\dfrac{1}{\sqrt2}=\dfrac{\sqrt2}{2}$，$\tan45^\circ=1$</p>
+      <h3 class="fragment" data-fragment-index="1">② 30°、60°：正三角形切一半</h3>
+      <p class="fragment" data-fragment-index="1">邊長 2 的正三角形對半切：斜邊 2、短邊 1、高 $\sqrt{2^2-1^2}=\sqrt3$</p>
+      <p class="fragment" data-fragment-index="1">30° 的對邊是 1；60° 的對邊是 $\sqrt3$</p>
+    </div>
+    <div class="center">
+      <svg viewBox="0 0 320 262" width="360">
+        <polygon points="20,120 130,120 130,10" fill="#eef3fe" stroke="#1f2430" stroke-width="3"/>
+        <text x="70" y="140" font-size="16">1</text><text x="136" y="70" font-size="16">1</text><text x="50" y="58" font-size="16">√2</text>
+        <text x="38" y="113" font-size="14" fill="#d97706">45°</text>
+        <g class="fragment" data-fragment-index="1">
+        <polygon points="60,230 300,230 300,92" fill="#fff4e0" stroke="#1f2430" stroke-width="3"/>
+        <text x="170" y="250" font-size="16">√3</text><text x="306" y="165" font-size="16">1</text><text x="170" y="150" font-size="16">2</text>
+        <text x="96" y="224" font-size="14" fill="#d97706">30°</text><text x="276" y="118" font-size="14" fill="#d97706">60°</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">1-5</span>特殊角三角比表（一定要背）</h2>
+  <table class="big" style="margin:0 auto">
+    <tr><th>θ</th><th>0°</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th></tr>
+    <tr><td class="s">sin θ</td><td>$0$</td><td>$\frac12$</td><td>$\frac{\sqrt2}{2}$</td><td>$\frac{\sqrt3}{2}$</td><td>$1$</td></tr>
+    <tr><td class="c">cos θ</td><td>$1$</td><td>$\frac{\sqrt3}{2}$</td><td>$\frac{\sqrt2}{2}$</td><td>$\frac12$</td><td>$0$</td></tr>
+    <tr><td class="t">tan θ</td><td>$0$</td><td>$\frac{\sqrt3}{3}$</td><td>$1$</td><td>$\sqrt3$</td><td>不存在</td></tr>
+  </table>
+  <div class="tip fragment">sin 那一列寫成 $\dfrac{\sqrt0}{2},\dfrac{\sqrt1}{2},\dfrac{\sqrt2}{2},\dfrac{\sqrt3}{2},\dfrac{\sqrt4}{2}$，根號裡是 0,1,2,3,4；cos 那一列就是倒過來 4,3,2,1,0。tan = sin ÷ cos。</div>
+  <div class="warn fragment">tan 90° 的鄰邊是 0，不能當分母，所以「不存在」，不是 0 也不是無限大。</div>
+</section>
+
+<section>
+  <h2><span class="u">1-6</span>基本關係 ①：倒數關係、商數關係</h2>
+  <div class="cols">
+    <div class="box blue">
+      <h3>倒數關係</h3>
+      $$\sin\theta\cdot\csc\theta=1$$
+      $$\cos\theta\cdot\sec\theta=1$$
+      $$\tan\theta\cdot\cot\theta=1$$
+      <p class="sm">理由：$\dfrac{a}{c}\cdot\dfrac{c}{a}=1$，定義本來就是倒過來。</p>
+    </div>
+    <div class="box green">
+      <h3>商數關係</h3>
+      $$\tan\theta=\frac{\sin\theta}{\cos\theta}$$
+      $$\cot\theta=\frac{\cos\theta}{\sin\theta}$$
+      <p class="sm">理由：$\dfrac{\sin\theta}{\cos\theta}=\dfrac{a/c}{b/c}=\dfrac{a}{b}=\tan\theta$</p>
+    </div>
+  </div>
+  <div class="tip">看到 tan、cot、sec、csc 不知道怎麼辦時，<b>全部換成 sin 和 cos</b>，通常就能化簡。</div>
+</section>
+
+<section>
+  <h2><span class="u">1-7</span>基本關係 ②：平方關係（最常用！）</h2>
+  <div class="cols">
+    <div>
+      <p>由畢氏定理 $a^2+b^2=c^2$，兩邊同除以 $c^2$：</p>
+      <div class="box gold">$$\left(\tfrac{a}{c}\right)^2+\left(\tfrac{b}{c}\right)^2=1\;\Rightarrow\;\boxed{\sin^2\theta+\cos^2\theta=1}$$</div>
+      <p class="fragment" data-fragment-index="1">同除以 $b^2$（除以 $\cos^2\theta$）：</p>
+      <div class="box fragment" data-fragment-index="1">$$\boxed{1+\tan^2\theta=\sec^2\theta}$$</div>
+      <p class="fragment" data-fragment-index="2">同除以 $a^2$（除以 $\sin^2\theta$）：</p>
+      <div class="box fragment" data-fragment-index="2">$$\boxed{1+\cot^2\theta=\csc^2\theta}$$</div>
+    </div>
+    <div>
+      <div class="warn">$\sin^2\theta$ 的意思是 $(\sin\theta)^2$，不是 $\sin(\theta^2)$！</div>
+      <h3 class="fragment">常用變形</h3>
+      <p class="fragment">$\sin^2\theta=1-\cos^2\theta$<br>$\cos^2\theta=1-\sin^2\theta$</p>
+      <p class="fragment">$(\sin\theta\pm\cos\theta)^2=1\pm2\sin\theta\cos\theta$</p>
+      <div class="tip fragment">看到 $\sin\theta+\cos\theta$ 就<b>平方</b>；看到 $\sin\theta\cos\theta$ 就想到 $(\sin\theta+\cos\theta)^2$。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">1-8</span>基本關係 ③：餘角關係</h2>
+  <div class="cols">
+    <div>
+      <p>直角三角形中，兩個銳角相加 90°。∠A = θ，則 ∠B = 90° − θ。</p>
+      <p class="fragment">∠A 的「對邊」正好是 ∠B 的「鄰邊」！所以：</p>
+      <div class="box gold fragment">
+        $$\sin(90^\circ-\theta)=\cos\theta$$
+        $$\cos(90^\circ-\theta)=\sin\theta$$
+        $$\tan(90^\circ-\theta)=\cot\theta$$
+      </div>
+    </div>
+    <div>
+      <div class="why fragment">cosine 的 "co" 就是 complementary（餘角）：<br><b>cos θ ＝ 「θ 的餘角」的 sin</b>。<br>sin/cos、tan/cot、sec/csc 都是「一對餘角好朋友」。</div>
+      <h3 class="fragment">例</h3>
+      <p class="fragment">$\sin 70^\circ=\cos20^\circ$<br>$\tan 35^\circ\cdot\tan55^\circ=\tan35^\circ\cdot\cot35^\circ=1$</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">例題</span>已知一個三角比，求其他</h2>
+  <div class="q"><span class="tag e">例題</span>θ 為銳角，$\sin\theta=\dfrac{3}{5}$，求 $\cos\theta,\ \tan\theta$。</div>
+  <div class="cols">
+    <div class="sol">
+      <h3>方法一：畫三角形</h3>
+      <span class="step fragment">對邊 3、斜邊 5 → 鄰邊 $=\sqrt{5^2-3^2}=4$</span>
+      <span class="step fragment">$\cos\theta=\dfrac45,\ \tan\theta=\dfrac34$</span>
+    </div>
+    <div class="sol">
+      <h3>方法二：平方關係</h3>
+      <span class="step fragment">$\cos^2\theta=1-\dfrac{9}{25}=\dfrac{16}{25}$</span>
+      <span class="step fragment">銳角 ⇒ $\cos\theta\gt0$ ⇒ $\cos\theta=\dfrac45$</span>
+      <span class="step fragment">$\tan\theta=\dfrac{3/5}{4/5}=\dfrac34$</span>
+    </div>
+  </div>
+  <div class="tip fragment">常見的整數直角三角形：(3,4,5)、(5,12,13)、(8,15,17)、(7,24,25)，看到要有感覺！</div>
+</section>
+
+
+<section class="divider">
+  <h2><span class="u">真題</span>單元 1 歷屆真題（5 題）</h2>
+  <p>題目原文取自大考中心公布之試題，詳解為本簡報自編。先讓學生作答，再按 ↓ 看詳解。</p>
+  <ol class="srclist"><li>109 學測 數學 第 1 題（單選）</li><li>112 學測 數學B 第 3 題（單選）</li><li>102 學測 數學 第 6 題（單選）</li><li>104 學測 數學 選填 A</li><li>111 學測 數學B 第 18～20 題（題組）</li></ol>
+  
+</section>
+<section class="realq">
+  <h2><span class="u">真題 1-1</span>109 學測 數學 第 1 題</h2>
+  <div class="qimg"><span class="tag g">學測真題</span><span class="kind">單選</span><img src="img/real/g109-1.png" alt="109 學測 數學 第 1 題"></div>
+  <p class="src">📄 出處：大考中心 109 學測 數學 第 1 題</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 1-1</span>109 學測 數學 第 1 題</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/g109-1.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">看左邊 3-4-5：α 的對邊 3、斜邊 5 ⇒ $\sin\alpha=\frac35=0.6$</span>
+      <span class="step fragment">看右邊 5-12-13：β 的對邊 5、斜邊 13 ⇒ $\sin\beta=\frac{5}{13}\approx0.385$</span>
+      <span class="step fragment">$\sin30^\circ=0.5$，所以 $\sin\alpha\gt\sin30^\circ\gt\sin\beta$</span>
+      <span class="step fragment">答：<span class="ans">(2)</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq">
+  <h2><span class="u">真題 1-2</span>112 學測 數學B 第 3 題</h2>
+  <div class="qimg"><span class="tag g">學測真題</span><span class="kind">單選</span><img src="img/real/g112B-3.png" alt="112 學測 數學B 第 3 題"></div>
+  <p class="src">📄 出處：大考中心 112 學測 數學B 第 3 題</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 1-2</span>112 學測 數學B 第 3 題</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/g112B-3.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">俯角 22° ＝ 繩索與「水平線」的夾角（畫出甲樓頂的水平線）</span>
+      <span class="step fragment">繩索是斜邊，水平距離 150 是 22° 的<b>鄰邊</b>：$150=L\cos22^\circ$</span>
+      <span class="step fragment">$L=\dfrac{150}{\cos22^\circ}$</span>
+      <span class="step fragment">答：<span class="ans">(4)</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq">
+  <h2><span class="u">真題 1-3</span>102 學測 數學 第 6 題</h2>
+  <div class="qimg"><span class="tag g">學測真題</span><span class="kind">單選</span><img src="img/real/g102-6.png" alt="102 學測 數學 第 6 題"></div>
+  <p class="src">📄 出處：大考中心 102 學測 數學 第 6 題</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 1-3</span>102 學測 數學 第 6 題</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/g102-6.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">設水平距離 d（不變），氣球高度 $h=d\tan\theta$</span>
+      <span class="step fragment">10:00：$h=0.577d$；10:10：$h=0.675d$ ⇒ 每 10 分鐘上升 $0.098d$（等速）</span>
+      <span class="step fragment">10:30：$h=0.577d+3\times0.098d=0.871d$ ⇒ $\tan\theta\approx0.871$</span>
+      <span class="step fragment">表中 $\tan41^\circ=0.869$ 最接近</span>
+      <span class="step fragment">答：<span class="ans">(3)</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq">
+  <h2><span class="u">真題 1-4</span>104 學測 數學 選填 A</h2>
+  <div class="qimg"><span class="tag g">學測真題</span><span class="kind">選填</span><img src="img/real/g104-A.png" alt="104 學測 數學 選填 A"></div>
+  <p class="src">📄 出處：大考中心 104 學測 數學 選填 A</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 1-4</span>104 學測 數學 選填 A</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/g104-A.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">設 B 到山腳水平距離 x，山高 $h=x\tan15^\circ=(x+37)\tan13^\circ$</span>
+      <span class="step fragment">$0.268x=0.231x+37\times0.231$ ⇒ $0.037x=8.547$ ⇒ $x=231$</span>
+      <span class="step fragment">$h=231\times0.268\approx61.9$，四捨五入 62 公丈</span>
+      <span class="step fragment">答：<span class="ans">62</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq tall">
+  <h2><span class="u">真題 1-5</span>111 學測 數學B 第 18～20 題（題組）</h2>
+  <div class="qimg"><span class="tag g">學測真題</span><span class="kind">題組</span><img src="img/real/g111B-T.png" alt="111 學測 數學B 第 18～20 題（題組）"></div>
+  <p class="src">📄 出處：大考中心 111 學測 數學B 第 18～20 題（題組）</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 1-5</span>111 學測 數學B 第 18～20 題（題組）</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/g111B-T.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">18. $18^\circ=18\times\frac{\pi}{180}=\frac{\pi}{10}$</span>
+      <span class="step fragment">19. 傾斜度的 sin ＝ 偏移距離 ÷ 塔高：$\frac{2.3}{48}\approx0.048$、$\frac{2.3}{19}\approx0.121$、$\frac{4}{57}\approx0.070$</span>
+      <span class="step fragment">0°～90° 時 sin 越大角越大 ⇒ $\theta_2\gt\theta_3\gt\theta_1$</span>
+      <span class="step fragment">20. 設塔高 L：偏移 $\frac L5$、$\frac{7L}{25}$，相差 $\frac{2L}{25}=20$ ⇒ $L=250$</span>
+      <span class="step fragment">塔頂高度＝$L\cos$：$\cos\alpha=\frac{2\sqrt6}{5}$ ⇒ $100\sqrt6$；$\cos\beta=\frac{24}{25}$ ⇒ $240$</span>
+      <span class="step fragment">相差 $100\sqrt6-240\approx4.95$ 公尺</span>
+      <span class="step fragment">答：<span class="ans">18. (4)　19. θ₂ &gt; θ₃ &gt; θ₁　20. 100√6 − 240</span></span>
+    </div>
+  </div>
+</section>
+<section class="divider">
+  <h2><span class="u">練習</span>單元 1 仿真練習</h2>
+  <p>以下為依常見題型自編的練習題，用來補足真題沒有涵蓋到的觀念。</p>
+</section>
+<section>
+  <h2><span class="u">練習 1-1</span>直角三角形求三角比</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★☆☆</span><br>△ABC 中 ∠C = 90°，AB = 13，BC = 5。求 sin A、cos A、tan A。</div>
+  <div class="sol">
+    <span class="step fragment">畢氏定理：$AC=\sqrt{13^2-5^2}=\sqrt{144}=12$</span>
+    <span class="step fragment">∠A 的對邊是 BC = 5，鄰邊 AC = 12，斜邊 AB = 13</span>
+    <span class="step fragment">答：<span class="ans">$\sin A=\frac{5}{13},\ \cos A=\frac{12}{13},\ \tan A=\frac{5}{12}$</span></span>
+  </div>
+  <div class="warn fragment">先確認「是哪個角」的對邊、鄰邊，對邊是「角對面那條邊」。</div>
+</section>
+
+<section>
+  <h2><span class="u">練習 1-2</span>已知 tan，求分式</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>θ 為銳角，$\tan\theta=\dfrac34$，求 $\dfrac{\sin\theta+2\cos\theta}{3\sin\theta-\cos\theta}$。</div>
+  <div class="sol">
+    <span class="step fragment">分子分母同除以 $\cos\theta$（不會是 0）：</span>
+    <span class="step fragment">$=\dfrac{\tan\theta+2}{3\tan\theta-1}=\dfrac{\frac34+2}{\frac94-1}=\dfrac{\frac{11}{4}}{\frac54}$</span>
+    <span class="step fragment">答：<span class="ans">$\dfrac{11}{5}$</span></span>
+  </div>
+  <div class="tip fragment">分子分母都是 sin、cos 的「一次齊次式」→ 同除 cos，全變成 tan。</div>
+</section>
+
+<section>
+  <h2><span class="u">練習 1-3</span>sin θ + cos θ 的老梗</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>θ 為銳角，$\sin\theta+\cos\theta=\dfrac75$。求 (1) $\sin\theta\cos\theta$　(2) $|\sin\theta-\cos\theta|$　(3) $\tan\theta+\cot\theta$</div>
+  <div class="sol">
+    <span class="step fragment">(1) 平方：$1+2\sin\theta\cos\theta=\dfrac{49}{25}$ ⇒ $\sin\theta\cos\theta=\dfrac{12}{25}$</span>
+    <span class="step fragment">(2) $(\sin\theta-\cos\theta)^2=1-2\cdot\dfrac{12}{25}=\dfrac1{25}$ ⇒ $|\sin\theta-\cos\theta|=\dfrac15$</span>
+    <span class="step fragment">(3) $\tan\theta+\cot\theta=\dfrac{\sin\theta}{\cos\theta}+\dfrac{\cos\theta}{\sin\theta}=\dfrac{\sin^2\theta+\cos^2\theta}{\sin\theta\cos\theta}=\dfrac{1}{\sin\theta\cos\theta}=\dfrac{25}{12}$</span>
+    <span class="step fragment">答：<span class="ans">$\frac{12}{25}$；$\frac15$；$\frac{25}{12}$</span>　（其實 sin θ、cos θ 就是 $\frac35,\frac45$ 這一組）</span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 1-4</span>餘角關係化簡</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★☆☆</span><br>求 $\sin^2 20^\circ+\sin^2 70^\circ+\tan25^\circ\tan65^\circ$ 的值。</div>
+  <div class="sol">
+    <span class="step fragment">$\sin70^\circ=\cos20^\circ$ ⇒ $\sin^220^\circ+\sin^270^\circ=\sin^220^\circ+\cos^220^\circ=1$</span>
+    <span class="step fragment">$\tan65^\circ=\cot25^\circ$ ⇒ $\tan25^\circ\tan65^\circ=1$</span>
+    <span class="step fragment">答：<span class="ans">2</span></span>
+  </div>
+  <div class="tip fragment">兩個角加起來 = 90° → 立刻想到餘角關係。</div>
+</section>
+
+<section>
+  <h2><span class="u">練習 1-5</span>測量塔高（應用題）</h2>
+  <div class="cols c64">
+    <div>
+      <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>在地面 A 點測得塔頂仰角 30°，朝塔前進 20 公尺到 B 點，測得仰角 45°。求塔高。</div>
+      <div class="sol">
+        <span class="step fragment">設塔高 h，B 到塔底距離 = $h/\tan45^\circ=h$</span>
+        <span class="step fragment">A 到塔底距離 = $h/\tan30^\circ=\sqrt3h$</span>
+        <span class="step fragment">$\sqrt3h-h=20$ ⇒ $h=\dfrac{20}{\sqrt3-1}=\dfrac{20(\sqrt3+1)}{2}$</span>
+        <span class="step fragment">答：<span class="ans">$10(\sqrt3+1)\approx27.3$ 公尺</span></span>
+      </div>
+    </div>
+    <div class="center">
+      <svg viewBox="0 0 300 220" width="330">
+        <line x1="10" y1="200" x2="290" y2="200" stroke="#9ca3af" stroke-width="2"/>
+        <line x1="260" y1="200" x2="260" y2="40" stroke="#1f2430" stroke-width="6"/>
+        <line x1="20" y1="200" x2="260" y2="40" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 4"/>
+        <line x1="100" y1="200" x2="260" y2="40" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="14" y="218" font-size="15">A</text><text x="94" y="218" font-size="15">B</text>
+        <text x="40" y="193" font-size="13" fill="#2563eb">30°</text><text x="120" y="193" font-size="13" fill="#dc2626">45°</text>
+        <text x="50" y="218" font-size="13">20</text><text x="266" y="125" font-size="15">h</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 1-6</span>89 項的和</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>求 $\cos^21^\circ+\cos^22^\circ+\cos^23^\circ+\cdots+\cos^289^\circ$。</div>
+  <div class="sol">
+    <span class="step fragment">頭尾配對：$\cos^2k^\circ+\cos^2(90-k)^\circ=\cos^2k^\circ+\sin^2k^\circ=1$</span>
+    <span class="step fragment">$k=1,2,\dots,44$ 共 44 對，每對 = 1 → 44</span>
+    <span class="step fragment">中間落單的 $\cos^245^\circ=\left(\frac{\sqrt2}{2}\right)^2=\frac12$</span>
+    <span class="step fragment">答：<span class="ans">$44\frac12=\frac{89}{2}$</span></span>
+  </div>
+  <div class="tip fragment">一長串角度相加 → 試試「頭尾配對」，常常湊出 90° 或 180°。</div>
+</section>
+</section>
+
+<!-- ================= 單元 2 廣義角與單位圓 ================= -->
+<section>
+<section class="cover" data-background-color="#3b2f5c" id="u2">
+  <div class="num">02</div>
+  <div class="ttl">廣義角與單位圓</div>
+  <div class="goal">學完你會：<br><b>① 角度可以超過 90°、超過 360°、甚至是負的</b><br><b>② 用座標定義三角函數，判斷各象限正負</b><br><b>③ 用「參考角」把任何角化成銳角來算</b></div>
+</section>
+
+<section>
+  <h2><span class="u">2-1</span>標準位置角、同界角</h2>
+  <div class="cols">
+    <div>
+      <p><b>標準位置</b>：頂點放原點，<b>始邊</b>放在 x 軸正向。</p>
+      <p>終邊<b>逆時針</b>轉 → 正角；<b>順時針</b>轉 → 負角。</p>
+      <p class="fragment">轉一圈 = 360°，終邊回到原位。所以</p>
+      <div class="box gold fragment">$\theta$ 與 $\theta+360^\circ\times k$（k 為整數）終邊相同，稱為<b>同界角</b></div>
+      <p class="fragment">例：30°、390°、−330°、750° 都是同界角。</p>
+    </div>
+    <div>
+      <h3 class="fragment">怎麼找「最小正同界角」？</h3>
+      <p class="fragment">一直加或減 360°，直到落在 $0^\circ\le\theta\lt360^\circ$：</p>
+      <p class="fragment">$1000^\circ-360^\circ\times2=280^\circ$</p>
+      <p class="fragment">$-500^\circ+360^\circ\times2=220^\circ$</p>
+      <div class="why fragment">同界角的終邊一樣 → 三角函數值<b>完全一樣</b>。所以先化成 0°～360° 再算。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">2-2</span>廣義角三角函數的定義</h2>
+  <div class="cols">
+    <div>
+      <p>θ 的終邊上任取一點 $P(x,y)$，$r=\overline{OP}=\sqrt{x^2+y^2}\gt0$</p>
+      <div class="box gold">
+        $$\sin\theta=\frac{y}{r},\quad\cos\theta=\frac{x}{r},\quad\tan\theta=\frac{y}{x}$$
+        $$\cot\theta=\frac{x}{y},\quad\sec\theta=\frac{r}{x},\quad\csc\theta=\frac{r}{y}$$
+      </div>
+      <p class="fragment">θ 是銳角時，x 是鄰邊、y 是對邊、r 是斜邊 → 和單元 1 <b>一模一樣</b>，只是現在 x、y 可以是負的。</p>
+    </div>
+    <div>
+      <h3 class="fragment">取 r = 1（單位圓）最方便</h3>
+      <div class="box blue fragment">單位圓上的點 $P=(\cos\theta,\ \sin\theta)$<br><span class="sm">x 座標就是 cos，y 座標就是 sin！</span></div>
+      <div class="warn fragment">x = 0（終邊在 y 軸）時 tan、sec 不存在；y = 0 時 cot、csc 不存在。</div>
+      <p class="fragment sm">前面的倒數、商數、平方關係<b>全部仍然成立</b>（因為 $x^2+y^2=r^2$）。</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">2-3</span>互動：單位圓</h2>
+  <div data-w="ucircle"></div>
+</section>
+
+<section>
+  <h2><span class="u">2-4</span>各象限的正負號</h2>
+  <div class="cols">
+    <div class="center">
+      <svg viewBox="0 0 300 300" width="330">
+        <line x1="10" y1="150" x2="290" y2="150" stroke="#9ca3af" stroke-width="2"/><line x1="150" y1="10" x2="150" y2="290" stroke="#9ca3af" stroke-width="2"/>
+        <text x="215" y="80" font-size="24" text-anchor="middle" font-weight="800">一 全正</text>
+        <text x="85" y="80" font-size="24" text-anchor="middle" font-weight="800" fill="#2563eb">二 sin 正</text>
+        <text x="85" y="225" font-size="24" text-anchor="middle" font-weight="800" fill="#059669">三 tan 正</text>
+        <text x="215" y="225" font-size="24" text-anchor="middle" font-weight="800" fill="#dc2626">四 cos 正</text>
+        <text x="215" y="110" font-size="14" text-anchor="middle">x+ y+</text><text x="85" y="110" font-size="14" text-anchor="middle">x− y+</text>
+        <text x="85" y="255" font-size="14" text-anchor="middle">x− y−</text><text x="215" y="255" font-size="14" text-anchor="middle">x+ y−</text>
+      </svg>
+    </div>
+    <div>
+      <div class="tip">「<b>一全、二正、三切、四餘</b>」<br>一：全部正　二：正弦 sin 正<br>三：正切 tan 正　四：餘弦 cos 正<br>（倒數那個跟著同號：csc 跟 sin、cot 跟 tan、sec 跟 cos）</div>
+      <div class="why fragment">sin 看 y（上正下負）；cos 看 x（右正左負）；tan = y/x，x、y 同號就是正（一、三象限）。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">2-5</span>象限角（終邊在軸上）的值</h2>
+  <table class="big" style="margin:0 auto">
+    <tr><th>θ</th><th>0°</th><th>90°</th><th>180°</th><th>270°</th><th>360°</th></tr>
+    <tr><td>點 P</td><td>(1,0)</td><td>(0,1)</td><td>(−1,0)</td><td>(0,−1)</td><td>(1,0)</td></tr>
+    <tr><td class="s">sin</td><td>0</td><td>1</td><td>0</td><td>−1</td><td>0</td></tr>
+    <tr><td class="c">cos</td><td>1</td><td>0</td><td>−1</td><td>0</td><td>1</td></tr>
+    <tr><td class="t">tan</td><td>0</td><td>不存在</td><td>0</td><td>不存在</td><td>0</td></tr>
+  </table>
+  <div class="tip fragment">不用背：在單位圓上找到那個點，<b>x 座標＝cos、y 座標＝sin</b>，直接讀出來。</div>
+  <div class="box fragment">值域：$-1\le\sin\theta\le1$，$-1\le\cos\theta\le1$，$\tan\theta$ 可以是任意實數。</div>
+</section>
+
+<section>
+  <h2><span class="u">2-6</span>參考角：把任何角變成銳角</h2>
+  <div class="cols">
+    <div>
+      <p><b>參考角</b>＝終邊與 <b>x 軸</b>所夾的銳角。</p>
+      <table>
+        <tr><th>θ 所在</th><th>參考角</th></tr>
+        <tr><td>第一象限</td><td>θ</td></tr>
+        <tr><td>第二象限</td><td>180° − θ</td></tr>
+        <tr><td>第三象限</td><td>θ − 180°</td></tr>
+        <tr><td>第四象限</td><td>360° − θ</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="box gold">三步驟求任意角三角函數值：<br>
+      ① 化成 0°～360° 的同界角<br>
+      ② 找參考角 → 算出「大小」<br>
+      ③ 依象限決定「正負號」</div>
+      <h3 class="fragment">例：$\cos 240^\circ$</h3>
+      <p class="fragment">240° 在第三象限，參考角 60°，cos 在第三象限為負</p>
+      <p class="fragment">$\cos240^\circ=-\cos60^\circ=-\dfrac12$</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">2-7</span>化簡公式（誘導公式）總整理</h2>
+  <div class="cols">
+    <div class="box">
+      <h3>負角（對稱 x 軸）</h3>
+      $\sin(-\theta)=-\sin\theta$<br>$\cos(-\theta)=\cos\theta$<br>$\tan(-\theta)=-\tan\theta$
+      <h3>180° ± θ</h3>
+      $\sin(180^\circ-\theta)=\sin\theta$，$\cos(180^\circ-\theta)=-\cos\theta$<br>
+      $\sin(180^\circ+\theta)=-\sin\theta$，$\cos(180^\circ+\theta)=-\cos\theta$<br>
+      $\tan(180^\circ\pm\theta)=\pm\tan\theta$
+      <h3>360° − θ</h3>
+      同負角：$\sin(360^\circ-\theta)=-\sin\theta$，$\cos(360^\circ-\theta)=\cos\theta$
+    </div>
+    <div>
+      <div class="box">
+      <h3>90° ± θ、270° ± θ（名稱要換）</h3>
+      $\sin(90^\circ+\theta)=\cos\theta$，$\cos(90^\circ+\theta)=-\sin\theta$<br>
+      $\tan(90^\circ+\theta)=-\cot\theta$<br>
+      $\sin(270^\circ-\theta)=-\cos\theta$，$\cos(270^\circ-\theta)=-\sin\theta$
+      </div>
+      <div class="tip fragment">「<b>奇變偶不變，符號看象限</b>」<br>90° 的<b>奇數</b>倍（90°、270°）→ sin↔cos、tan↔cot <b>名稱互換</b>；<b>偶數</b>倍（180°、360°）→ 名稱不變。<br>符號：把 θ 當成銳角，看原式落在哪個象限，用原函數判斷正負。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">例題</span>口訣怎麼用？</h2>
+  <div class="q"><span class="tag e">例題</span>化簡 $\cos(270^\circ+\theta)$。</div>
+  <div class="sol">
+    <span class="step fragment">270° = 90°×3，<b>奇數</b>倍 → cos 變成 <b>sin</b></span>
+    <span class="step fragment">把 θ 當銳角：270° + θ 在<b>第四象限</b>，原函數 cos 在第四象限為 <b>正</b></span>
+    <span class="step fragment">所以 $\cos(270^\circ+\theta)=+\sin\theta$　<span class="ans">$\sin\theta$</span></span>
+  </div>
+  <div class="q fragment"><span class="tag e">例題</span>$\sin 330^\circ$、$\tan(-135^\circ)$、$\cos 510^\circ$</div>
+  <div class="sol">
+    <span class="step fragment">$\sin330^\circ=\sin(360^\circ-30^\circ)=-\sin30^\circ=-\frac12$</span>
+    <span class="step fragment">$\tan(-135^\circ)=-\tan135^\circ=-(-\tan45^\circ)=1$</span>
+    <span class="step fragment">$\cos510^\circ=\cos150^\circ=-\cos30^\circ=-\frac{\sqrt3}{2}$</span>
+  </div>
+</section>
+
+
+<section class="divider">
+  <h2><span class="u">真題</span>單元 2 歷屆真題（6 題）</h2>
+  <p>題目原文取自大考中心公布之試題，詳解為本簡報自編。先讓學生作答，再按 ↓ 看詳解。</p>
+  <ol class="srclist"><li>100 學測 數學 第 8 題（多選）</li><li>101 學測 數學 第 12 題（多選）</li><li>105 學測 數學 第 2 題（單選）</li><li>99 學測 數學 第 8 題（多選）</li><li>109 學測 數學 第 7 題（單選）</li><li>112 學測 數學A 第 2 題（單選）</li></ol>
+  
+</section>
+<section class="realq">
+  <h2><span class="u">真題 2-1</span>100 學測 數學 第 8 題</h2>
+  <div class="qimg"><span class="tag g">學測真題</span><span class="kind">多選</span><img src="img/real/g100-8.png" alt="100 學測 數學 第 8 題"></div>
+  <p class="src">📄 出處：大考中心 100 學測 數學 第 8 題</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 2-1</span>100 學測 數學 第 8 題</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/g100-8.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">sin 負、cos 正 ⇒ 第四象限；$\cos\theta=\sqrt{1-\frac49}=\frac{\sqrt5}{3}$</span>
+      <span class="step fragment">(1) $\tan\theta=-\frac{2}{\sqrt5}\lt0$ ✔　(2) $\tan^2\theta=\frac45\gt\frac49$ ✔</span>
+      <span class="step fragment">(3) $\sin^2\theta=\frac49\lt\cos^2\theta=\frac59$ ✘　(4) $\sin2\theta=2\sin\theta\cos\theta\lt0$ ✘</span>
+      <span class="step fragment">(5) $\theta\approx-41.8^\circ$，$2\theta\approx-83.6^\circ$ 仍在第四象限 ✘</span>
+      <span class="step fragment">答：<span class="ans">(1)(2)</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq">
+  <h2><span class="u">真題 2-2</span>101 學測 數學 第 12 題</h2>
+  <div class="qimg"><span class="tag g">學測真題</span><span class="kind">多選</span><img src="img/real/g101-12.png" alt="101 學測 數學 第 12 題"></div>
+  <p class="src">📄 出處：大考中心 101 學測 數學 第 12 題</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 2-2</span>101 學測 數學 第 12 題</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/g101-12.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">tan 正且 y = −4 為負 ⇒ x 也為負，第三象限：$\frac{-4}{x}=\frac23$ ⇒ $x=-6$　(1) ✘</span>
+      <span class="step fragment">(2) $\overline{OP}=\sqrt{36+16}=2\sqrt{13}$ ✔　(3) $\cos\theta=\frac{-6}{2\sqrt{13}}=-\frac{3}{\sqrt{13}}$ ✘</span>
+      <span class="step fragment">(4) $\sin2\theta=\frac{2\tan\theta}{1+\tan^2\theta}=\frac{4/3}{13/9}=\frac{12}{13}\gt0$ ✔</span>
+      <span class="step fragment">(5) θ 可加 2kπ：$\frac\theta2$ 可能在第二或第四象限，cos 正負不一定 ✘</span>
+      <span class="step fragment">答：<span class="ans">(2)(4)</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq">
+  <h2><span class="u">真題 2-3</span>105 學測 數學 第 2 題</h2>
+  <div class="qimg"><span class="tag g">學測真題</span><span class="kind">單選</span><img src="img/real/g105-2.png" alt="105 學測 數學 第 2 題"></div>
+  <p class="src">📄 出處：大考中心 105 學測 數學 第 2 題</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 2-3</span>105 學測 數學 第 2 題</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/g105-2.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">全部化成參考角：$\sin146^\circ=\sin34^\circ$，$\sin219^\circ=-\sin39^\circ$，$\sin292^\circ=-\sin68^\circ$，$\sin365^\circ=\sin5^\circ$</span>
+      <span class="step fragment">負的兩個：$-\sin68^\circ\lt-\sin39^\circ$；正的三個：$\sin5^\circ\lt\sin34^\circ\lt\sin73^\circ$</span>
+      <span class="step fragment">由小到大第 3 個（中位數）是 $\sin5^\circ=\sin365^\circ$</span>
+      <span class="step fragment">答：<span class="ans">(5)</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq">
+  <h2><span class="u">真題 2-4</span>99 學測 數學 第 8 題</h2>
+  <div class="qimg"><span class="tag g">學測真題</span><span class="kind">多選</span><img src="img/real/g99-8.png" alt="99 學測 數學 第 8 題"></div>
+  <p class="src">📄 出處：大考中心 99 學測 數學 第 8 題</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 2-4</span>99 學測 數學 第 8 題</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/g99-8.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">$\cos\theta_1=\frac13\lt\frac{\sqrt2}{2}=\cos\frac\pi4$ ⇒ $\theta_1\gt\frac\pi4$　(1) ✘</span>
+      <span class="step fragment">參考角都是 $\theta_1$：$\theta_2=\pi-\theta_1$ ✔，$\theta_3=\pi+\theta_1$（cos 為 $-\frac13$）✔，$\theta_4=2\pi-\theta_1$</span>
+      <span class="step fragment">(4) 第四象限 sin 為負 ✘　(5) $\theta_4-\theta_3=\pi-2\theta_1\ne\frac\pi2$（因 $\theta_1\ne\frac\pi4$）✘</span>
+      <span class="step fragment">答：<span class="ans">(2)(3)</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq">
+  <h2><span class="u">真題 2-5</span>109 學測 數學 第 7 題</h2>
+  <div class="qimg"><span class="tag g">學測真題</span><span class="kind">單選</span><img src="img/real/g109-7.png" alt="109 學測 數學 第 7 題"></div>
+  <p class="src">📄 出處：大考中心 109 學測 數學 第 7 題</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 2-5</span>109 學測 數學 第 7 題</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/g109-7.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">$y=-\sqrt3x^3$ 是奇函數：圖形對稱於原點</span>
+      <span class="step fragment">P 在圖上、距原點 1 ⇒ 對稱點 −P 也是 ⇒ $Q=(-\cos\theta,-\sin\theta)$</span>
+      <span class="step fragment">$-\sin\theta=\sin(-\theta)$，所以是 $(-\cos\theta,\ \sin(-\theta))$</span>
+      <span class="step fragment">答：<span class="ans">(4)</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq">
+  <h2><span class="u">真題 2-6</span>112 學測 數學A 第 2 題</h2>
+  <div class="qimg"><span class="tag g">學測真題</span><span class="kind">單選</span><img src="img/real/g112A-2.png" alt="112 學測 數學A 第 2 題"></div>
+  <p class="src">📄 出處：大考中心 112 學測 數學A 第 2 題</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 2-6</span>112 學測 數學A 第 2 題</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/g112A-2.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">半徑垂直切線：$\overline{OC}\perp\overline{DE}$，且 $\overline{OC}=1$</span>
+      <span class="step fragment">△ODE 中 $\angle ODE=90^\circ-\theta$；直角△OCD 中 $\angle COD=\theta$</span>
+      <span class="step fragment">$\tan\theta=\dfrac{\overline{CD}}{\overline{OC}}=\overline{CD}$</span>
+      <span class="step fragment">答：<span class="ans">(5)</span></span>
+    </div>
+  </div>
+</section>
+<section class="divider">
+  <h2><span class="u">練習</span>單元 2 仿真練習</h2>
+  <p>以下為依常見題型自編的練習題，用來補足真題沒有涵蓋到的觀念。</p>
+</section>
+<section>
+  <h2><span class="u">練習 2-1</span>求值</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★☆☆</span><br>求 $\sin150^\circ$、$\cos225^\circ$、$\tan300^\circ$、$\sin(-120^\circ)$、$\cos780^\circ$。</div>
+  <div class="sol">
+    <span class="step fragment">$\sin150^\circ=\sin30^\circ=\frac12$（第二象限 sin 正）</span>
+    <span class="step fragment">$\cos225^\circ=-\cos45^\circ=-\frac{\sqrt2}{2}$（第三象限 cos 負）</span>
+    <span class="step fragment">$\tan300^\circ=-\tan60^\circ=-\sqrt3$（第四象限 tan 負）</span>
+    <span class="step fragment">$\sin(-120^\circ)=-\sin120^\circ=-\frac{\sqrt3}{2}$</span>
+    <span class="step fragment">$\cos780^\circ=\cos(780^\circ-720^\circ)=\cos60^\circ=\frac12$</span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 2-2</span>終邊上一點</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★☆☆</span><br>點 $P(-3,4)$ 在標準位置角 θ 的終邊上，求 $\sin\theta,\cos\theta,\tan\theta$。</div>
+  <div class="sol">
+    <span class="step fragment">$r=\sqrt{(-3)^2+4^2}=5$</span>
+    <span class="step fragment">$\sin\theta=\frac{y}{r}=\frac45$，$\cos\theta=\frac{x}{r}=-\frac35$，$\tan\theta=\frac{y}{x}=-\frac43$</span>
+    <span class="step fragment">答：<span class="ans">$\frac45,\ -\frac35,\ -\frac43$</span></span>
+  </div>
+  <div class="warn fragment">r 永遠是正的；正負號由 x、y 自己帶。</div>
+</section>
+
+<section>
+  <h2><span class="u">練習 2-3</span>給 sin 與條件，判斷象限</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>已知 $\sin\theta=\frac35$ 且 $\tan\theta\lt0$，求 $\cos\theta$、$\tan\theta$。</div>
+  <div class="sol">
+    <span class="step fragment">sin 正 → 第一或第二象限；tan 負 → 第二或第四象限 ⇒ <b>第二象限</b></span>
+    <span class="step fragment">$\cos^2\theta=1-\frac{9}{25}=\frac{16}{25}$，第二象限 cos 負 ⇒ $\cos\theta=-\frac45$</span>
+    <span class="step fragment">$\tan\theta=\frac{3/5}{-4/5}=-\frac34$</span>
+    <span class="step fragment">答：<span class="ans">$\cos\theta=-\frac45,\ \tan\theta=-\frac34$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 2-4</span>誘導公式綜合化簡</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>化簡 $\dfrac{\sin(180^\circ-\theta)\cos(90^\circ+\theta)\tan(180^\circ+\theta)}{\cos(-\theta)\sin(360^\circ-\theta)\tan(90^\circ-\theta)}$</div>
+  <div class="sol">
+    <span class="step fragment">分子：$\sin\theta\cdot(-\sin\theta)\cdot\tan\theta=-\sin^2\theta\tan\theta$</span>
+    <span class="step fragment">分母：$\cos\theta\cdot(-\sin\theta)\cdot\cot\theta=-\sin\theta\cos\theta\cdot\frac{\cos\theta}{\sin\theta}=-\cos^2\theta$</span>
+    <span class="step fragment">相除：$\dfrac{\sin^2\theta\tan\theta}{\cos^2\theta}=\tan^2\theta\cdot\tan\theta$</span>
+    <span class="step fragment">答：<span class="ans">$\tan^3\theta$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 2-5</span>比大小</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>設 $a=\sin160^\circ,\ b=\cos160^\circ,\ c=\tan160^\circ$，下列何者正確？<br>
+  <div class="opts"><span>(1) $a\gt b\gt c$</span><span>(2) $a\gt c\gt b$</span><span>(3) $c\gt a\gt b$</span><span>(4) $b\gt c\gt a$</span><span>(5) $c\gt b\gt a$</span></div></div>
+  <div class="sol">
+    <span class="step fragment">參考角 20°：$a=\sin20^\circ\approx0.34\gt0$</span>
+    <span class="step fragment">$b=-\cos20^\circ\approx-0.94$，$c=-\tan20^\circ\approx-0.36$</span>
+    <span class="step fragment">不用計算機：a 正、b c 負，a 最大；$\tan20^\circ\lt\tan30^\circ\approx0.58$，$\cos20^\circ\gt\cos30^\circ\approx0.87$ ⇒ $|c|\lt|b|$ ⇒ $c\gt b$</span>
+    <span class="step fragment">答：<span class="ans">(2) a &gt; c &gt; b</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 2-6</span>一長串 sin 相加</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>求 $\sin10^\circ+\sin20^\circ+\sin30^\circ+\cdots+\sin350^\circ$。</div>
+  <div class="sol">
+    <span class="step fragment">$\sin(360^\circ-\theta)=-\sin\theta$，所以 $\sin10^\circ+\sin350^\circ=0$、$\sin20^\circ+\sin340^\circ=0$ …</span>
+    <span class="step fragment">10°～170° 和 190°～350° 兩兩抵消，剩下 $\sin180^\circ=0$</span>
+    <span class="step fragment">答：<span class="ans">0</span></span>
+  </div>
+  <div class="tip fragment">在單位圓上看：這些點上下對稱，y 座標（sin）正負抵消。</div>
+</section>
+</section>
+
+<!-- ================= 單元 3 三角形 ================= -->
+<section>
+<section class="cover" data-background-color="#134e4a" id="u3">
+  <div class="num">03</div>
+  <div class="ttl">正弦定理、餘弦定理與三角形</div>
+  <div class="goal">學完你會：<br><b>① 三角形面積的 5 種算法</b><br><b>② 正弦定理、餘弦定理、投影定理</b><br><b>③ 解三角形（含 SSA 兩解）、中線與角平分線</b></div>
+</section>
+
+<section>
+  <h2><span class="u">3-0</span>符號約定</h2>
+  <div class="cols">
+    <div class="center">
+      <svg viewBox="0 0 320 240" width="380">
+        <polygon points="90,30 20,210 300,210" fill="#fff8ec" stroke="#1f2430" stroke-width="3"/>
+        <line x1="20" y1="210" x2="300" y2="210" stroke="#dc2626" stroke-width="5"/>
+        <line x1="300" y1="210" x2="90" y2="30" stroke="#2563eb" stroke-width="5"/>
+        <line x1="90" y1="30" x2="20" y2="210" stroke="#059669" stroke-width="5"/>
+        <text x="84" y="22" font-size="18" font-weight="700">A</text><text x="4" y="225" font-size="18" font-weight="700">B</text><text x="304" y="225" font-size="18" font-weight="700">C</text>
+        <text x="160" y="232" font-size="18" fill="#dc2626" font-weight="700">a</text>
+        <text x="205" y="110" font-size="18" fill="#2563eb" font-weight="700">b</text>
+        <text x="36" y="120" font-size="18" fill="#059669" font-weight="700">c</text>
+      </svg>
+    </div>
+    <div>
+      <p>小寫 a、b、c 是<b>對面</b>那個大寫角的對邊：</p>
+      <p>$a=\overline{BC}$（∠A 對面）<br>$b=\overline{CA}$（∠B 對面）<br>$c=\overline{AB}$（∠C 對面）</p>
+      <p>$s=\dfrac{a+b+c}{2}$（半周長）<br>R：外接圓半徑　r：內切圓半徑</p>
+      <div class="box gold">三角形基本事實：$A+B+C=180^\circ$；<b>大角對大邊</b>；任兩邊和 &gt; 第三邊</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">3-1</span>三角形面積公式</h2>
+  <div class="cols">
+    <div>
+      <p>從 A 作高 $h$ 到 BC：$h=c\sin B$</p>
+      <p>面積 $=\frac12\cdot a\cdot h=\frac12 ac\sin B$。同理：</p>
+      <div class="box gold">$$\Delta=\frac12ab\sin C=\frac12bc\sin A=\frac12ca\sin B$$<p class="center sm">「兩邊夾一角」：兩邊乘積的一半 × 夾角的 sin</p></div>
+      <div class="warn fragment">一定要用<b>夾角</b>！用錯角是最常見的錯。</div>
+    </div>
+    <div>
+      <h3 class="fragment">其他面積公式</h3>
+      <p class="fragment"><b>海龍公式</b>（三邊已知）：<br>$\Delta=\sqrt{s(s-a)(s-b)(s-c)}$</p>
+      <p class="fragment"><b>外接圓</b>：$\Delta=\dfrac{abc}{4R}$</p>
+      <p class="fragment"><b>內切圓</b>：$\Delta=rs$<br><span class="sm m">（從內心連三頂點，切成三個高都是 r 的三角形）</span></p>
+      <p class="fragment"><b>座標</b>：$\Delta=\frac12\left|x_1y_2-x_2y_1\right|$（向量 $(x_1,y_1),(x_2,y_2)$ 張成）</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">3-2</span>正弦定理</h2>
+  <div class="cols">
+    <div>
+      <div class="box gold">$$\frac{a}{\sin A}=\frac{b}{\sin B}=\frac{c}{\sin C}=2R$$</div>
+      <h3>為什麼？</h3>
+      <p class="fragment">① 由面積：$\frac12bc\sin A=\frac12ca\sin B$ ⇒ $\dfrac{a}{\sin A}=\dfrac{b}{\sin B}$</p>
+      <p class="fragment">② 等於 2R：作直徑 $BD=2R$，同弧所對圓周角 ∠D = ∠A，且 ∠BCD = 90°（半圓上的圓周角）⇒ $a=2R\sin A$</p>
+    </div>
+    <div>
+      <h3 class="fragment">常用變形</h3>
+      <p class="fragment">$a=2R\sin A,\ b=2R\sin B,\ c=2R\sin C$</p>
+      <p class="fragment">$a:b:c=\sin A:\sin B:\sin C$</p>
+      <div class="tip fragment">什麼時候用正弦定理？<br><b>知道「兩角一邊」</b>（ASA、AAS），或題目出現 <b>外接圓 R</b>，或「邊 ↔ 角的 sin」互換。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">3-3</span>餘弦定理</h2>
+  <div class="cols">
+    <div>
+      <div class="box gold">
+        $$a^2=b^2+c^2-2bc\cos A$$
+        $$b^2=c^2+a^2-2ca\cos B$$
+        $$c^2=a^2+b^2-2ab\cos C$$
+      </div>
+      <p class="fragment">移項得「求角版」：$\cos A=\dfrac{b^2+c^2-a^2}{2bc}$</p>
+      <div class="tip fragment">什麼時候用？<br><b>SAS（兩邊夾角）求第三邊</b><br><b>SSS（三邊）求角</b></div>
+    </div>
+    <div>
+      <div class="why fragment">把 A 放原點、AB 放 x 軸：$B=(c,0)$、$C=(b\cos A,\ b\sin A)$。<br>$a^2=(b\cos A-c)^2+(b\sin A)^2=b^2-2bc\cos A+c^2$ ✔</div>
+      <p class="fragment">A = 90° 時 $\cos A=0$ → 就是<b>畢氏定理</b>！餘弦定理是畢氏定理的「加強版」。</p>
+      <div class="tip fragment">判斷銳角／鈍角：<br>$a^2\lt b^2+c^2$ ⇔ A 銳角　$a^2=b^2+c^2$ ⇔ 直角　$a^2\gt b^2+c^2$ ⇔ 鈍角</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">3-4</span>投影定理</h2>
+  <div class="cols c64">
+    <div>
+      <div class="box gold">
+        $$a=b\cos C+c\cos B$$
+        $$b=c\cos A+a\cos C$$
+        $$c=a\cos B+b\cos A$$
+      </div>
+      <p class="fragment">意思：BC 這條邊，被 A 的垂足切成兩段，分別是 AB、AC 在 BC 上的<b>投影</b>。</p>
+      <div class="warn fragment">若 B 是鈍角，$\cos B\lt0$，公式依然成立（投影變成「減掉」）。</div>
+    </div>
+    <div class="center">
+      <svg viewBox="0 0 300 220" width="320">
+        <polygon points="110,30 20,190 280,190" fill="#fff8ec" stroke="#1f2430" stroke-width="3"/>
+        <line x1="110" y1="30" x2="110" y2="190" stroke="#9ca3af" stroke-width="2" stroke-dasharray="5 4"/>
+        <line x1="20" y1="196" x2="110" y2="196" stroke="#059669" stroke-width="5"/>
+        <line x1="110" y1="196" x2="280" y2="196" stroke="#2563eb" stroke-width="5"/>
+        <text x="30" y="215" font-size="15" fill="#059669">c·cosB</text><text x="170" y="215" font-size="15" fill="#2563eb">b·cosC</text>
+        <text x="104" y="22" font-size="16">A</text><text x="4" y="196" font-size="16">B</text><text x="284" y="196" font-size="16">C</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">3-5</span>互動：拖曳三角形驗證所有定理</h2>
+  <div data-w="tri"></div>
+</section>
+
+<section>
+  <h2><span class="u">3-6</span>解三角形：已知什麼 → 用什麼</h2>
+  <table style="margin:0 auto;font-size:.85em">
+    <tr><th>已知</th><th>先用</th><th>解的個數</th></tr>
+    <tr><td>SSS 三邊</td><td>餘弦定理求角</td><td>唯一</td></tr>
+    <tr><td>SAS 兩邊夾角</td><td>餘弦定理求第三邊</td><td>唯一</td></tr>
+    <tr><td>ASA／AAS 兩角一邊</td><td>內角和求第三角 → 正弦定理</td><td>唯一</td></tr>
+    <tr><td class="a">SSA 兩邊一對角</td><td>正弦定理 或 餘弦定理列二次方程</td><td class="a">0、1 或 2 個！</td></tr>
+  </table>
+  <div class="tip fragment">SSA 用<b>餘弦定理</b>最安全：已知 A、a、b，列 $a^2=b^2+c^2-2bc\cos A$，這是 c 的一元二次方程，<b>正根個數 = 三角形個數</b>。</div>
+</section>
+
+<section>
+  <h2><span class="u">3-7</span>互動：SSA 為什麼可能有兩解？</h2>
+  <div data-w="ssa"></div>
+</section>
+
+<section>
+  <h2><span class="u">3-8</span>中線定理、角平分線</h2>
+  <div class="cols">
+    <div class="box blue">
+      <h3>中線定理（巴布斯定理）</h3>
+      <p>M 為 BC 中點：</p>
+      $$\overline{AB}^2+\overline{AC}^2=2\left(\overline{AM}^2+\overline{BM}^2\right)$$
+      <p class="sm">證明：在 △ABM、△ACM 對 ∠AMB、∠AMC 用餘弦定理，兩角互補 cos 相反，相加消掉。</p>
+    </div>
+    <div class="box green">
+      <h3>內角平分線</h3>
+      <p>AD 平分 ∠A，D 在 BC 上：</p>
+      $$\frac{\overline{BD}}{\overline{DC}}=\frac{\overline{AB}}{\overline{AC}}=\frac{c}{b}$$
+      <p>長度（面積拆分）：$\frac12bc\sin A=\frac12c\,t\sin\frac A2+\frac12b\,t\sin\frac A2$</p>
+      $$\Rightarrow\ t=\overline{AD}=\frac{2bc\cos\frac A2}{b+c}$$
+    </div>
+  </div>
+</section>
+
+
+<section class="divider">
+  <h2><span class="u">真題</span>單元 3 歷屆真題（8 題）</h2>
+  <p>題目原文取自大考中心公布之試題，詳解為本簡報自編。先讓學生作答，再按 ↓ 看詳解。</p>
+  <ol class="srclist"><li>108 學測 數學 第 10 題（多選）</li><li>110 學測 數學 第 10 題（多選）</li><li>111 學測 數學A 第 8 題（多選）</li><li>105 學測 數學 第 12 題（多選）</li><li>96 學測 數學 選填 I</li><li>98 學測 數學 選填 I</li><li>114 學測 數學A 第 11 題（多選）</li><li>114 學測 數學A 選填 17</li></ol>
+  
+</section>
+<section class="realq">
+  <h2><span class="u">真題 3-1</span>108 學測 數學 第 10 題</h2>
+  <div class="qimg"><span class="tag g">學測真題</span><span class="kind">多選</span><img src="img/real/g108-10.png" alt="108 學測 數學 第 10 題"></div>
+  <p class="src">📄 出處：大考中心 108 學測 數學 第 10 題</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 3-1</span>108 學測 數學 第 10 題</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/g108-10.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">$100^\circ\lt A+B\lt120^\circ$ ⇒ $60^\circ\lt C\lt80^\circ$，三角都是銳角</span>
+      <span class="step fragment">銳角時 sin 遞增、cos 遞減：$A\lt B$ ⇒ (1) ✔、(3) ✘；$B\le60^\circ\lt C$ ⇒ (2) ✔</span>
+      <span class="step fragment">(4) $C\gt45^\circ$ ⇒ $\sin C\gt\cos C$ ✘</span>
+      <span class="step fragment">(5) 大角對大邊：C 最大 ⇒ $\overline{AB}=c$ 最長 ✘</span>
+      <span class="step fragment">答：<span class="ans">(1)(2)</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq">
+  <h2><span class="u">真題 3-2</span>110 學測 數學 第 10 題</h2>
+  <div class="qimg"><span class="tag g">學測真題</span><span class="kind">多選</span><img src="img/real/g110-10.png" alt="110 學測 數學 第 10 題"></div>
+  <p class="src">📄 出處：大考中心 110 學測 數學 第 10 題</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 3-2</span>110 學測 數學 第 10 題</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/g110-10.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">(1) 知 A ⇒ 兩邊夾一角 SAS，唯一 ✔</span>
+      <span class="step fragment">(2) 知 B：B 的對邊 $\overline{AC}=6$ 比鄰邊 $\overline{AB}=4$ 長 ⇒ SSA 只有一解 ✔</span>
+      <span class="step fragment">(3) 知 C：C 的對邊 $\overline{AB}=4$ 比 $\overline{AC}=6$ 短 ⇒ 可能兩解 ✘</span>
+      <span class="step fragment">(4) 面積 $=12\sin A$ ⇒ 只知 sin A，A 可銳可鈍 ✘　(5) $\sin C=\frac{4}{2R}$，同理 ✘</span>
+      <span class="step fragment">答：<span class="ans">(1)(2)</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq">
+  <h2><span class="u">真題 3-3</span>111 學測 數學A 第 8 題</h2>
+  <div class="qimg"><span class="tag g">學測真題</span><span class="kind">多選</span><img src="img/real/g111A-8.png" alt="111 學測 數學A 第 8 題"></div>
+  <p class="src">📄 出處：大考中心 111 學測 數學A 第 8 題</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 3-3</span>111 學測 數學A 第 8 題</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/g111A-8.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">$\overline{AB}=\sqrt5,\ \overline{BC}=\sqrt{10},\ \overline{CA}=\sqrt{17}$ ⇒ (1) ✔</span>
+      <span class="step fragment">(2) $\sin A:\sin C=a:c=\sqrt{10}:\sqrt5$ ⇒ $\sin A\gt\sin C$ ✘　(3) $17\gt5+10$ ⇒ B 鈍角 ✘</span>
+      <span class="step fragment">(4) $\cos B=\frac{5+10-17}{2\sqrt{50}}=-\frac{1}{5\sqrt2}$ ⇒ $\sin B=\frac{7}{5\sqrt2}=\frac{7\sqrt2}{10}$ ✔</span>
+      <span class="step fragment">(5) $2R=\frac{\sqrt{17}}{\sin B}=\frac{10\sqrt{17}}{7\sqrt2}\approx4.17$ ⇒ $R\approx2.08\gt2$ ✘</span>
+      <span class="step fragment">答：<span class="ans">(1)(4)</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq">
+  <h2><span class="u">真題 3-4</span>105 學測 數學 第 12 題</h2>
+  <div class="qimg"><span class="tag g">學測真題</span><span class="kind">多選</span><img src="img/real/g105-12.png" alt="105 學測 數學 第 12 題"></div>
+  <p class="src">📄 出處：大考中心 105 學測 數學 第 12 題</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 3-4</span>105 學測 數學 第 12 題</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/g105-12.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">已知 A、$c=5$、$a=4$（兩邊一對角）</span>
+      <span class="step fragment">$c\sin A=5\sin20^\circ\approx1.7\lt a=4\lt c=5$ ⇒ <b>兩個三角形</b>（C 可銳可鈍）</span>
+      <span class="step fragment">(2) 正弦定理 $\sin C=\frac{c\sin A}{a}$ 確定 ✔；(5) $R=\frac{a}{2\sin A}$ 確定 ✔</span>
+      <span class="step fragment">B、面積、內切圓半徑都會隨兩種三角形而不同 ✘</span>
+      <span class="step fragment">答：<span class="ans">(2)(5)</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq">
+  <h2><span class="u">真題 3-5</span>96 學測 數學 選填 I</h2>
+  <div class="qimg"><span class="tag g">學測真題</span><span class="kind">選填</span><img src="img/real/g96-I.png" alt="96 學測 數學 選填 I"></div>
+  <p class="src">📄 出處：大考中心 96 學測 數學 選填 I</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 3-5</span>96 學測 數學 選填 I</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/g96-I.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">坐標化：$A=(0,0),\ B=(3,0),\ C=5(\cos120^\circ,\sin120^\circ)=\left(-\frac52,\frac{5\sqrt3}{2}\right)$</span>
+      <span class="step fragment">$M=\frac{B+C}{2}=\left(\frac14,\frac{5\sqrt3}{4}\right)$</span>
+      <span class="step fragment">$\tan\angle BAM=\dfrac{5\sqrt3/4}{1/4}=5\sqrt3$</span>
+      <span class="step fragment">答：<span class="ans">5√3</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq">
+  <h2><span class="u">真題 3-6</span>98 學測 數學 選填 I</h2>
+  <div class="qimg"><span class="tag g">學測真題</span><span class="kind">選填</span><img src="img/real/g98-I.png" alt="98 學測 數學 選填 I"></div>
+  <p class="src">📄 出處：大考中心 98 學測 數學 選填 I</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 3-6</span>98 學測 數學 選填 I</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/g98-I.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">設 $\overline{AP}=x,\ \overline{AQ}=y$：$\frac12xy\sin A=\frac12\cdot\frac12\cdot10\cdot9\sin A$ ⇒ $xy=45$</span>
+      <span class="step fragment">餘弦定理：$\overline{PQ}^2=x^2+y^2-2xy\cdot\frac38\ge2xy-\frac34xy=\frac54\cdot45=\frac{225}{4}$（算幾）</span>
+      <span class="step fragment">等號在 $x=y=\sqrt{45}\approx6.7$（不超過 9、10，可行）⇒ 最小 $\frac{15}{2}$</span>
+      <span class="step fragment">答：<span class="ans">15/2</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq">
+  <h2><span class="u">真題 3-7</span>114 學測 數學A 第 11 題</h2>
+  <div class="qimg"><span class="tag g">學測真題</span><span class="kind">多選</span><img src="img/real/g114A-11.png" alt="114 學測 數學A 第 11 題"></div>
+  <p class="src">📄 出處：大考中心 114 學測 數學A 第 11 題</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 3-7</span>114 學測 數學A 第 11 題</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/g114A-11.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">△BCD 中 BP 平分 ∠B：$\overline{CP}:\overline{PD}=\overline{BC}:\overline{BD}=4:3$ ⇒ $\overline{CP}=\frac47\overline{CD}$　(1) ✘</span>
+      <span class="step fragment">$\overrightarrow{AP}=\frac37\overrightarrow{AC}+\frac47\overrightarrow{AD}=\frac27\overrightarrow{AB}+\frac37\overrightarrow{AC}$　(2) ✘</span>
+      <span class="step fragment">(3) $\cos A=\frac{36+25-16}{60}=\frac34$ ✔ ⇒ $\sin A=\frac{\sqrt7}{4}$，$\triangle ABC=\frac{15\sqrt7}{4}$</span>
+      <span class="step fragment">(4) $\triangle ACP=\frac27\triangle ABC=\frac{15\sqrt7}{14}$ ✔　(5) $\frac27\cdot\frac{45}{2}+\frac37\cdot25=\frac{120}{7}$ ✔</span>
+      <span class="step fragment">答：<span class="ans">(3)(4)(5)</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq">
+  <h2><span class="u">真題 3-8</span>114 學測 數學A 選填 17</h2>
+  <div class="qimg"><span class="tag g">學測真題</span><span class="kind">選填</span><img src="img/real/g114A-17.png" alt="114 學測 數學A 選填 17"></div>
+  <p class="src">📄 出處：大考中心 114 學測 數學A 選填 17</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 3-8</span>114 學測 數學A 選填 17</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/g114A-17.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">$\overline{AC}^2=9+9-2\cdot9\cdot(-\frac18)=\frac{81}{4}$ ⇒ $\overline{AC}=\frac92$</span>
+      <span class="step fragment">ABCD 圓內接 ⇒ $\angle ADC=180^\circ-\angle B$，$\cos\angle ADC=\frac18$</span>
+      <span class="step fragment">托勒密定理：$\overline{AC}\cdot\overline{BD}=\overline{AB}\cdot\overline{CD}+\overline{BC}\cdot\overline{AD}$ ⇒ $18=3(\overline{AD}+\overline{CD})$ ⇒ 和 = 6</span>
+      <span class="step fragment">△ACD 餘弦定理：$\frac{81}{4}=6^2-\frac94\overline{AD}\cdot\overline{CD}$ ⇒ 積 = 7</span>
+      <span class="step fragment">$t^2-6t+7=0$ ⇒ $t=3\pm\sqrt2$，$\overline{CD}\ge\overline{AD}$ ⇒ $\overline{CD}=3+\sqrt2$</span>
+      <span class="step fragment">答：<span class="ans">3 + √2</span></span>
+    </div>
+  </div>
+</section>
+<section class="divider">
+  <h2><span class="u">練習</span>單元 3 仿真練習</h2>
+  <p>以下為依常見題型自編的練習題，用來補足真題沒有涵蓋到的觀念。</p>
+</section>
+<section>
+  <h2><span class="u">練習 3-1</span>三邊求最大角</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★☆☆</span><br>△ABC 中 $a=7,\ b=5,\ c=3$，求最大角的度數與 △ABC 面積。</div>
+  <div class="sol">
+    <span class="step fragment">大角對大邊 → 最大角是 A</span>
+    <span class="step fragment">$\cos A=\dfrac{5^2+3^2-7^2}{2\cdot5\cdot3}=\dfrac{-15}{30}=-\dfrac12$ ⇒ $A=120^\circ$</span>
+    <span class="step fragment">面積 $=\frac12\cdot5\cdot3\cdot\sin120^\circ=\frac{15}{2}\cdot\frac{\sqrt3}{2}=\frac{15\sqrt3}{4}$</span>
+    <span class="step fragment">答：<span class="ans">120°；$\frac{15\sqrt3}{4}$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 3-2</span>SAS：第三邊、面積、外接圓</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>△ABC 中 $A=60^\circ,\ b=4,\ c=6$，求 $a$、面積、外接圓半徑 R。</div>
+  <div class="sol">
+    <span class="step fragment">餘弦定理：$a^2=16+36-2\cdot4\cdot6\cdot\frac12=28$ ⇒ $a=2\sqrt7$</span>
+    <span class="step fragment">面積 $=\frac12\cdot4\cdot6\cdot\frac{\sqrt3}{2}=6\sqrt3$</span>
+    <span class="step fragment">正弦定理：$2R=\dfrac{a}{\sin A}=\dfrac{2\sqrt7}{\sqrt3/2}=\dfrac{4\sqrt7}{\sqrt3}$ ⇒ $R=\dfrac{2\sqrt{21}}{3}$</span>
+    <span class="step fragment">答：<span class="ans">$a=2\sqrt7$，面積 $6\sqrt3$，$R=\frac{2\sqrt{21}}{3}$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 3-3</span>SSA 有幾個三角形？</h2>
+  <div class="q"><span class="tag f">分科題型</span><span class="lv">★★☆</span><br>△ABC 中 $A=30^\circ,\ b=8,\ a=5$。這樣的三角形有幾個？分別求 c。</div>
+  <div class="sol">
+    <span class="step fragment">餘弦定理：$25=64+c^2-2\cdot8\cdot c\cdot\frac{\sqrt3}{2}$ ⇒ $c^2-8\sqrt3c+39=0$</span>
+    <span class="step fragment">$c=\dfrac{8\sqrt3\pm\sqrt{192-156}}{2}=\dfrac{8\sqrt3\pm6}{2}=4\sqrt3\pm3$</span>
+    <span class="step fragment">$4\sqrt3\approx6.93\gt3$，兩根都是正的 → <b>兩個三角形</b></span>
+    <span class="step fragment">答：<span class="ans">2 個；$c=4\sqrt3+3$ 或 $4\sqrt3-3$</span></span>
+  </div>
+  <div class="tip fragment">快速判斷：$b\sin A=4\lt a=5\lt b=8$ → 兩解（回上一頁的互動圖驗證）。</div>
+</section>
+
+<section>
+  <h2><span class="u">練習 3-4</span>三邊 5、6、7 全套</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>三邊長 5、6、7 的三角形，求面積、內切圓半徑 r、外接圓半徑 R。</div>
+  <div class="sol">
+    <span class="step fragment">$s=\frac{5+6+7}{2}=9$，海龍：$\Delta=\sqrt{9\cdot4\cdot3\cdot2}=\sqrt{216}=6\sqrt6$</span>
+    <span class="step fragment">$r=\dfrac{\Delta}{s}=\dfrac{6\sqrt6}{9}=\dfrac{2\sqrt6}{3}$</span>
+    <span class="step fragment">$R=\dfrac{abc}{4\Delta}=\dfrac{210}{24\sqrt6}=\dfrac{35}{4\sqrt6}=\dfrac{35\sqrt6}{24}$</span>
+    <span class="step fragment">答：<span class="ans">$6\sqrt6$；$\frac{2\sqrt6}{3}$；$\frac{35\sqrt6}{24}$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 3-5</span>sin 比 → 邊比</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>△ABC 中 $\sin A:\sin B:\sin C=3:5:7$，求最大內角。</div>
+  <div class="sol">
+    <span class="step fragment">正弦定理：$a:b:c=\sin A:\sin B:\sin C=3:5:7$，設 $a=3k,\ b=5k,\ c=7k$</span>
+    <span class="step fragment">最大角 C：$\cos C=\dfrac{9k^2+25k^2-49k^2}{2\cdot3k\cdot5k}=\dfrac{-15}{30}=-\dfrac12$</span>
+    <span class="step fragment">答：<span class="ans">$C=120^\circ$</span></span>
+  </div>
+  <div class="tip fragment">只有比例時，設 $k$；k 最後會消掉。</div>
+</section>
+
+<section>
+  <h2><span class="u">練習 3-6</span>中線長</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>△ABC 中 $\overline{AB}=5,\ \overline{AC}=7,\ \overline{BC}=8$，M 為 BC 中點，求 $\overline{AM}$。</div>
+  <div class="sol">
+    <span class="step fragment">中線定理：$5^2+7^2=2(\overline{AM}^2+4^2)$</span>
+    <span class="step fragment">$74=2\overline{AM}^2+32$ ⇒ $\overline{AM}^2=21$</span>
+    <span class="step fragment">答：<span class="ans">$\sqrt{21}$</span></span>
+  </div>
+  <div class="tip fragment">另解：先用餘弦定理求 cos B，再在 △ABM 中用餘弦定理。</div>
+</section>
+
+<section>
+  <h2><span class="u">練習 3-7</span>角平分線長（面積拆分）</h2>
+  <div class="q"><span class="tag f">分科題型</span><span class="lv">★★☆</span><br>△ABC 中 $\overline{AB}=6,\ \overline{AC}=3,\ \angle A=120^\circ$，AD 平分 ∠A 交 BC 於 D，求 $\overline{AD}$。</div>
+  <div class="sol">
+    <span class="step fragment">△ABC = △ABD + △ADC，設 $\overline{AD}=t$，兩個小角都是 60°</span>
+    <span class="step fragment">$\frac12\cdot6\cdot3\sin120^\circ=\frac12\cdot6\cdot t\sin60^\circ+\frac12\cdot3\cdot t\sin60^\circ$</span>
+    <span class="step fragment">兩邊約掉 $\frac12\sin60^\circ$（因 $\sin120^\circ=\sin60^\circ$）：$18=9t$</span>
+    <span class="step fragment">答：<span class="ans">$\overline{AD}=2$</span></span>
+  </div>
+</section>
+</section>
+
+<!-- ================= 單元 4 弧度 ================= -->
+<section>
+<section class="cover" data-background-color="#1e293b" id="u4">
+  <div class="num">04</div>
+  <div class="ttl">弧度與扇形</div>
+  <div class="goal">學完你會：<br><b>① 知道「1 弧度」是什麼，會跟度互換</b><br><b>② 扇形的弧長、面積公式（超好用）</b><br><b>③ 為什麼高二以後幾乎都用弧度</b></div>
+</section>
+
+<section>
+  <h2><span class="u">4-1</span>什麼是「1 弧度」？</h2>
+  <div class="cols">
+    <div>
+      <div class="box gold">在半徑為 r 的圓上，<b>弧長剛好等於半徑 r</b> 時，所對的圓心角叫做 <b>1 弧度</b>（1 rad）。</div>
+      <p class="fragment">圓心角 θ（弧度）＝ $\dfrac{\text{弧長}}{\text{半徑}}$ ＝ 「弧長是幾個半徑長」</p>
+      <p class="fragment">整個圓周長 $2\pi r$ = $2\pi$ 個半徑 ⇒ 一圈 = $2\pi$ 弧度</p>
+      <div class="box blue fragment">$$360^\circ=2\pi\ \text{rad}\quad\Longrightarrow\quad\boxed{\pi=180^\circ}$$</div>
+    </div>
+    <div>
+      <p class="fragment">$1\text{ rad}=\dfrac{180^\circ}{\pi}\approx57.3^\circ$</p>
+      <p class="fragment">$1^\circ=\dfrac{\pi}{180}\text{ rad}\approx0.01745\text{ rad}$</p>
+      <div class="tip fragment"><b>度 → 弧度：× π/180</b><br><b>弧度 → 度：把 π 換成 180°</b></div>
+      <div class="warn fragment">寫弧度時通常<b>省略單位</b>：$\sin 2$ 是「2 弧度」的 sin，不是 2°！</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">4-2</span>常用角度對照表</h2>
+  <table class="big" style="margin:0 auto">
+    <tr><th>度</th><td>0°</td><td>30°</td><td>45°</td><td>60°</td><td>90°</td><td>120°</td><td>135°</td><td>150°</td><td>180°</td><td>270°</td><td>360°</td></tr>
+    <tr><th>弧度</th><td>0</td><td>$\frac{\pi}{6}$</td><td>$\frac{\pi}{4}$</td><td>$\frac{\pi}{3}$</td><td>$\frac{\pi}{2}$</td><td>$\frac{2\pi}{3}$</td><td>$\frac{3\pi}{4}$</td><td>$\frac{5\pi}{6}$</td><td>$\pi$</td><td>$\frac{3\pi}{2}$</td><td>$2\pi$</td></tr>
+  </table>
+  <div class="cols" style="margin-top:.6em">
+    <div class="sol fragment"><b>例：</b>$135^\circ=135\times\frac{\pi}{180}=\frac{3\pi}{4}$</div>
+    <div class="sol fragment"><b>例：</b>$\frac{7\pi}{6}=\frac{7\times180^\circ}{6}=210^\circ$</div>
+  </div>
+  <div class="tip fragment">把 $\frac{\pi}{6}$（30°）當基本單位：$\frac{5\pi}{6}$ 就是 5 個 30° = 150°。</div>
+</section>
+
+<section>
+  <h2><span class="u">4-3</span>扇形的弧長與面積</h2>
+  <div class="cols">
+    <div>
+      <p>半徑 r、圓心角 θ（<b>弧度</b>）的扇形：</p>
+      <div class="box gold">
+        $$\text{弧長 } s=r\theta$$
+        $$\text{面積 } A=\frac12r^2\theta=\frac12rs$$
+      </div>
+      <p class="fragment">周長 $=2r+s=2r+r\theta$（別忘了兩條半徑！）</p>
+    </div>
+    <div>
+      <div class="why fragment">扇形是整個圓的 $\dfrac{\theta}{2\pi}$：<br>弧長 $=2\pi r\cdot\dfrac{\theta}{2\pi}=r\theta$<br>面積 $=\pi r^2\cdot\dfrac{\theta}{2\pi}=\dfrac12r^2\theta$</div>
+      <div class="tip fragment">$\frac12rs$ 長得很像三角形面積「½ × 底 × 高」：把扇形想成底為 s、高為 r 的「彎曲三角形」。</div>
+      <div class="warn fragment">這兩個公式<b>只能用弧度</b>！用度要寫成 $\frac{\theta}{360}\cdot2\pi r$。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">4-4</span>互動：弧度與扇形</h2>
+  <div data-w="radian"></div>
+</section>
+
+<section>
+  <h2><span class="u">4-5</span>為什麼要用弧度？</h2>
+  <ul>
+    <li class="fragment">角度與長度用<b>同一種單位</b>（都是實數），圖形 $y=\sin x$ 的 x 軸才有意義</li>
+    <li class="fragment">公式變簡單：弧長 $r\theta$、面積 $\frac12r^2\theta$，沒有討厭的 $\frac{\pi}{180}$</li>
+    <li class="fragment">當 x 很小時 $\sin x\approx x$（x 用弧度）：$\sin0.01\approx0.0099998$</li>
+    <li class="fragment">微積分裡 $(\sin x)'=\cos x$ 只在弧度下成立（高三會學到）</li>
+  </ul>
+  <div class="box gold fragment">重要不等式：$0\lt x\lt\frac{\pi}{2}$ 時，$\sin x\lt x\lt\tan x$<br><span class="sm">（在單位圓上比較：三角形面積 &lt; 扇形面積 &lt; 大三角形面積）</span></div>
+</section>
+
+
+<section class="divider">
+  <h2><span class="u">真題</span>單元 4 歷屆真題（4 題）</h2>
+  <p>題目原文取自大考中心公布之試題，詳解為本簡報自編。先讓學生作答，再按 ↓ 看詳解。</p>
+  <ol class="srclist"><li>111 學測 數學B 第 18 題（單選）</li><li>98 學測 數學 第 2 題（單選）</li><li>106 學測 數學 第 6 題（單選）</li><li>105 指考 數學甲 第 2 題（單選）</li></ol>
+  
+</section>
+<section class="realq">
+  <h2><span class="u">真題 4-1</span>111 學測 數學B 第 18 題</h2>
+  <div class="qimg"><span class="tag g">學測真題</span><span class="kind">單選</span><img src="img/real/g111B-18.png" alt="111 學測 數學B 第 18 題"></div>
+  <p class="src">📄 出處：大考中心 111 學測 數學B 第 18 題</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 4-1</span>111 學測 數學B 第 18 題</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/g111B-18.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">度 → 弧度：乘 $\frac{\pi}{180}$</span>
+      <span class="step fragment">$18\times\frac{\pi}{180}=\frac{\pi}{10}$</span>
+      <span class="step fragment">答：<span class="ans">(4)</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq">
+  <h2><span class="u">真題 4-2</span>98 學測 數學 第 2 題</h2>
+  <div class="qimg"><span class="tag g">學測真題</span><span class="kind">單選</span><img src="img/real/g98-2.png" alt="98 學測 數學 第 2 題"></div>
+  <p class="src">📄 出處：大考中心 98 學測 數學 第 2 題</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 4-2</span>98 學測 數學 第 2 題</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/g98-2.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">$\pi^2$ 是<b>弧度</b>：$\pi^2\approx9.87$，減掉 $2\pi\approx6.28$ 得 $3.59$</span>
+      <span class="step fragment">$\pi\approx3.14\lt3.59\lt\frac{4\pi}{3}\approx4.19$ ⇒ 終邊在 180°～240° 之間</span>
+      <span class="step fragment">這段 cos 由 −1 增加到 $-\frac12$ ⇒ $-1\lt a\le-\frac12$</span>
+      <span class="step fragment">答：<span class="ans">(2)</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq">
+  <h2><span class="u">真題 4-3</span>106 學測 數學 第 6 題</h2>
+  <div class="qimg"><span class="tag g">學測真題</span><span class="kind">單選</span><img src="img/real/g106-6.png" alt="106 學測 數學 第 6 題"></div>
+  <p class="src">📄 出處：大考中心 106 學測 數學 第 6 題</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 4-3</span>106 學測 數學 第 6 題</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/g106-6.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">$\frac\pi2\approx1.57\le x\le\frac{3\pi}{2}\approx4.71$</span>
+      <span class="step fragment">$\cos x^\circ$：1.57°～4.71° 是很小的角，cos 值接近 1（&gt; 0）</span>
+      <span class="step fragment">$\cos x$（弧度）：x 在第二、三象限（含軸），$\cos x\le0$</span>
+      <span class="step fragment">所以 $\cos x^\circ\gt\cos x$ 恆成立，<b>0 個</b></span>
+      <span class="step fragment">答：<span class="ans">(1)</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq">
+  <h2><span class="u">真題 4-4</span>105 指考 數學甲 第 2 題</h2>
+  <div class="qimg"><span class="tag f">指考／分科真題</span><span class="kind">單選</span><img src="img/real/a105-2.png" alt="105 指考 數學甲 第 2 題"></div>
+  <p class="src">📄 出處：大考中心 105 指考 數學甲 第 2 題</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 4-4</span>105 指考 數學甲 第 2 題</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/a105-2.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">$2.6\pi=2\pi+0.6\pi$，$0.6\pi=108^\circ$</span>
+      <span class="step fragment">$\cos108^\circ=-\sin18^\circ\approx-0.309$，$\sin108^\circ\approx0.951$</span>
+      <span class="step fragment">$\tan\approx-3.08$，$\cot=\frac{\cos}{\sin}\approx-0.325$，$\sec\approx-3.24$，$\csc\approx1.05$</span>
+      <span class="step fragment">最接近 −0.309 的是 $\cot(2.6\pi)$</span>
+      <span class="step fragment">答：<span class="ans">(3)</span></span>
+    </div>
+  </div>
+</section>
+<section class="divider">
+  <h2><span class="u">練習</span>單元 4 仿真練習</h2>
+  <p>以下為依常見題型自編的練習題，用來補足真題沒有涵蓋到的觀念。</p>
+</section>
+<section>
+  <h2><span class="u">練習 4-1</span>換算</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★☆☆</span><br>(1) 把 135°、−210°、72° 化成弧度　(2) 把 $\frac{5\pi}{6}$、$\frac{11\pi}{4}$、2 化成度</div>
+  <div class="sol">
+    <span class="step fragment">(1) $135^\circ=\frac{3\pi}{4}$；$-210^\circ=-\frac{7\pi}{6}$；$72^\circ=\frac{72\pi}{180}=\frac{2\pi}{5}$</span>
+    <span class="step fragment">(2) $\frac{5\pi}{6}=150^\circ$；$\frac{11\pi}{4}=495^\circ$；$2\text{ rad}=\frac{360^\circ}{\pi}\approx114.6^\circ$</span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 4-2</span>扇形</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★☆☆</span><br>扇形半徑 6、圓心角 $\frac{2\pi}{3}$，求弧長、面積、周長。</div>
+  <div class="sol">
+    <span class="step fragment">弧長 $s=6\cdot\frac{2\pi}{3}=4\pi$</span>
+    <span class="step fragment">面積 $=\frac12\cdot36\cdot\frac{2\pi}{3}=12\pi$（或 $\frac12\cdot6\cdot4\pi$）</span>
+    <span class="step fragment">周長 $=6+6+4\pi=12+4\pi$</span>
+    <span class="step fragment">答：<span class="ans">$4\pi$；$12\pi$；$12+4\pi$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 4-3</span>周長固定，面積最大</h2>
+  <div class="q"><span class="tag f">分科題型</span><span class="lv">★★☆</span><br>用長 20 公分的鐵絲圍成扇形，問面積最大是多少？此時圓心角為幾弧度？</div>
+  <div class="sol">
+    <span class="step fragment">設半徑 r，弧長 $s=20-2r$</span>
+    <span class="step fragment">面積 $A=\frac12rs=\frac12r(20-2r)=10r-r^2=-(r-5)^2+25$</span>
+    <span class="step fragment">$r=5$ 時最大 25，此時 $s=10$，$\theta=\frac{s}{r}=2$</span>
+    <span class="step fragment">答：<span class="ans">最大面積 25 平方公分，圓心角 2 弧度</span></span>
+  </div>
+  <div class="tip fragment">面積用 $\frac12rs$ 比用 $\frac12r^2\theta$ 好算，因為 s 可以直接用 r 表示。</div>
+</section>
+
+<section>
+  <h2><span class="u">練習 4-4</span>時鐘問題</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>3 點 20 分時，時針與分針的夾角是多少弧度？</div>
+  <div class="sol">
+    <span class="step fragment">分針每分鐘走 6°：20 分 → 從 12 點方向轉 120°</span>
+    <span class="step fragment">時針每分鐘走 0.5°：3 點 20 分 → $90^\circ+20\times0.5^\circ=100^\circ$</span>
+    <span class="step fragment">夾角 $=120^\circ-100^\circ=20^\circ$</span>
+    <span class="step fragment">答：<span class="ans">$\frac{\pi}{9}$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 4-5</span>sin 1、sin 2、sin 3 比大小</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★★</span><br>（角度單位為弧度）將 $\sin1,\ \sin2,\ \sin3$ 由大到小排列。</div>
+  <div class="sol">
+    <span class="step fragment">$\pi\approx3.14$，2 和 3 都在第二象限，用 $\sin x=\sin(\pi-x)$ 拉回第一象限：</span>
+    <span class="step fragment">$\sin2=\sin(\pi-2)\approx\sin1.14$，$\sin3=\sin(\pi-3)\approx\sin0.14$</span>
+    <span class="step fragment">在 $(0,\frac{\pi}{2})$ 中 sin 遞增，且 $0.14\lt1\lt1.14$</span>
+    <span class="step fragment">答：<span class="ans">$\sin2\gt\sin1\gt\sin3$</span></span>
+  </div>
+  <div class="warn fragment">千萬別當成 1°、2°、3°！</div>
+</section>
+
+<section>
+  <h2><span class="u">練習 4-6</span>弓形面積</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>半徑 2 的圓中，圓心角 $\frac{\pi}{3}$ 的弦與弧所圍成的弓形面積是多少？</div>
+  <div class="sol">
+    <span class="step fragment">弓形 = 扇形 − 三角形</span>
+    <span class="step fragment">扇形 $=\frac12\cdot4\cdot\frac{\pi}{3}=\frac{2\pi}{3}$；三角形 $=\frac12\cdot2\cdot2\cdot\sin\frac{\pi}{3}=\sqrt3$</span>
+    <span class="step fragment">答：<span class="ans">$\frac{2\pi}{3}-\sqrt3$</span></span>
+  </div>
+</section>
+</section>
+
+<!-- ================= 單元 5 圖形 ================= -->
+<section>
+<section class="cover" data-background-color="#1e3a5f" id="u5">
+  <div class="num">05</div>
+  <div class="ttl">三角函數的圖形</div>
+  <div class="goal">學完你會：<br><b>① 畫出 y = sin x、cos x、tan x，說出週期、值域、對稱性</b><br><b>② 看懂 y = a sin(bx + c) + d 的四個參數</b><br><b>③ 疊合：a sin x + b cos x 化成一個 sin，求最大最小</b></div>
+</section>
+
+<section>
+  <h2><span class="u">5-1</span>週期函數</h2>
+  <div class="cols">
+    <div>
+      <div class="box gold">若存在正數 p，使得對所有 x 都有 $f(x+p)=f(x)$，則 f 為<b>週期函數</b>；最小的這種 p 叫<b>（最小正）週期</b>。</div>
+      <p class="fragment">轉一圈回到原點 ⇒ $\sin(x+2\pi)=\sin x$、$\cos(x+2\pi)=\cos x$，週期 $2\pi$</p>
+      <p class="fragment">$\tan(x+\pi)=\tan x$（對面的點 x、y 都變號，比值不變），週期 $\pi$</p>
+    </div>
+    <div>
+      <div class="why fragment">生活中的週期：潮汐、聲波、交流電、四季日照、摩天輪高度……都可以用 sin、cos 描述。</div>
+      <div class="tip fragment">畫一個週期的圖，然後一直「複製貼上」就是整個圖形。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">5-2</span>互動：從單位圓「長」出正弦波</h2>
+  <div data-w="wavegen"></div>
+</section>
+
+<section>
+  <h2><span class="u">5-3</span>三個圖形的性質比較</h2>
+  <table style="margin:0 auto;font-size:.8em">
+    <tr><th></th><th class="s">y = sin x</th><th class="c">y = cos x</th><th class="t">y = tan x</th></tr>
+    <tr><td>定義域</td><td>全體實數</td><td>全體實數</td><td>$x\ne\frac{\pi}{2}+k\pi$</td></tr>
+    <tr><td>值域</td><td>$[-1,1]$</td><td>$[-1,1]$</td><td>全體實數</td></tr>
+    <tr><td>週期</td><td>$2\pi$</td><td>$2\pi$</td><td>$\pi$</td></tr>
+    <tr><td>奇偶</td><td>奇函數（對稱原點）</td><td>偶函數（對稱 y 軸）</td><td>奇函數</td></tr>
+    <tr><td>最大值</td><td>1，在 $x=\frac{\pi}{2}+2k\pi$</td><td>1，在 $x=2k\pi$</td><td>無</td></tr>
+    <tr><td>最小值</td><td>−1，在 $x=-\frac{\pi}{2}+2k\pi$</td><td>−1，在 $x=\pi+2k\pi$</td><td>無</td></tr>
+    <tr><td>零點</td><td>$x=k\pi$</td><td>$x=\frac{\pi}{2}+k\pi$</td><td>$x=k\pi$</td></tr>
+    <tr><td>漸近線</td><td>無</td><td>無</td><td>$x=\frac{\pi}{2}+k\pi$</td></tr>
+  </table>
+  <div class="tip fragment">$\cos x=\sin(x+\frac{\pi}{2})$：cos 的圖就是 sin 的圖<b>向左移 $\frac{\pi}{2}$</b>。</div>
+</section>
+
+<section>
+  <h2><span class="u">5-4</span>y = a sin(bx + c) + d 四個參數</h2>
+  <div class="cols">
+    <div>
+      <p><b class="a">a：振幅</b>　圖形上下拉伸 |a| 倍；a&lt;0 上下翻轉</p>
+      <p><b class="a">b：頻率</b>　週期變成 $\dfrac{2\pi}{|b|}$（tan 為 $\dfrac{\pi}{|b|}$）</p>
+      <p><b class="a">c：相位</b>　$bx+c=b\left(x+\frac{c}{b}\right)$ → 平移 $\left|\frac cb\right|$（c/b &gt; 0 向左）</p>
+      <p><b class="a">d：鉛直平移</b>　整個圖上移 d</p>
+    </div>
+    <div>
+      <div class="box gold">
+        最大值 $=|a|+d$，最小值 $=-|a|+d$<br>
+        週期 $T=\dfrac{2\pi}{|b|}$
+      </div>
+      <div class="warn fragment">$y=\sin(2x+\frac{\pi}{3})$ 是 $y=\sin2x$ 向左移 $\frac{\pi}{6}$，<b>不是</b> $\frac{\pi}{3}$！一定要先把 b 提出來。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">5-5</span>互動：四個參數一起玩</h2>
+  <div data-w="graph"></div>
+</section>
+
+<section>
+  <h2><span class="u">5-6</span>疊合（化成一個 sin）</h2>
+  <div class="cols">
+    <div>
+      <p>$a\sin x+b\cos x$，提出 $r=\sqrt{a^2+b^2}$：</p>
+      <p>$=r\left(\dfrac ar\sin x+\dfrac br\cos x\right)$</p>
+      <p class="fragment">令 $\cos\varphi=\dfrac ar,\ \sin\varphi=\dfrac br$（因為 $(\frac ar)^2+(\frac br)^2=1$，一定找得到 φ）</p>
+      <p class="fragment">$=r(\sin x\cos\varphi+\cos x\sin\varphi)=r\sin(x+\varphi)$</p>
+      <div class="box gold fragment">$$a\sin x+b\cos x=\sqrt{a^2+b^2}\,\sin(x+\varphi)$$
+      最大值 $\sqrt{a^2+b^2}$，最小值 $-\sqrt{a^2+b^2}$</div>
+    </div>
+    <div>
+      <h3 class="fragment">例：$\sin x+\sqrt3\cos x$</h3>
+      <p class="fragment">$r=\sqrt{1+3}=2$</p>
+      <p class="fragment">$=2\left(\frac12\sin x+\frac{\sqrt3}{2}\cos x\right)=2\left(\sin x\cos\frac{\pi}{3}+\cos x\sin\frac{\pi}{3}\right)$</p>
+      <p class="fragment">$=2\sin\left(x+\frac{\pi}{3}\right)$，最大值 2</p>
+      <div class="tip fragment">疊合後的函數週期<b>不變</b>（仍是 2π），只是振幅與相位改變。（用到下一單元的和角公式）</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">5-7</span>互動：疊合</h2>
+  <div data-w="superpose"></div>
+</section>
+
+
+<section class="divider">
+  <h2><span class="u">真題</span>單元 5 歷屆真題（6 題）</h2>
+  <p>題目原文取自大考中心公布之試題，詳解為本簡報自編。先讓學生作答，再按 ↓ 看詳解。</p>
+  <ol class="srclist"><li>112 學測 數學A 第 12 題（多選）</li><li>114 學測 數學A 第 10 題（多選）</li><li>115 學測 數學A 第 11 題（多選）</li><li>115 學測 數學B 第 8 題（多選）</li><li>96 學測 數學 第 5 題（單選）</li><li>99 指考 數學甲 第 5 題（單選）</li></ol>
+  
+</section>
+<section class="realq">
+  <h2><span class="u">真題 5-1</span>112 學測 數學A 第 12 題</h2>
+  <div class="qimg"><span class="tag g">學測真題</span><span class="kind">多選</span><img src="img/real/g112A-12.png" alt="112 學測 數學A 第 12 題"></div>
+  <p class="src">📄 出處：大考中心 112 學測 數學A 第 12 題</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 5-1</span>112 學測 數學A 第 12 題</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/g112A-12.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">疊合：$f(x)=2\sin\left(x+\frac\pi3\right)$</span>
+      <span class="step fragment">(1) 對稱軸在最大／最小處：$x+\frac\pi3=\frac\pi2+k\pi$ ⇒ $x=\frac\pi6+k\pi$ ✔</span>
+      <span class="step fragment">(2) 一條過最大、一條過最小時 $f(a)=2,\ f(b)=-2$ ✘　(3) $x=0,\frac\pi3$ 兩個 ✘</span>
+      <span class="step fragment">(4) $\sin u=\frac14$ 在 $[\frac\pi3,\frac{7\pi}3)$ 的兩解和 $=3\pi$ ⇒ x 和 $=3\pi-\frac{2\pi}3=\frac{7\pi}3\gt2\pi$ ✘</span>
+      <span class="step fragment">(5) $4\sin^2\frac x2=2-2\cos x=2\sin\left(x-\frac\pi2\right)+2$，振幅、週期相同，可平移 ✔</span>
+      <span class="step fragment">答：<span class="ans">(1)(5)</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq">
+  <h2><span class="u">真題 5-2</span>114 學測 數學A 第 10 題</h2>
+  <div class="qimg"><span class="tag g">學測真題</span><span class="kind">多選</span><img src="img/real/g114A-10.png" alt="114 學測 數學A 第 10 題"></div>
+  <p class="src">📄 出處：大考中心 114 學測 數學A 第 10 題</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 5-2</span>114 學測 數學A 第 10 題</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/g114A-10.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">$y=\sin\pi x$ 週期 2：[0,1] 正拱、[1,2] 負拱、[2,3] 正拱</span>
+      <span class="step fragment">$x_1\lt x_2\lt1$ ⇒ 兩點都在第一個正拱 ⇒ $0\lt k\lt1$ ✔；第三拱也交 2 點，共 4 點 (2) ✘</span>
+      <span class="step fragment">(3) 對稱 $x=\frac12$：$x_1+x_2=1$ ✘</span>
+      <span class="step fragment">(4) $x_2=1-x_1,\ x_3=x_1+2$：$2(1-2x_1)=1+2x_1$ ⇒ $x_1=\frac16$ ⇒ $k=\frac12$ ✔</span>
+      <span class="step fragment">(5) 四點 x 和 $=1+5=6\gt5$ ✔</span>
+      <span class="step fragment">答：<span class="ans">(1)(4)(5)</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq">
+  <h2><span class="u">真題 5-3</span>115 學測 數學A 第 11 題</h2>
+  <div class="qimg"><span class="tag g">學測真題</span><span class="kind">多選</span><img src="img/real/g115A-11.png" alt="115 學測 數學A 第 11 題"></div>
+  <p class="src">📄 出處：大考中心 115 學測 數學A 第 11 題</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 5-3</span>115 學測 數學A 第 11 題</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/g115A-11.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">(0,1) 同時在 Γ 與每條 $L_m$ 上 ⇒ x = 0 永遠是交點，(1) ✘</span>
+      <span class="step fragment">(2) Γ 對稱於 y 軸，且 $b=ma+1=(-m)(-a)+1$ ✔</span>
+      <span class="step fragment">(3) $\cos\frac{10\pi}{3}=\cos\frac{4\pi}{3}=-\frac12\ne\frac12$ ✘</span>
+      <span class="step fragment">(4) $\cos\frac{\pi x}2=-1$ ⇔ $x=4k+2$；又 $-1=mx+1$ ⇒ $\frac1m=-\frac x2=-(2k+1)$ 奇數 ✔</span>
+      <span class="step fragment">(5) 反例：交點 (1,0) ⇒ $m=-1$，$y=1-x$ 與 Γ 交於 x = 0,1,2，3 個 ✘</span>
+      <span class="step fragment">答：<span class="ans">(2)(4)</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq">
+  <h2><span class="u">真題 5-4</span>115 學測 數學B 第 8 題</h2>
+  <div class="qimg"><span class="tag g">學測真題</span><span class="kind">多選</span><img src="img/real/g115B-8.png" alt="115 學測 數學B 第 8 題"></div>
+  <p class="src">📄 出處：大考中心 115 學測 數學B 第 8 題</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 5-4</span>115 學測 數學B 第 8 題</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/g115B-8.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">$\sin(\theta+\pi)=-\sin\theta$ ⇒ 原式 $=-3\sin\frac{\pi x}{5}+3$ ⇒ (5) ✔</span>
+      <span class="step fragment">$\sin(\theta-\pi)=-\sin\theta$ 也一樣 ⇒ (3) ✔</span>
+      <span class="step fragment">(1) 振幅變 6 ✘　(2) 週期改變 ✘　(4) 鉛直平移變 −3 ✘</span>
+      <span class="step fragment">答：<span class="ans">(3)(5)</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq">
+  <h2><span class="u">真題 5-5</span>96 學測 數學 第 5 題</h2>
+  <div class="qimg"><span class="tag g">學測真題</span><span class="kind">單選</span><img src="img/real/g96-5.png" alt="96 學測 數學 第 5 題"></div>
+  <p class="src">📄 出處：大考中心 96 學測 數學 第 5 題</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 5-5</span>96 學測 數學 第 5 題</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/g96-5.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">$|\sin x|\le1$ ⇒ 只需看 $-10\pi\le x\le10\pi$</span>
+      <span class="step fragment">x &gt; 0：$(0,\pi)$ 1 個；每個正拱 $[2k\pi,(2k+1)\pi]$，k = 1～4，直線高度 &lt; 1，各 2 個 ⇒ 共 9 個</span>
+      <span class="step fragment">兩函數都是奇函數 ⇒ x &lt; 0 也 9 個，再加原點 ⇒ 19 個（奇數且 &lt; 20）</span>
+      <span class="step fragment">答：<span class="ans">(3)</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq tall">
+  <h2><span class="u">真題 5-6</span>99 指考 數學甲 第 5 題</h2>
+  <div class="qimg"><span class="tag f">指考／分科真題</span><span class="kind">單選</span><img src="img/real/a99-5.png" alt="99 指考 數學甲 第 5 題"></div>
+  <p class="src">📄 出處：大考中心 99 指考 數學甲 第 5 題</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 5-6</span>99 指考 數學甲 第 5 題</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/a99-5.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">週期：$\sin2x+3\cos2x$ 週期 π，其他兩個 2π ⇒ 振盪最快的 f</span>
+      <span class="step fragment">振幅：$3\sin x-\cos x$ 為 $\sqrt{10}\approx3.16$，$2\sin x+2\cos x$ 為 $2\sqrt2\approx2.83$</span>
+      <span class="step fragment">圖中 g 的波峰比 h 高 ⇒ $g=3\sin x-\cos x$、$h=2\sin x+2\cos x$，對應選項 (3)</span>
+      <span class="step fragment">答：<span class="ans">(3)</span></span>
+    </div>
+  </div>
+</section>
+<section class="divider">
+  <h2><span class="u">練習</span>單元 5 仿真練習</h2>
+  <p>以下為依常見題型自編的練習題，用來補足真題沒有涵蓋到的觀念。</p>
+</section>
+<section>
+  <h2><span class="u">練習 5-1</span>讀出四個參數</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★☆☆</span><br>$y=3\sin\left(2x-\frac{\pi}{3}\right)+1$，求振幅、週期、最大值、最小值，以及它由 $y=3\sin2x$ 怎麼平移得到。</div>
+  <div class="sol">
+    <span class="step fragment">振幅 3；週期 $\frac{2\pi}{2}=\pi$</span>
+    <span class="step fragment">最大 $3+1=4$；最小 $-3+1=-2$</span>
+    <span class="step fragment">$2x-\frac{\pi}{3}=2\left(x-\frac{\pi}{6}\right)$ ⇒ 向<b>右</b>移 $\frac{\pi}{6}$，再向上移 1</span>
+    <span class="step fragment">答：<span class="ans">3；π；4；−2；右移 π/6、上移 1</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 5-2</span>疊合求最大值</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>$f(x)=\sin x+\sqrt3\cos x$。求 f 的最大值、週期，以及在 $0\le x\lt2\pi$ 中取得最大值的 x。</div>
+  <div class="sol">
+    <span class="step fragment">$f(x)=2\sin\left(x+\frac{\pi}{3}\right)$，最大值 2，週期 $2\pi$</span>
+    <span class="step fragment">最大時 $x+\frac{\pi}{3}=\frac{\pi}{2}+2k\pi$ ⇒ $x=\frac{\pi}{6}+2k\pi$</span>
+    <span class="step fragment">答：<span class="ans">最大值 2，週期 2π，$x=\frac{\pi}{6}$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 5-3</span>疊合求值域</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★☆☆</span><br>求 $y=3\sin x+4\cos x+1$ 的最大值與最小值。</div>
+  <div class="sol">
+    <span class="step fragment">$3\sin x+4\cos x=5\sin(x+\varphi)$，其中 $\cos\varphi=\frac35,\sin\varphi=\frac45$</span>
+    <span class="step fragment">$-5\le5\sin(x+\varphi)\le5$ ⇒ $-4\le y\le6$</span>
+    <span class="step fragment">答：<span class="ans">最大 6，最小 −4</span></span>
+  </div>
+  <div class="tip fragment">只問最大最小時，不用求 φ，直接 $\pm\sqrt{a^2+b^2}$。</div>
+</section>
+
+<section>
+  <h2><span class="u">練習 5-4</span>週期判斷（多選）</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>下列哪些函數的（最小正）週期為 π？（多選）
+  <div class="opts"><span>(1) $y=\sin2x$</span><span>(2) $y=|\sin x|$</span><span>(3) $y=\sin^2x$</span><span>(4) $y=\tan x$</span><span>(5) $y=\cos\frac{x}{2}$</span></div></div>
+  <div class="sol">
+    <span class="step fragment">(1) $\frac{2\pi}{2}=\pi$ ✔　(4) tan 週期 π ✔</span>
+    <span class="step fragment">(2) 把 sin 負的部分翻上來，一個「拱」長 π ✔</span>
+    <span class="step fragment">(3) $\sin^2x=\frac{1-\cos2x}{2}$，週期 $\frac{2\pi}{2}=\pi$ ✔</span>
+    <span class="step fragment">(5) $\frac{2\pi}{1/2}=4\pi$ ✘</span>
+    <span class="step fragment">答：<span class="ans">(1)(2)(3)(4)</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 5-5</span>由圖形求函數</h2>
+  <div class="q"><span class="tag f">分科題型</span><span class="lv">★★☆</span><br>$y=A\sin(\omega x+\varphi)$，$A\gt0,\ \omega\gt0,\ |\varphi|\lt\frac{\pi}{2}$。圖形在 $x=\frac{\pi}{12}$ 有最大值 2，下一個最小值在 $x=\frac{7\pi}{12}$。求 A、ω、φ。</div>
+  <div class="sol">
+    <span class="step fragment">最大值 2 ⇒ $A=2$</span>
+    <span class="step fragment">最大到相鄰最小是半個週期：$\frac T2=\frac{7\pi}{12}-\frac{\pi}{12}=\frac{\pi}{2}$ ⇒ $T=\pi$ ⇒ $\omega=\frac{2\pi}{T}=2$</span>
+    <span class="step fragment">最大值處：$2\cdot\frac{\pi}{12}+\varphi=\frac{\pi}{2}+2k\pi$ ⇒ $\varphi=\frac{\pi}{3}+2k\pi$，取 $\varphi=\frac{\pi}{3}$</span>
+    <span class="step fragment">答：<span class="ans">$y=2\sin\left(2x+\frac{\pi}{3}\right)$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 5-6</span>換元成二次函數</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>求 $f(x)=\cos2x+2\sin x$ 的最大值與最小值。</div>
+  <div class="sol">
+    <span class="step fragment">$\cos2x=1-2\sin^2x$（倍角公式），令 $t=\sin x$，$-1\le t\le1$</span>
+    <span class="step fragment">$f=1-2t^2+2t=-2\left(t-\frac12\right)^2+\frac32$</span>
+    <span class="step fragment">$t=\frac12$ 時最大 $\frac32$；t 離 $\frac12$ 最遠的 $t=-1$ 時最小 $1-2-2=-3$</span>
+    <span class="step fragment">答：<span class="ans">最大 $\frac32$，最小 −3</span></span>
+  </div>
+  <div class="warn fragment">換元後一定要寫 t 的範圍 $[-1,1]$，頂點不在範圍內時答案會不同！</div>
+</section>
+
+<section>
+  <h2><span class="u">練習 5-7</span>圖形交點個數</h2>
+  <div class="q"><span class="tag f">分科題型</span><span class="lv">★★★</span><br>方程式 $\sin x=\frac{x}{10}$ 有幾個實數解？</div>
+  <div class="sol">
+    <span class="step fragment">畫 $y=\sin x$ 與直線 $y=\frac{x}{10}$；直線在 $|x|\gt10$ 時 $|y|\gt1$，不可能相交，只看 $[-10,10]$（$10\approx3.18\pi$）</span>
+    <span class="step fragment">x &gt; 0：$(0,\pi)$ 一個；$(\pi,2\pi)$ sin 為負，無；$(2\pi,3\pi)$ 拱高 1 &gt; 直線約 0.63～0.94，兩個；$(3\pi,10]$ sin 為負，無 → 共 3 個</span>
+    <span class="step fragment">兩個都是奇函數 → x &lt; 0 也 3 個；再加上 x = 0</span>
+    <span class="step fragment">答：<span class="ans">7 個</span></span>
+  </div>
+</section>
+</section>
+
+<!-- ================= 單元 6 和差角 ================= -->
+<section>
+<section class="cover" data-background-color="#3b2f5c" id="u6">
+  <div class="num">06</div>
+  <div class="ttl">和差角、倍角、半角、積化和差</div>
+  <div class="goal">學完你會：<br><b>① 和差角公式（所有公式的「祖先」）</b><br><b>② 二倍角、三倍角、半角（降冪）、萬能公式</b><br><b>③ 積化和差、和差化積</b><br>重點：<b>每一個都能從和角公式推出來</b>，忘了就自己推！</div>
+</section>
+
+<section>
+  <h2><span class="u">6-1</span>先證明：$\cos(\alpha-\beta)$</h2>
+  <div class="cols c64">
+    <div>
+      <p>單位圓上取 $P=(\cos\alpha,\sin\alpha)$、$Q=(\cos\beta,\sin\beta)$，$\angle POQ=\alpha-\beta$</p>
+      <p class="fragment"><b>用距離公式：</b><br>$\overline{PQ}^2=(\cos\alpha-\cos\beta)^2+(\sin\alpha-\sin\beta)^2$<br>$=2-2(\cos\alpha\cos\beta+\sin\alpha\sin\beta)$</p>
+      <p class="fragment"><b>用餘弦定理</b>（△POQ，兩邊都是 1）：<br>$\overline{PQ}^2=1+1-2\cos(\alpha-\beta)$</p>
+      <div class="box gold fragment">比較兩式：$\cos(\alpha-\beta)=\cos\alpha\cos\beta+\sin\alpha\sin\beta$</div>
+    </div>
+    <div>
+      <p class="fragment">其他的都由它推出：</p>
+      <p class="fragment">① β 換成 −β：<br>$\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta$</p>
+      <p class="fragment">② 用 $\sin\theta=\cos(\frac{\pi}{2}-\theta)$：<br>$\sin(\alpha+\beta)=\cos\left((\tfrac{\pi}{2}-\alpha)-\beta\right)$<br>$=\sin\alpha\cos\beta+\cos\alpha\sin\beta$</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">6-2</span>互動：看得見的和角公式</h2>
+  <div data-w="sumangle"></div>
+</section>
+
+<section>
+  <h2><span class="u">6-3</span>和差角公式（全部）</h2>
+  <div class="box gold big">
+    $$\sin(\alpha\pm\beta)=\sin\alpha\cos\beta\pm\cos\alpha\sin\beta$$
+    $$\cos(\alpha\pm\beta)=\cos\alpha\cos\beta\mp\sin\alpha\sin\beta$$
+    $$\tan(\alpha\pm\beta)=\frac{\tan\alpha\pm\tan\beta}{1\mp\tan\alpha\tan\beta}$$
+  </div>
+  <div class="cols">
+    <div class="tip">sin：「<b>sin cos、cos sin，符號相同</b>」<br>cos：「<b>cos cos、sin sin，符號相反</b>」</div>
+    <div class="why fragment">tan 公式：$\dfrac{\sin(\alpha+\beta)}{\cos(\alpha+\beta)}$ 分子分母同除 $\cos\alpha\cos\beta$ 就得到。</div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">例題</span>算出 15°、75° 的值</h2>
+  <div class="q"><span class="tag e">例題</span>求 $\sin75^\circ$、$\cos75^\circ$、$\tan15^\circ$。</div>
+  <div class="sol">
+    <span class="step fragment">$\sin75^\circ=\sin(45^\circ+30^\circ)=\frac{\sqrt2}{2}\cdot\frac{\sqrt3}{2}+\frac{\sqrt2}{2}\cdot\frac12=\dfrac{\sqrt6+\sqrt2}{4}$</span>
+    <span class="step fragment">$\cos75^\circ=\cos45^\circ\cos30^\circ-\sin45^\circ\sin30^\circ=\dfrac{\sqrt6-\sqrt2}{4}$</span>
+    <span class="step fragment">$\tan15^\circ=\tan(45^\circ-30^\circ)=\dfrac{1-\frac{\sqrt3}{3}}{1+\frac{\sqrt3}{3}}=\dfrac{3-\sqrt3}{3+\sqrt3}=2-\sqrt3$</span>
+  </div>
+  <div class="box fragment">建議背起來：$\sin15^\circ=\cos75^\circ=\frac{\sqrt6-\sqrt2}{4}$，$\sin75^\circ=\cos15^\circ=\frac{\sqrt6+\sqrt2}{4}$，$\tan15^\circ=2-\sqrt3$，$\tan75^\circ=2+\sqrt3$</div>
+</section>
+
+<section>
+  <h2><span class="u">6-4</span>二倍角公式（令 β = α）</h2>
+  <div class="cols">
+    <div class="box gold">
+      $$\sin2\theta=2\sin\theta\cos\theta$$
+      $$\begin{aligned}\cos2\theta&=\cos^2\theta-\sin^2\theta\\&=2\cos^2\theta-1\\&=1-2\sin^2\theta\end{aligned}$$
+      $$\tan2\theta=\frac{2\tan\theta}{1-\tan^2\theta}$$
+    </div>
+    <div>
+      <div class="why fragment">$\sin(\theta+\theta)=\sin\theta\cos\theta+\cos\theta\sin\theta$<br>$\cos(\theta+\theta)=\cos^2\theta-\sin^2\theta$，再用 $\sin^2+\cos^2=1$ 換成只剩 cos 或只剩 sin。</div>
+      <div class="tip fragment">cos 2θ 有<b>三種長相</b>，要看題目想留下 sin 還是 cos 來挑。<br>只有 sin → 用 $1-2\sin^2\theta$；只有 cos → 用 $2\cos^2\theta-1$。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">6-5</span>半角公式（降冪公式）</h2>
+  <div class="cols">
+    <div>
+      <p>把 $\cos2\theta$ 的兩種長相移項：</p>
+      <div class="box gold">
+        $$\sin^2\theta=\frac{1-\cos2\theta}{2}\qquad\cos^2\theta=\frac{1+\cos2\theta}{2}$$
+        $$\tan^2\theta=\frac{1-\cos2\theta}{1+\cos2\theta}$$
+      </div>
+      <p class="sm">「降冪」：平方（二次）變成一次的 cos 2θ，積分、求週期很好用。</p>
+    </div>
+    <div>
+      <p class="fragment">θ 換成 $\frac{\theta}{2}$ 就是<b>半角公式</b>：</p>
+      <div class="box fragment">
+        $$\sin\frac\theta2=\pm\sqrt{\frac{1-\cos\theta}{2}},\ \cos\frac\theta2=\pm\sqrt{\frac{1+\cos\theta}{2}}$$
+        $$\tan\frac\theta2=\frac{\sin\theta}{1+\cos\theta}=\frac{1-\cos\theta}{\sin\theta}$$
+      </div>
+      <div class="warn fragment">± 由 $\frac\theta2$ 落在哪個象限決定，不是兩個都對！（tan 的分式版本不必判斷正負）</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">6-6</span>三倍角公式</h2>
+  <div class="cols">
+    <div class="box gold">
+      $$\sin3\theta=3\sin\theta-4\sin^3\theta$$
+      $$\cos3\theta=4\cos^3\theta-3\cos\theta$$
+      $$\tan3\theta=\frac{3\tan\theta-\tan^3\theta}{1-3\tan^2\theta}$$
+    </div>
+    <div>
+      <p class="fragment"><b>推導 sin 3θ：</b></p>
+      <p class="fragment">$\sin(2\theta+\theta)=\sin2\theta\cos\theta+\cos2\theta\sin\theta$</p>
+      <p class="fragment">$=2\sin\theta\cos^2\theta+(1-2\sin^2\theta)\sin\theta$</p>
+      <p class="fragment">$=2\sin\theta(1-\sin^2\theta)+\sin\theta-2\sin^3\theta$</p>
+      <p class="fragment">$=3\sin\theta-4\sin^3\theta$ ✔</p>
+      <div class="tip fragment">sin 版「3 減 4」，cos 版「4 減 3」，正負號剛好相反。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">6-7</span>萬能公式（全部用 tan 半角表示）</h2>
+  <div class="cols">
+    <div>
+      <p>令 $t=\tan\dfrac\theta2$：</p>
+      <div class="box gold">
+        $$\sin\theta=\frac{2t}{1+t^2}\quad\cos\theta=\frac{1-t^2}{1+t^2}\quad\tan\theta=\frac{2t}{1-t^2}$$
+      </div>
+    </div>
+    <div>
+      <div class="why fragment">$\sin\theta=2\sin\frac\theta2\cos\frac\theta2=\dfrac{2\sin\frac\theta2\cos\frac\theta2}{\sin^2\frac\theta2+\cos^2\frac\theta2}$，分子分母同除 $\cos^2\frac\theta2$ 就得到 $\frac{2t}{1+t^2}$。</div>
+      <div class="tip fragment">常用：已知 $\tan\theta=t$，馬上得到 $\sin2\theta=\frac{2t}{1+t^2}$、$\cos2\theta=\frac{1-t^2}{1+t^2}$。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">6-8</span>積化和差</h2>
+  <div class="cols">
+    <div class="box gold">
+      $$\sin\alpha\cos\beta=\tfrac12[\sin(\alpha+\beta)+\sin(\alpha-\beta)]$$
+      $$\cos\alpha\sin\beta=\tfrac12[\sin(\alpha+\beta)-\sin(\alpha-\beta)]$$
+      $$\cos\alpha\cos\beta=\tfrac12[\cos(\alpha+\beta)+\cos(\alpha-\beta)]$$
+      $$\sin\alpha\sin\beta=-\tfrac12[\cos(\alpha+\beta)-\cos(\alpha-\beta)]$$
+    </div>
+    <div>
+      <div class="why fragment">把 $\sin(\alpha+\beta)$ 與 $\sin(\alpha-\beta)$ 兩式相加：<br>$\sin(\alpha+\beta)+\sin(\alpha-\beta)=2\sin\alpha\cos\beta$<br>其他三個同理（相減、或用 cos 的兩式）。</div>
+      <div class="warn fragment">最後一個有<b>負號</b>：$\sin\alpha\sin\beta=\frac12[\cos(\alpha-\beta)-\cos(\alpha+\beta)]$</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">6-9</span>和差化積</h2>
+  <div class="cols">
+    <div class="box gold">
+      $$\sin A+\sin B=2\sin\tfrac{A+B}{2}\cos\tfrac{A-B}{2}$$
+      $$\sin A-\sin B=2\cos\tfrac{A+B}{2}\sin\tfrac{A-B}{2}$$
+      $$\cos A+\cos B=2\cos\tfrac{A+B}{2}\cos\tfrac{A-B}{2}$$
+      $$\cos A-\cos B=-2\sin\tfrac{A+B}{2}\sin\tfrac{A-B}{2}$$
+    </div>
+    <div>
+      <div class="why fragment">在積化和差中令 $\alpha+\beta=A,\ \alpha-\beta=B$，則 $\alpha=\frac{A+B}{2},\ \beta=\frac{A-B}{2}$，代回即可。</div>
+      <div class="tip fragment">「正加正，正在前；正減正，餘在前；餘加餘，餘並肩；餘減餘，負正弦」</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">6-10</span>公式家族樹（忘了就照著推）</h2>
+  <div class="center" style="font-size:.75em;line-height:1.8">
+    <div class="box gold" style="display:inline-block">$\cos(\alpha-\beta)$（距離公式＋餘弦定理證明）</div><br>
+    ↓ β→−β、餘角關係<br>
+    <div class="box" style="display:inline-block">和差角 sin、cos、tan</div><br>
+    <span style="display:inline-grid;grid-template-columns:1fr 1fr 1fr;gap:1em;width:100%">
+      <span>↙ β = α<br><span class="box" style="display:inline-block">二倍角</span><br>↓ 移項<br><span class="box" style="display:inline-block">降冪／半角</span><br>↓ 除以 cos²<br><span class="box" style="display:inline-block">萬能公式</span></span>
+      <span>↓ 2θ + θ<br><span class="box" style="display:inline-block">三倍角</span></span>
+      <span>↘ 兩式相加減<br><span class="box" style="display:inline-block">積化和差</span><br>↓ 換變數<br><span class="box" style="display:inline-block">和差化積</span></span>
+    </span>
+  </div>
+</section>
+
+
+<section class="divider">
+  <h2><span class="u">真題</span>單元 6 歷屆真題（7 題）</h2>
+  <p>題目原文取自大考中心公布之試題，詳解為本簡報自編。先讓學生作答，再按 ↓ 看詳解。</p>
+  <ol class="srclist"><li>114 學測 數學A 第 5 題（單選）</li><li>103 學測 數學 選填 H</li><li>102 學測 數學 選填 G</li><li>99 學測 數學 選填 E</li><li>112 學測 數學A 第 18～20 題（題組）</li><li>104 學測 數學 第 9 題（多選）</li><li>115 分科 數學甲 第 3 題（單選）</li></ol>
+  
+</section>
+<section class="realq">
+  <h2><span class="u">真題 6-1</span>114 學測 數學A 第 5 題</h2>
+  <div class="qimg"><span class="tag g">學測真題</span><span class="kind">單選</span><img src="img/real/g114A-5.png" alt="114 學測 數學A 第 5 題"></div>
+  <p class="src">📄 出處：大考中心 114 學測 數學A 第 5 題</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 6-1</span>114 學測 數學A 第 5 題</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/g114A-5.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">$\sin2\theta\gt\sin\theta$ ⇔ $\sin\theta(2\cos\theta-1)\gt0$</span>
+      <span class="step fragment">$\cos2\theta\gt\cos\theta$ ⇔ $2\cos^2\theta-\cos\theta-1\gt0$ ⇔ $(2\cos\theta+1)(\cos\theta-1)\gt0$ ⇔ $\cos\theta\lt-\frac12$</span>
+      <span class="step fragment">此時 $2\cos\theta-1\lt0$，需 $\sin\theta\lt0$；$\cos\theta\lt-\frac12$ 且 $\sin\theta\lt0$ ⇒ $\pi\lt\theta\lt\frac{4\pi}{3}$</span>
+      <span class="step fragment">$b-a=\frac43-1=\frac13$</span>
+      <span class="step fragment">答：<span class="ans">(1)</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq">
+  <h2><span class="u">真題 6-2</span>103 學測 數學 選填 H</h2>
+  <div class="qimg"><span class="tag g">學測真題</span><span class="kind">選填</span><img src="img/real/g103-H.png" alt="103 學測 數學 選填 H"></div>
+  <p class="src">📄 出處：大考中心 103 學測 數學 選填 H</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 6-2</span>103 學測 數學 選填 H</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/g103-H.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">△ABE：$\angle BAE=15^\circ$，$\angle ABE=60^\circ-15^\circ=45^\circ$，$\angle AEB=120^\circ$</span>
+      <span class="step fragment">正弦定理：$\overline{AE}=\frac{\sin45^\circ}{\sin120^\circ}=\frac{\sqrt6}{3}$，$\overline{BE}=\frac{\sin15^\circ}{\sin120^\circ}=\frac{\sqrt2}{2}-\frac{\sqrt6}{6}$</span>
+      <span class="step fragment">三個外圍三角形全等 ⇒ $\overline{BF}=\overline{AE}$</span>
+      <span class="step fragment">$\overline{EF}=\overline{BF}-\overline{BE}=\frac{\sqrt6}{3}-\frac{\sqrt2}{2}+\frac{\sqrt6}{6}=\frac{\sqrt6}{2}-\frac{\sqrt2}{2}$</span>
+      <span class="step fragment">答：<span class="ans">√6/2 − √2/2</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq">
+  <h2><span class="u">真題 6-3</span>102 學測 數學 選填 G</h2>
+  <div class="qimg"><span class="tag g">學測真題</span><span class="kind">選填</span><img src="img/real/g102-G.png" alt="102 學測 數學 選填 G"></div>
+  <p class="src">📄 出處：大考中心 102 學測 數學 選填 G</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 6-3</span>102 學測 數學 選填 G</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/g102-G.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">弦 AB 對的圓周角是 C，圓心角 2C 的一半 = C ⇒ $\cos C=\frac{d}{R}=\frac28=\frac14$</span>
+      <span class="step fragment">同理 BC：$\cos A=\frac78$；$\sin C=\frac{\sqrt{15}}{4}$，$\sin A=\frac{\sqrt{15}}{8}$</span>
+      <span class="step fragment">和角：$\sin B=\sin(A+C)=\frac{\sqrt{15}}8\cdot\frac14+\frac78\cdot\frac{\sqrt{15}}4=\frac{\sqrt{15}}{4}$</span>
+      <span class="step fragment">$\overline{AC}=2R\sin B=16\cdot\frac{\sqrt{15}}{4}=4\sqrt{15}$</span>
+      <span class="step fragment">答：<span class="ans">4√15</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq">
+  <h2><span class="u">真題 6-4</span>99 學測 數學 選填 E</h2>
+  <div class="qimg"><span class="tag g">學測真題</span><span class="kind">選填</span><img src="img/real/g99-E.png" alt="99 學測 數學 選填 E"></div>
+  <p class="src">📄 出處：大考中心 99 學測 數學 選填 E</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 6-4</span>99 學測 數學 選填 E</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/g99-E.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">設 $\angle ABC=\alpha$：直角△ABC 中 $\cos\alpha=\frac{\overline{AB}}{\overline{BC}}=\frac56$</span>
+      <span class="step fragment">二倍角：$\cos2\alpha=2\cos^2\alpha-1=\frac{50}{36}-1=\frac{7}{18}$</span>
+      <span class="step fragment">直角△ABD：$\overline{BD}=\frac{\overline{AB}}{\cos2\alpha}=5\cdot\frac{18}{7}=\frac{90}{7}$</span>
+      <span class="step fragment">答：<span class="ans">90/7</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq tall">
+  <h2><span class="u">真題 6-5</span>112 學測 數學A 第 18～20 題（題組）</h2>
+  <div class="qimg"><span class="tag g">學測真題</span><span class="kind">題組</span><img src="img/real/g112A-T.png" alt="112 學測 數學A 第 18～20 題（題組）"></div>
+  <p class="src">📄 出處：大考中心 112 學測 數學A 第 18～20 題（題組）</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 6-5</span>112 學測 數學A 第 18～20 題（題組）</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/g112A-T.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">18. △OAP 等腰（$\overline{AO}=\overline{AP}=1$），底角 θ ⇒ $\overline{OP}=2\cos\theta$</span>
+      <span class="step fragment">19. $\cos\theta=\frac45$，$P=\frac85(\cos\theta,\sin\theta)=\left(\frac{32}{25},\frac{24}{25}\right)$</span>
+      <span class="step fragment">$\angle BOQ=90^\circ-\theta$，△OBQ 等腰 ⇒ $\overline{OQ}=4\cos(90^\circ-\theta)=4\sin\theta=\frac{12}5$</span>
+      <span class="step fragment">Q 方向角 $90^\circ+\theta$：$Q=\frac{12}5(-\sin\theta,\cos\theta)=\left(-\frac{36}{25},\frac{48}{25}\right)$</span>
+      <span class="step fragment">$\overrightarrow{AP}=\left(\frac{7}{25},\frac{24}{25}\right)$，$\overrightarrow{BQ}=\left(\frac{14}{25},\frac{48}{25}\right)=2\overrightarrow{AP}$ ✔</span>
+      <span class="step fragment">20. A 到 BQ 距離 $=\frac{|3\cdot24-0\cdot7|}{25}=\frac{72}{25}$；梯形面積 $\frac{(1+2)}{2}\cdot\frac{72}{25}=\frac{108}{25}$</span>
+      <span class="step fragment">答：<span class="ans">18. (4)　19. Q(−36/25, 48/25)　20. 72/25；108/25</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq">
+  <h2><span class="u">真題 6-6</span>104 學測 數學 第 9 題</h2>
+  <div class="qimg"><span class="tag g">學測真題</span><span class="kind">多選</span><img src="img/real/g104-9.png" alt="104 學測 數學 第 9 題"></div>
+  <p class="src">📄 出處：大考中心 104 學測 數學 第 9 題</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 6-6</span>104 學測 數學 第 9 題</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/g104-9.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">四段等弦把半圓分成 4 等分，每段圓心角 45°</span>
+      <span class="step fragment">$\overrightarrow{MD}$ 方向角 θ+90° ⇒ $\overrightarrow{MC}$：θ+45°，$\overrightarrow{MB}$：θ，$\overrightarrow{MA}$：θ−45°</span>
+      <span class="step fragment">(1) ✘　(2) ✔　(3) $|\overrightarrow{MA}|^2=64$ ✘　(4) MB、MD 夾 90° ⇒ 內積 0 ✔</span>
+      <span class="step fragment">(5) $\overrightarrow{BD}=\overrightarrow{MD}-\overrightarrow{MB}$ 是「相減」不是相加 ✘</span>
+      <span class="step fragment">答：<span class="ans">(2)(4)</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq">
+  <h2><span class="u">真題 6-7</span>115 分科 數學甲 第 3 題</h2>
+  <div class="qimg"><span class="tag f">指考／分科真題</span><span class="kind">單選</span><img src="img/real/a115-3.png" alt="115 分科 數學甲 第 3 題"></div>
+  <p class="src">📄 出處：大考中心 115 分科 數學甲 第 3 題</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 6-7</span>115 分科 數學甲 第 3 題</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/a115-3.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">和角展開：$\sin\left(x+\frac\pi3\right)=\frac12\sin x+\frac{\sqrt3}{2}\cos x$</span>
+      <span class="step fragment">$f(x)=\frac32\sin x-\frac{\sqrt3}2\cos x$</span>
+      <span class="step fragment">疊合最大值 $\sqrt{\frac94+\frac34}=\sqrt3$</span>
+      <span class="step fragment">答：<span class="ans">(3)</span></span>
+    </div>
+  </div>
+</section>
+<section class="divider">
+  <h2><span class="u">練習</span>單元 6 仿真練習</h2>
+  <p>以下為依常見題型自編的練習題，用來補足真題沒有涵蓋到的觀念。</p>
+</section>
+<section>
+  <h2><span class="u">練習 6-1</span>和角求值</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>α、β 皆為銳角，$\sin\alpha=\frac35,\ \cos\beta=\frac{5}{13}$，求 $\sin(\alpha+\beta)$、$\cos(\alpha+\beta)$，並判斷 α + β 是銳角還是鈍角。</div>
+  <div class="sol">
+    <span class="step fragment">$\cos\alpha=\frac45$，$\sin\beta=\frac{12}{13}$（銳角都取正）</span>
+    <span class="step fragment">$\sin(\alpha+\beta)=\frac35\cdot\frac5{13}+\frac45\cdot\frac{12}{13}=\frac{15+48}{65}=\frac{63}{65}$</span>
+    <span class="step fragment">$\cos(\alpha+\beta)=\frac45\cdot\frac5{13}-\frac35\cdot\frac{12}{13}=\frac{20-36}{65}=-\frac{16}{65}$</span>
+    <span class="step fragment">cos 為負 ⇒ α+β 為鈍角。答：<span class="ans">$\frac{63}{65}$；$-\frac{16}{65}$；鈍角</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 6-2</span>已知 tan 求倍角</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★☆☆</span><br>$\tan\alpha=2$，求 $\sin2\alpha$、$\cos2\alpha$、$\tan2\alpha$。</div>
+  <div class="sol">
+    <span class="step fragment">萬能公式：$\sin2\alpha=\frac{2\cdot2}{1+4}=\frac45$</span>
+    <span class="step fragment">$\cos2\alpha=\frac{1-4}{1+4}=-\frac35$</span>
+    <span class="step fragment">$\tan2\alpha=\frac{2\cdot2}{1-4}=-\frac43$</span>
+    <span class="step fragment">答：<span class="ans">$\frac45,\ -\frac35,\ -\frac43$</span>（不用判斷 α 在哪個象限！）</span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 6-3</span>tan 和角的逆用</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>求 $\tan20^\circ+\tan25^\circ+\tan20^\circ\tan25^\circ$。</div>
+  <div class="sol">
+    <span class="step fragment">$20^\circ+25^\circ=45^\circ$：$\tan45^\circ=\dfrac{\tan20^\circ+\tan25^\circ}{1-\tan20^\circ\tan25^\circ}=1$</span>
+    <span class="step fragment">⇒ $\tan20^\circ+\tan25^\circ=1-\tan20^\circ\tan25^\circ$</span>
+    <span class="step fragment">答：<span class="ans">1</span></span>
+  </div>
+  <div class="tip fragment">推廣：$\alpha+\beta=45^\circ$ ⇒ $(1+\tan\alpha)(1+\tan\beta)=2$（競賽題會用到！）</div>
+</section>
+
+<section>
+  <h2><span class="u">練習 6-4</span>連乘 cos：乘上 sin 的技巧</h2>
+  <div class="q"><span class="tag f">分科題型</span><span class="lv">★★★</span><br>求 $\cos20^\circ\cos40^\circ\cos80^\circ$。</div>
+  <div class="sol">
+    <span class="step fragment">令原式 = P，兩邊乘 $\sin20^\circ$，反覆用 $2\sin x\cos x=\sin2x$：</span>
+    <span class="step fragment">$8\sin20^\circ\cdot P=4\cdot(2\sin20^\circ\cos20^\circ)\cos40^\circ\cos80^\circ=4\sin40^\circ\cos40^\circ\cos80^\circ$</span>
+    <span class="step fragment">$=2\sin80^\circ\cos80^\circ=\sin160^\circ=\sin20^\circ$</span>
+    <span class="step fragment">⇒ $P=\dfrac{\sin20^\circ}{8\sin20^\circ}$。答：<span class="ans">$\frac18$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 6-5</span>積化和差求值</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>求 (1) $\sin75^\circ\sin15^\circ$　(2) $\cos75^\circ\cos15^\circ$　(3) $\sin75^\circ\cos15^\circ$</div>
+  <div class="sol">
+    <span class="step fragment">(1) $=\frac12[\cos60^\circ-\cos90^\circ]=\frac12\cdot\frac12=\frac14$</span>
+    <span class="step fragment">(2) $=\frac12[\cos90^\circ+\cos60^\circ]=\frac14$</span>
+    <span class="step fragment">(3) $=\frac12[\sin90^\circ+\sin60^\circ]=\frac12\left(1+\frac{\sqrt3}{2}\right)=\frac{2+\sqrt3}{4}$</span>
+    <span class="step fragment">答：<span class="ans">$\frac14$；$\frac14$；$\frac{2+\sqrt3}{4}$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 6-6</span>和差化積求值</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>求 $\sin20^\circ+\sin40^\circ-\sin80^\circ$。</div>
+  <div class="sol">
+    <span class="step fragment">$\sin20^\circ+\sin40^\circ=2\sin30^\circ\cos10^\circ=\cos10^\circ$</span>
+    <span class="step fragment">$\cos10^\circ=\sin80^\circ$（餘角）</span>
+    <span class="step fragment">答：<span class="ans">0</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 6-7</span>三倍角</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★☆☆</span><br>$\cos\theta=\frac13$，求 $\cos3\theta$ 與 $\cos2\theta$。</div>
+  <div class="sol">
+    <span class="step fragment">$\cos3\theta=4\cos^3\theta-3\cos\theta=\frac{4}{27}-1=-\frac{23}{27}$</span>
+    <span class="step fragment">$\cos2\theta=2\cos^2\theta-1=\frac29-1=-\frac79$</span>
+    <span class="step fragment">答：<span class="ans">$-\frac{23}{27}$；$-\frac79$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 6-8</span>半角（注意正負）</h2>
+  <div class="q"><span class="tag f">分科題型</span><span class="lv">★★☆</span><br>$\cos\theta=-\frac{7}{25}$，且 $\pi\lt\theta\lt\frac{3\pi}{2}$，求 $\sin\frac\theta2$、$\cos\frac\theta2$、$\tan\frac\theta2$。</div>
+  <div class="sol">
+    <span class="step fragment">$\frac{\pi}{2}\lt\frac\theta2\lt\frac{3\pi}{4}$ → 第二象限：sin 正、cos 負</span>
+    <span class="step fragment">$\sin\frac\theta2=\sqrt{\frac{1+\frac{7}{25}}{2}}=\sqrt{\frac{16}{25}}=\frac45$；$\cos\frac\theta2=-\sqrt{\frac{1-\frac7{25}}{2}}=-\frac35$</span>
+    <span class="step fragment">$\tan\frac\theta2=\frac{4/5}{-3/5}=-\frac43$</span>
+    <span class="step fragment">答：<span class="ans">$\frac45,\ -\frac35,\ -\frac43$</span></span>
+  </div>
+</section>
+</section>
+
+<!-- ================= 單元 7 反三角與三角方程 ================= -->
+<section>
+<section class="cover" data-background-color="#134e4a" id="u7">
+  <div class="num">07</div>
+  <div class="ttl">反三角函數與三角方程式</div>
+  <div class="goal">學完你會：<br><b>① arcsin、arccos、arctan 的定義域、值域</b><br><b>② 反三角函數的常用性質</b><br><b>③ 解三角方程式（特解、一般解）與三角不等式</b></div>
+</section>
+
+<section>
+  <h2><span class="u">7-1</span>為什麼要「限制範圍」？</h2>
+  <div class="cols">
+    <div>
+      <p>問：「sin 值是 $\frac12$ 的角是多少？」</p>
+      <p class="fragment">答：30°、150°、390°、−210°…… <b>無限多個</b>！</p>
+      <p class="fragment">反函數需要「一個輸入 ↔ 一個輸出」，所以只挑出 sin 圖形中<b>一段遞增、值域又完整（−1 到 1）</b>的部分：</p>
+      <div class="box gold fragment">$y=\sin x$ 限制在 $\left[-\frac{\pi}{2},\frac{\pi}{2}\right]$ → 反函數 $y=\arcsin x$（也寫 $\sin^{-1}x$）</div>
+    </div>
+    <div>
+      <div class="warn fragment">$\sin^{-1}x$ 是反函數，<b>不是</b> $\dfrac{1}{\sin x}$！$\frac1{\sin x}$ 是 $\csc x$。</div>
+      <div class="why fragment">「$\arcsin\frac12$」唸作「sin 值為 ½ 的那個（主值）角」= $\frac{\pi}{6}$。arc 是「弧」：在單位圓上，弧長＝角（弧度）。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">7-2</span>三個反三角函數</h2>
+  <table style="margin:0 auto">
+    <tr><th></th><th>定義域</th><th>值域（主值）</th><th>意義</th></tr>
+    <tr><td class="s">$y=\arcsin x$</td><td>$[-1,1]$</td><td class="a">$\left[-\frac{\pi}{2},\frac{\pi}{2}\right]$</td><td>$\sin y=x$</td></tr>
+    <tr><td class="c">$y=\arccos x$</td><td>$[-1,1]$</td><td class="a">$[0,\pi]$</td><td>$\cos y=x$</td></tr>
+    <tr><td class="t">$y=\arctan x$</td><td>全體實數</td><td class="a">$\left(-\frac{\pi}{2},\frac{\pi}{2}\right)$</td><td>$\tan y=x$</td></tr>
+  </table>
+  <div class="tip fragment">值域對應單位圓：arcsin、arctan 落在<b>右半圓</b>（第一、四象限）；arccos 落在<b>上半圓</b>（第一、二象限）。</div>
+  <div class="cols fragment">
+    <div class="sol">$\arcsin\left(-\frac12\right)=-\frac{\pi}{6}$（不是 $\frac{7\pi}{6}$）</div>
+    <div class="sol">$\arccos\left(-\frac12\right)=\frac{2\pi}{3}$（不是 $-\frac{\pi}{3}$）</div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">7-3</span>互動：反函數＝對 y = x 鏡射</h2>
+  <div data-w="inverse"></div>
+</section>
+
+<section>
+  <h2><span class="u">7-4</span>反三角函數的性質</h2>
+  <div class="cols">
+    <div class="box">
+      <h3>互相抵消</h3>
+      <p>$\sin(\arcsin x)=x$（$-1\le x\le1$）</p>
+      <p>$\arcsin(\sin x)=x$　<b class="c">只在</b> $-\frac{\pi}{2}\le x\le\frac{\pi}{2}$</p>
+      <p class="sm m">例：$\arcsin(\sin\frac{5\pi}{6})=\arcsin\frac12=\frac{\pi}{6}\ne\frac{5\pi}{6}$</p>
+      <h3>負號</h3>
+      <p>$\arcsin(-x)=-\arcsin x$，$\arctan(-x)=-\arctan x$</p>
+      <p>$\arccos(-x)=\pi-\arccos x$</p>
+    </div>
+    <div class="box gold">
+      <h3>互餘</h3>
+      $$\arcsin x+\arccos x=\frac{\pi}{2}$$
+      $$\arctan x+\arctan\frac1x=\frac{\pi}{2}\ (x\gt0)$$
+      <h3>常用</h3>
+      <p>$\cos(\arcsin x)=\sqrt{1-x^2}$</p>
+      <p>$\sin(\arccos x)=\sqrt{1-x^2}$</p>
+      <p class="sm">（畫直角三角形最快！）</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">7-5</span>三角方程式：特解 → 一般解</h2>
+  <div class="cols">
+    <div>
+      <p>先找一個特解 α，再用週期與對稱性寫出全部解：</p>
+      <div class="box gold">
+        <p>$\sin x=\sin\alpha$ ⇔ $x=2n\pi+\alpha$ 或 $x=2n\pi+(\pi-\alpha)$<br><span class="sm">合併寫：$x=n\pi+(-1)^n\alpha$</span></p>
+        <p>$\cos x=\cos\alpha$ ⇔ $x=2n\pi\pm\alpha$</p>
+        <p>$\tan x=\tan\alpha$ ⇔ $x=n\pi+\alpha$</p>
+        <p class="sm">（n 為整數）</p>
+      </div>
+    </div>
+    <div>
+      <div class="why fragment">sin 對稱於 $x=\frac{\pi}{2}$：α 和 π − α 的 sin 一樣（單位圓上左右對稱的兩點高度相同）。<br>cos 對稱於 x 軸：α 和 −α 的 cos 一樣。<br>tan 週期 π，一個週期只有一解。</div>
+      <div class="tip fragment">解題四步：<br>① 化成只有一種函數（常用平方關係、倍角）<br>② 因式分解或換元解出 $\sin x=k$<br>③ |k| &gt; 1 的 sin、cos 要<b>捨去</b><br>④ 在題目範圍內列出所有解</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">7-6</span>互動：方程式＝曲線與水平線的交點</h2>
+  <div data-w="trigeq"></div>
+</section>
+
+<section>
+  <h2><span class="u">7-7</span>三角不等式</h2>
+  <div class="cols">
+    <div>
+      <div class="q"><span class="tag e">例題</span>解 $\sin x\gt\frac12$，$0\le x\lt2\pi$</div>
+      <div class="sol">
+        <span class="step fragment">先解等式 $\sin x=\frac12$：$x=\frac{\pi}{6},\frac{5\pi}{6}$</span>
+        <span class="step fragment">看圖（或單位圓）：在兩解之間，曲線在水平線<b>上方</b></span>
+        <span class="step fragment">答：<span class="ans">$\frac{\pi}{6}\lt x\lt\frac{5\pi}{6}$</span></span>
+      </div>
+    </div>
+    <div>
+      <div class="q"><span class="tag e">例題</span>解 $\cos x\le-\frac{\sqrt2}{2}$，$0\le x\lt2\pi$</div>
+      <div class="sol">
+        <span class="step fragment">等式解：$x=\frac{3\pi}{4},\frac{5\pi}{4}$</span>
+        <span class="step fragment">單位圓上 x 座標 ≤ $-\frac{\sqrt2}{2}$：左邊那一段弧</span>
+        <span class="step fragment">答：<span class="ans">$\frac{3\pi}{4}\le x\le\frac{5\pi}{4}$</span></span>
+      </div>
+    </div>
+  </div>
+  <div class="tip fragment">上一頁的互動圖把「關係」改成 &gt; 或 &lt;，綠色區域就是答案。</div>
+</section>
+
+
+<section class="divider">
+  <h2><span class="u">真題</span>單元 7 歷屆真題（5 題）</h2>
+  <p>題目原文取自大考中心公布之試題，詳解為本簡報自編。先讓學生作答，再按 ↓ 看詳解。</p>
+  <ol class="srclist"><li>114 分科 數學甲 第 1 題（單選）</li><li>101 指考 數學甲 第 6 題（多選）</li><li>106 指考 數學甲 第 3 題（單選）</li><li>109 指考 數學甲 第 1 題（單選）</li><li>102 指考 數學甲 第 8 題（多選）</li></ol>
+  <div class="tip">本單元超出學測範圍（屬數學甲），所以收錄指考／分科數學甲真題。</div>
+</section>
+<section class="realq">
+  <h2><span class="u">真題 7-1</span>114 分科 數學甲 第 1 題</h2>
+  <div class="qimg"><span class="tag f">指考／分科真題</span><span class="kind">單選</span><img src="img/real/a114-1.png" alt="114 分科 數學甲 第 1 題"></div>
+  <p class="src">📄 出處：大考中心 114 分科 數學甲 第 1 題</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 7-1</span>114 分科 數學甲 第 1 題</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/a114-1.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">$\sin A=\sin B$ ⇔ $A=B+2k\pi$ 或 $A+B=\pi+2k\pi$（對稱於 $x=\frac\pi2$）</span>
+      <span class="step fragment">$\theta=\theta+\frac\pi5+2k\pi$ 不可能；所以 $\theta+\theta+\frac\pi5=\pi+2k\pi$</span>
+      <span class="step fragment">$\theta=\frac{2\pi}{5}+k\pi$，在 $(0,\pi]$ 中只有 $\frac{2\pi}5$</span>
+      <span class="step fragment">答：<span class="ans">(2)</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq">
+  <h2><span class="u">真題 7-2</span>101 指考 數學甲 第 6 題</h2>
+  <div class="qimg"><span class="tag f">指考／分科真題</span><span class="kind">多選</span><img src="img/real/a101-6.png" alt="101 指考 數學甲 第 6 題"></div>
+  <p class="src">📄 出處：大考中心 101 指考 數學甲 第 6 題</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 7-2</span>101 指考 數學甲 第 6 題</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/a101-6.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">根與係數：$\sin\theta+\cos\theta=0$，$\sin\theta\cos\theta=-a$</span>
+      <span class="step fragment">$\tan\theta=-1$ ⇒ $\theta=\frac{3\pi}4,\frac{7\pi}4$ ⇒ (1) ✘、(5) ✘</span>
+      <span class="step fragment">(2) $\sin(\theta+\frac\pi4)=\frac{\sin\theta+\cos\theta}{\sqrt2}=0$ ✔　(3) $\sin2\theta=\frac{2\tan\theta}{1+\tan^2\theta}=-1$ ✔</span>
+      <span class="step fragment">(4) $a=-\sin\theta\cos\theta=-\frac12\sin2\theta=\frac12$ ✔</span>
+      <span class="step fragment">答：<span class="ans">(2)(3)(4)</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq">
+  <h2><span class="u">真題 7-3</span>106 指考 數學甲 第 3 題</h2>
+  <div class="qimg"><span class="tag f">指考／分科真題</span><span class="kind">單選</span><img src="img/real/a106-3.png" alt="106 指考 數學甲 第 3 題"></div>
+  <p class="src">📄 出處：大考中心 106 指考 數學甲 第 3 題</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 7-3</span>106 指考 數學甲 第 3 題</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/a106-3.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">$3\sin x=2\sin2x=4\sin x\cos x$ ⇒ $\sin x(4\cos x-3)=0$</span>
+      <span class="step fragment">$\sin x=0$：$x=0,\pi,2\pi$（3 個）</span>
+      <span class="step fragment">$\cos x=\frac34$：第一、四象限各 1 個（2 個）⇒ 共 5 個</span>
+      <span class="step fragment">答：<span class="ans">(4)</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq">
+  <h2><span class="u">真題 7-4</span>109 指考 數學甲 第 1 題</h2>
+  <div class="qimg"><span class="tag f">指考／分科真題</span><span class="kind">單選</span><img src="img/real/a109-1.png" alt="109 指考 數學甲 第 1 題"></div>
+  <p class="src">📄 出處：大考中心 109 指考 數學甲 第 1 題</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 7-4</span>109 指考 數學甲 第 1 題</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/a109-1.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">化簡：$a=\sin^2\theta$，$b=\frac{1-\cos^2\theta}{\cos\theta}=\frac{\sin^2\theta}{\cos\theta}$，$c=\frac{\tan\theta}{\sec^2\theta}=\sin\theta\cos\theta$</span>
+      <span class="step fragment">$0\lt\cos\theta\lt1$ ⇒ $b\gt a$</span>
+      <span class="step fragment">$45^\circ\lt\theta$ ⇒ $\cos\theta\lt\sin\theta$ ⇒ $c=\sin\theta\cos\theta\lt\sin^2\theta=a$ ⇒ $c\lt a\lt b$</span>
+      <span class="step fragment">答：<span class="ans">(5)</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq">
+  <h2><span class="u">真題 7-5</span>102 指考 數學甲 第 8 題</h2>
+  <div class="qimg"><span class="tag f">指考／分科真題</span><span class="kind">多選</span><img src="img/real/a102-8.png" alt="102 指考 數學甲 第 8 題"></div>
+  <p class="src">📄 出處：大考中心 102 指考 數學甲 第 8 題</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 7-5</span>102 指考 數學甲 第 8 題</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/a102-8.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">(1) $|\sin(-x)|=|\sin x|$，$|\cos(-x)|=|\cos x|$ ⇒ 偶函數 ✔</span>
+      <span class="step fragment">$[0,\frac\pi2]$ 上 $f=\sin x+\cos x=\sqrt2\sin(x+\frac\pi4)$：最大 $\sqrt2$ ✔，最小 1 (3) ✘</span>
+      <span class="step fragment">(4) 在 $[0,\frac\pi4]$ 遞增，$\frac\pi{10}\lt\frac\pi9$ ⇒ $f(\frac\pi{10})\lt f(\frac\pi9)$ ✘</span>
+      <span class="step fragment">(5) $f(x+\frac\pi2)=|\cos x|+|\sin x|=f(x)$，週期是 $\frac\pi2$ ✘</span>
+      <span class="step fragment">答：<span class="ans">(1)(2)</span></span>
+    </div>
+  </div>
+</section>
+<section class="divider">
+  <h2><span class="u">練習</span>單元 7 仿真練習</h2>
+  <p>以下為依常見題型自編的練習題，用來補足真題沒有涵蓋到的觀念。</p>
+</section>
+<section>
+  <h2><span class="u">練習 7-1</span>求主值</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★☆☆</span><br>求 $\arcsin\left(-\frac12\right)$、$\arccos\left(-\frac{\sqrt3}{2}\right)$、$\arctan\sqrt3$、$\arctan(-1)$。</div>
+  <div class="sol">
+    <span class="step fragment">$\arcsin(-\frac12)=-\frac{\pi}{6}$（值域 $[-\frac\pi2,\frac\pi2]$）</span>
+    <span class="step fragment">$\arccos(-\frac{\sqrt3}{2})=\pi-\frac{\pi}{6}=\frac{5\pi}{6}$（值域 $[0,\pi]$）</span>
+    <span class="step fragment">$\arctan\sqrt3=\frac{\pi}{3}$；$\arctan(-1)=-\frac{\pi}{4}$</span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 7-2</span>畫三角形求值</h2>
+  <div class="q"><span class="tag f">分科題型</span><span class="lv">★★☆</span><br>求 (1) $\sin\left(\arccos\frac35\right)$　(2) $\tan\left(\arcsin\frac13\right)$　(3) $\sin(2\arctan3)$</div>
+  <div class="sol">
+    <span class="step fragment">(1) 令 $\theta=\arccos\frac35\in[0,\pi]$，sin 非負 ⇒ $\sin\theta=\frac45$</span>
+    <span class="step fragment">(2) $\theta=\arcsin\frac13$ 為銳角，對邊 1、斜邊 3、鄰邊 $2\sqrt2$ ⇒ $\tan\theta=\frac{1}{2\sqrt2}=\frac{\sqrt2}{4}$</span>
+    <span class="step fragment">(3) $\theta=\arctan3$，$\sin2\theta=\frac{2\tan\theta}{1+\tan^2\theta}=\frac{6}{10}=\frac35$</span>
+    <span class="step fragment">答：<span class="ans">$\frac45$；$\frac{\sqrt2}{4}$；$\frac35$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 7-3</span>兩個 arctan 相加</h2>
+  <div class="q"><span class="tag f">分科題型</span><span class="lv">★★☆</span><br>求 $\arctan\frac12+\arctan\frac13$。</div>
+  <div class="sol">
+    <span class="step fragment">令 $\alpha=\arctan\frac12,\ \beta=\arctan\frac13$，兩者都在 $(0,\frac{\pi}{4})$</span>
+    <span class="step fragment">$\tan(\alpha+\beta)=\dfrac{\frac12+\frac13}{1-\frac16}=\dfrac{5/6}{5/6}=1$</span>
+    <span class="step fragment">$0\lt\alpha+\beta\lt\frac{\pi}{2}$，所以 $\alpha+\beta=\frac{\pi}{4}$</span>
+    <span class="step fragment">答：<span class="ans">$\frac{\pi}{4}$</span></span>
+  </div>
+  <div class="warn fragment">一定要先確認 α + β 的範圍！tan 值為 1 的角還有 $\frac{5\pi}{4}$ 等。</div>
+</section>
+
+<section>
+  <h2><span class="u">練習 7-4</span>二次型三角方程</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>解 $2\sin^2x-3\sin x+1=0$，$0\le x\lt2\pi$。</div>
+  <div class="sol">
+    <span class="step fragment">因式分解：$(2\sin x-1)(\sin x-1)=0$</span>
+    <span class="step fragment">$\sin x=\frac12$ ⇒ $x=\frac{\pi}{6},\frac{5\pi}{6}$</span>
+    <span class="step fragment">$\sin x=1$ ⇒ $x=\frac{\pi}{2}$</span>
+    <span class="step fragment">答：<span class="ans">$x=\frac{\pi}{6},\ \frac{\pi}{2},\ \frac{5\pi}{6}$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 7-5</span>倍角型方程</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>解 $\cos2x=\cos x$，$0\le x\lt2\pi$。</div>
+  <div class="sol">
+    <span class="step fragment">$2\cos^2x-1=\cos x$ ⇒ $2\cos^2x-\cos x-1=0$ ⇒ $(2\cos x+1)(\cos x-1)=0$</span>
+    <span class="step fragment">$\cos x=1$ ⇒ $x=0$；$\cos x=-\frac12$ ⇒ $x=\frac{2\pi}{3},\frac{4\pi}{3}$</span>
+    <span class="step fragment">答：<span class="ans">$x=0,\ \frac{2\pi}{3},\ \frac{4\pi}{3}$</span></span>
+  </div>
+  <div class="tip fragment">另解：$\cos2x=\cos x$ ⇒ $2x=2n\pi\pm x$ ⇒ $x=2n\pi$ 或 $x=\frac{2n\pi}{3}$，結果一樣。</div>
+</section>
+
+<section>
+  <h2><span class="u">練習 7-6</span>一般解</h2>
+  <div class="q"><span class="tag f">分科題型</span><span class="lv">★★☆</span><br>寫出下列方程的一般解：(1) $\tan x=\sqrt3$　(2) $\sin x=\frac{\sqrt2}{2}$　(3) $\cos2x=\frac12$</div>
+  <div class="sol">
+    <span class="step fragment">(1) $x=n\pi+\frac{\pi}{3}$</span>
+    <span class="step fragment">(2) $x=n\pi+(-1)^n\frac{\pi}{4}$（即 $2n\pi+\frac\pi4$ 或 $2n\pi+\frac{3\pi}{4}$）</span>
+    <span class="step fragment">(3) $2x=2n\pi\pm\frac{\pi}{3}$ ⇒ $x=n\pi\pm\frac{\pi}{6}$</span>
+    <span class="step fragment">（以上 n 為整數）</span>
+  </div>
+</section>
+</section>
+
+<!-- ================= 單元 8 極式與棣美弗 ================= -->
+<section>
+<section class="cover" data-background-color="#1e293b" id="u8">
+  <div class="num">08</div>
+  <div class="ttl">複數極式與棣美弗定理</div>
+  <div class="goal">學完你會：<br><b>① 把複數寫成 r(cos θ + i sin θ)</b><br><b>② 乘除法的幾何意義：長度乘除、角度加減</b><br><b>③ 棣美弗定理算高次方、求 n 次方根</b></div>
+</section>
+
+<section>
+  <h2><span class="u">8-1</span>複數平面與極式</h2>
+  <div class="cols">
+    <div>
+      <p>複數 $z=a+bi$ 對應平面上的點 $(a,b)$（橫軸實部、縱軸虛部）</p>
+      <p class="fragment">長度（絕對值）$r=|z|=\sqrt{a^2+b^2}$</p>
+      <p class="fragment">輻角 θ：從正實軸轉到 $\overrightarrow{Oz}$ 的角，$a=r\cos\theta,\ b=r\sin\theta$</p>
+      <div class="box gold fragment">$$z=a+bi=r(\cos\theta+i\sin\theta)$$<p class="center sm">稱為 z 的<b>極式</b>；$0\le\theta\lt2\pi$ 的 θ 稱為<b>主輻角</b> Arg z</p></div>
+    </div>
+    <div>
+      <h3 class="fragment">例：$z=-1+\sqrt3i$</h3>
+      <p class="fragment">$r=\sqrt{1+3}=2$</p>
+      <p class="fragment">$\cos\theta=-\frac12,\ \sin\theta=\frac{\sqrt3}{2}$ ⇒ $\theta=\frac{2\pi}{3}$</p>
+      <p class="fragment">$z=2\left(\cos\frac{2\pi}{3}+i\sin\frac{2\pi}{3}\right)$</p>
+      <div class="warn fragment">極式中 r 必須 &gt; 0，而且是 <b>cos + i sin</b>（同一個角）。$2(\cos30^\circ-i\sin30^\circ)$ 不是極式，要改寫成 $2(\cos(-30^\circ)+i\sin(-30^\circ))$。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">8-2</span>乘法與除法：長度乘、角度加</h2>
+  <div class="cols">
+    <div>
+      <p>$z_1=r_1(\cos\theta_1+i\sin\theta_1)$，$z_2=r_2(\cos\theta_2+i\sin\theta_2)$</p>
+      <div class="box gold">
+        $$z_1z_2=r_1r_2[\cos(\theta_1+\theta_2)+i\sin(\theta_1+\theta_2)]$$
+        $$\frac{z_1}{z_2}=\frac{r_1}{r_2}[\cos(\theta_1-\theta_2)+i\sin(\theta_1-\theta_2)]$$
+      </div>
+    </div>
+    <div>
+      <div class="why fragment">展開：$(\cos\theta_1+i\sin\theta_1)(\cos\theta_2+i\sin\theta_2)$<br>$=(\cos\theta_1\cos\theta_2-\sin\theta_1\sin\theta_2)+i(\sin\theta_1\cos\theta_2+\cos\theta_1\sin\theta_2)$<br>正好就是<b>和角公式</b>！</div>
+      <div class="tip fragment">乘上 $\cos\theta+i\sin\theta$ ＝ 在平面上<b>逆時針旋轉 θ</b>。<br>乘上 $i$ ＝ 旋轉 90°。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">8-3</span>棣美弗定理</h2>
+  <div class="box gold big">$$(\cos\theta+i\sin\theta)^n=\cos n\theta+i\sin n\theta$$
+  <p class="center sm">更一般：$[r(\cos\theta+i\sin\theta)]^n=r^n(\cos n\theta+i\sin n\theta)$，n 為整數</p></div>
+  <div class="cols">
+    <div class="why fragment">乘 n 次自己：長度乘 n 次（$r^n$）、角度加 n 次（$n\theta$）。</div>
+    <div class="tip fragment">妙用：展開 $(\cos\theta+i\sin\theta)^3$ 比較實部、虛部，可以直接推出<b>三倍角公式</b>！</div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">8-4</span>n 次方根</h2>
+  <div class="cols">
+    <div>
+      <p>解 $z^n=w$，其中 $w=R(\cos\varphi+i\sin\varphi)$：</p>
+      <div class="box gold">$$z_k=\sqrt[n]{R}\left(\cos\frac{\varphi+2k\pi}{n}+i\sin\frac{\varphi+2k\pi}{n}\right)$$<p class="center sm">$k=0,1,2,\dots,n-1$，共 n 個根</p></div>
+      <p class="fragment">幾何：n 個根在半徑 $\sqrt[n]{R}$ 的圓上，形成<b>正 n 邊形</b>，相鄰夾角 $\frac{2\pi}{n}$</p>
+    </div>
+    <div>
+      <h3 class="fragment">1 的 n 次方根</h3>
+      <p class="fragment">$z^n=1$ 的根：$\omega^k$，$\omega=\cos\frac{2\pi}{n}+i\sin\frac{2\pi}{n}$</p>
+      <div class="box fragment">重要性質：$1+\omega+\omega^2+\cdots+\omega^{n-1}=0$<br><span class="sm">（因為 $\omega^n-1=(\omega-1)(1+\omega+\cdots+\omega^{n-1})=0$ 且 $\omega\ne1$）</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">8-5</span>互動：次方與方根</h2>
+  <div data-w="demoivre"></div>
+</section>
+
+
+<section class="divider">
+  <h2><span class="u">真題</span>單元 8 歷屆真題（8 題）</h2>
+  <p>題目原文取自大考中心公布之試題，詳解為本簡報自編。先讓學生作答，再按 ↓ 看詳解。</p>
+  <ol class="srclist"><li>100 學測 數學 第 7 題（多選）</li><li>96 指考 數學甲 第 1 題（單選）</li><li>98 指考 數學甲 第 3 題（單選）</li><li>104 指考 數學甲 第 3 題（單選）</li><li>106 指考 數學甲 第 6 題（多選）</li><li>107 指考 數學甲 第 7 題（多選）</li><li>108 指考 數學甲 選填 C</li><li>113 分科 數學甲 第 8 題（多選）</li></ol>
+  <div class="tip">本單元超出學測範圍（屬數學甲），所以收錄指考／分科數學甲真題。</div>
+</section>
+<section class="realq">
+  <h2><span class="u">真題 8-1</span>100 學測 數學 第 7 題</h2>
+  <div class="qimg"><span class="tag g">學測真題</span><span class="kind">多選</span><img src="img/real/g100-7.png" alt="100 學測 數學 第 7 題"></div>
+  <p class="src">📄 出處：大考中心 100 學測 數學 第 7 題</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 8-1</span>100 學測 數學 第 7 題</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/g100-7.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">△OAB 內部：$0\lt x\lt1$ 且 $|y|\lt x$</span>
+      <span class="step fragment">(1) $\frac12$ ✔　(2) $(0.64,0.77)$，y &gt; x ✘　(3) $(0.8,-0.6)$ ✔　(4) $(0.5,0.87)$ ✘</span>
+      <span class="step fragment">(5) 棣美弗：$\cos750^\circ+i\sin750^\circ=\cos30^\circ+i\sin30^\circ\approx(0.87,0.5)$ ✔</span>
+      <span class="step fragment">答：<span class="ans">(1)(3)(5)</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq">
+  <h2><span class="u">真題 8-2</span>96 指考 數學甲 第 1 題</h2>
+  <div class="qimg"><span class="tag f">指考／分科真題</span><span class="kind">單選</span><img src="img/real/a96-1.png" alt="96 指考 數學甲 第 1 題"></div>
+  <p class="src">📄 出處：大考中心 96 指考 數學甲 第 1 題</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 8-2</span>96 指考 數學甲 第 1 題</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/a96-1.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">$|1-z|^2=\left(1-\cos\frac{2\pi}7\right)^2+\sin^2\frac{2\pi}7=2-2\cos\frac{2\pi}7$</span>
+      <span class="step fragment">半角：$2-2\cos\frac{2\pi}{7}=4\sin^2\frac{\pi}{7}$</span>
+      <span class="step fragment">$|1-z|=2\sin\frac\pi7$</span>
+      <span class="step fragment">答：<span class="ans">(1)</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq">
+  <h2><span class="u">真題 8-3</span>98 指考 數學甲 第 3 題</h2>
+  <div class="qimg"><span class="tag f">指考／分科真題</span><span class="kind">單選</span><img src="img/real/a98-3.png" alt="98 指考 數學甲 第 3 題"></div>
+  <p class="src">📄 出處：大考中心 98 指考 數學甲 第 3 題</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 8-3</span>98 指考 數學甲 第 3 題</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/a98-3.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">三點都在單位圓上，輻角分別為 $\frac\pi4,\ \frac\pi3,\ \frac\pi4+\frac\pi3=\frac{7\pi}{12}$</span>
+      <span class="step fragment">∠QPR 是圓周角，所對弧 QR 的圓心角 $=\frac{7\pi}{12}-\frac{\pi}{3}=\frac\pi4$</span>
+      <span class="step fragment">圓周角 = 圓心角的一半 $=\frac\pi8$</span>
+      <span class="step fragment">答：<span class="ans">(4)</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq">
+  <h2><span class="u">真題 8-4</span>104 指考 數學甲 第 3 題</h2>
+  <div class="qimg"><span class="tag f">指考／分科真題</span><span class="kind">單選</span><img src="img/real/a104-3.png" alt="104 指考 數學甲 第 3 題"></div>
+  <p class="src">📄 出處：大考中心 104 指考 數學甲 第 3 題</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 8-4</span>104 指考 數學甲 第 3 題</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/a104-3.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">正方形中，對角線 $z_3-z_1$ ＝ 邊 $z_2-z_1$ 逆時針轉 45°、放大 $\sqrt2$ 倍</span>
+      <span class="step fragment">$z_3-z_1=(z_2-z_1)\cdot\sqrt2\left(\cos\frac\pi4+i\sin\frac\pi4\right)$</span>
+      <span class="step fragment">$\frac{z_2-z_1}{z_3-z_1}=\frac1{\sqrt2}\left(\cos(-\frac\pi4)+i\sin(-\frac\pi4)\right)$</span>
+      <span class="step fragment">答：<span class="ans">(4)</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq">
+  <h2><span class="u">真題 8-5</span>106 指考 數學甲 第 6 題</h2>
+  <div class="qimg"><span class="tag f">指考／分科真題</span><span class="kind">多選</span><img src="img/real/a106-6.png" alt="106 指考 數學甲 第 6 題"></div>
+  <p class="src">📄 出處：大考中心 106 指考 數學甲 第 6 題</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 8-5</span>106 指考 數學甲 第 6 題</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/a106-6.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">乘 $z^n$：$z^{2n}+2z^n+1=0$ ⇒ $(z^n+1)^2=0$ ⇒ $z^n=-1$</span>
+      <span class="step fragment">(1) $|z|^n=1$ ⇒ $r=1$ ✔　(2) n 偶數也有解 ✘　(3) 恰 n 個 ✘</span>
+      <span class="step fragment">$\theta=\frac{(2k+1)\pi}{n}$：(4) $n=7,k=1$ ⇒ $\frac{3\pi}7$ ✔　(5) $\frac{2k+1}{n}=\frac47$ ⇒ $4n=7(2k+1)$，左偶右奇，不可能 ✘</span>
+      <span class="step fragment">答：<span class="ans">(1)(4)</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq">
+  <h2><span class="u">真題 8-6</span>107 指考 數學甲 第 7 題</h2>
+  <div class="qimg"><span class="tag f">指考／分科真題</span><span class="kind">多選</span><img src="img/real/a107-7.png" alt="107 指考 數學甲 第 7 題"></div>
+  <p class="src">📄 出處：大考中心 107 指考 數學甲 第 7 題</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 8-6</span>107 指考 數學甲 第 7 題</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/a107-7.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">(1) 餘弦定理：$\cos\angle AOB=\frac{4+9-5}{12}=\frac23$ ✔</span>
+      <span class="step fragment">(2) $|z_1+z_2|^2=2(4+9)-5=21$ ✘</span>
+      <span class="step fragment">$\frac{z_2}{z_1}=\frac32(\cos\varphi+i\sin\varphi)$，$\cos\varphi=\frac23$ ⇒ $a=1\gt0$ ✔，b 正負不定 ✘</span>
+      <span class="step fragment">(5) $\angle BOC=|\arg z_1|$，取 $z_1=2i$ 即為 $\frac\pi2$ ✔</span>
+      <span class="step fragment">答：<span class="ans">(1)(3)(5)</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq">
+  <h2><span class="u">真題 8-7</span>108 指考 數學甲 選填 C</h2>
+  <div class="qimg"><span class="tag f">指考／分科真題</span><span class="kind">選填</span><img src="img/real/a108-C.png" alt="108 指考 數學甲 選填 C"></div>
+  <p class="src">📄 出處：大考中心 108 指考 數學甲 選填 C</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 8-7</span>108 指考 數學甲 選填 C</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/a108-C.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">正六邊形內角 120°。順時針 z → 0 → w：$w=z(\cos120^\circ+i\sin120^\circ)$</span>
+      <span class="step fragment">$w-z=z\left(-\frac32+\frac{\sqrt3}{2}i\right)=5-2\sqrt3i$</span>
+      <span class="step fragment">$z=\dfrac{5-2\sqrt3i}{-\frac32+\frac{\sqrt3}2i}=\dfrac{(5-2\sqrt3i)(-\frac32-\frac{\sqrt3}2i)}{3}$，實部 $=\frac{-\frac{15}2-3}{3}=-\frac72$</span>
+      <span class="step fragment">答：<span class="ans">−7/2</span></span>
+    </div>
+  </div>
+</section>
+<section class="realq">
+  <h2><span class="u">真題 8-8</span>113 分科 數學甲 第 8 題</h2>
+  <div class="qimg"><span class="tag f">指考／分科真題</span><span class="kind">多選</span><img src="img/real/a113-8.png" alt="113 分科 數學甲 第 8 題"></div>
+  <p class="src">📄 出處：大考中心 113 分科 數學甲 第 8 題</p>
+</section>
+<section class="reala">
+  <h2><span class="u">詳解 8-8</span>113 分科 數學甲 第 8 題</h2>
+  <div class="cols">
+    <div><img class="thumb" src="img/real/a113-8.png" alt=""></div>
+    <div class="sol">
+      <span class="step fragment">棣美弗：$x_n=\alpha^n\cos n\beta$，$y_n=\alpha^n\sin n\beta$</span>
+      <span class="step fragment">(1) $x_{10}=\cos\frac{30\pi}7=\cos\frac{2\pi}7$，$x_3=\cos\frac{9\pi}7=-\cos\frac{2\pi}7$ ✘</span>
+      <span class="step fragment">(2) $\sin3\beta=0$ ⇒ $\sin6\beta=2\sin3\beta\cos3\beta=0$ ✔　(3) $x_6=2-\alpha^6$，α≠1 時不成立 ✘</span>
+      <span class="step fragment">(4) 反例 β = 0：$y_n=0$ 收斂但 α 可以 &gt; 1 ✘</span>
+      <span class="step fragment">(5) $x_n$ 收斂 ⇒ α &lt; 1，或 α = 1 且 β = 0 ⇒ $y_n$ 都收斂 ✔</span>
+      <span class="step fragment">答：<span class="ans">(2)(5)</span></span>
+    </div>
+  </div>
+</section>
+<section class="divider">
+  <h2><span class="u">練習</span>單元 8 仿真練習</h2>
+  <p>以下為依常見題型自編的練習題，用來補足真題沒有涵蓋到的觀念。</p>
+</section>
+<section>
+  <h2><span class="u">練習 8-1</span>化極式並求次方</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★☆☆</span><br>$z=1+\sqrt3i$，將 z 化為極式，並求 $z^6$。</div>
+  <div class="sol">
+    <span class="step fragment">$r=2$，$\cos\theta=\frac12,\sin\theta=\frac{\sqrt3}{2}$ ⇒ $z=2\left(\cos\frac\pi3+i\sin\frac\pi3\right)$</span>
+    <span class="step fragment">$z^6=2^6(\cos2\pi+i\sin2\pi)=64$</span>
+    <span class="step fragment">答：<span class="ans">$2(\cos\frac\pi3+i\sin\frac\pi3)$；$z^6=64$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 8-2</span>(1+i)¹⁰</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★☆☆</span><br>求 $(1+i)^{10}$。</div>
+  <div class="sol">
+    <span class="step fragment">$1+i=\sqrt2\left(\cos\frac\pi4+i\sin\frac\pi4\right)$</span>
+    <span class="step fragment">$(1+i)^{10}=(\sqrt2)^{10}\left(\cos\frac{10\pi}{4}+i\sin\frac{10\pi}{4}\right)=32\left(\cos\frac{\pi}{2}+i\sin\frac{\pi}{2}\right)$</span>
+    <span class="step fragment">答：<span class="ans">$32i$</span></span>
+  </div>
+  <div class="tip fragment">另解：$(1+i)^2=2i$，所以 $(1+i)^{10}=(2i)^5=32i^5=32i$。</div>
+</section>
+
+<section>
+  <h2><span class="u">練習 8-3</span>乘除</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★☆☆</span><br>$z_1=2(\cos75^\circ+i\sin75^\circ)$，$z_2=3(\cos15^\circ+i\sin15^\circ)$，求 $z_1z_2$ 與 $\dfrac{z_1}{z_2}$（化為 a + bi）。</div>
+  <div class="sol">
+    <span class="step fragment">$z_1z_2=6(\cos90^\circ+i\sin90^\circ)=6i$</span>
+    <span class="step fragment">$\dfrac{z_1}{z_2}=\dfrac23(\cos60^\circ+i\sin60^\circ)=\dfrac13+\dfrac{\sqrt3}{3}i$</span>
+    <span class="step fragment">答：<span class="ans">$6i$；$\frac13+\frac{\sqrt3}{3}i$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 8-4</span>解 z³ = 8i</h2>
+  <div class="q"><span class="tag f">分科題型</span><span class="lv">★★☆</span><br>解方程式 $z^3=8i$。</div>
+  <div class="sol">
+    <span class="step fragment">$8i=8\left(\cos\frac\pi2+i\sin\frac\pi2\right)$，$\sqrt[3]8=2$</span>
+    <span class="step fragment">$z_k=2\left(\cos\dfrac{\frac\pi2+2k\pi}{3}+i\sin\dfrac{\frac\pi2+2k\pi}{3}\right)$，角度為 $\frac\pi6,\ \frac{5\pi}{6},\ \frac{3\pi}{2}$</span>
+    <span class="step fragment">$z_0=\sqrt3+i$，$z_1=-\sqrt3+i$，$z_2=-2i$</span>
+    <span class="step fragment">答：<span class="ans">$\sqrt3+i,\ -\sqrt3+i,\ -2i$</span>（三點形成正三角形）</span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 8-5</span>1 的五次方根</h2>
+  <div class="q"><span class="tag f">分科題型</span><span class="lv">★★★</span><br>$\omega=\cos\frac{2\pi}{5}+i\sin\frac{2\pi}{5}$。求 (1) $1+\omega+\omega^2+\omega^3+\omega^4$　(2) $(1-\omega)(1-\omega^2)(1-\omega^3)(1-\omega^4)$</div>
+  <div class="sol">
+    <span class="step fragment">(1) $\omega^5=1,\ \omega\ne1$ ⇒ $(\omega-1)(1+\omega+\cdots+\omega^4)=0$ ⇒ 和為 0</span>
+    <span class="step fragment">(2) $x^5-1=(x-1)(x-\omega)(x-\omega^2)(x-\omega^3)(x-\omega^4)$</span>
+    <span class="step fragment">兩邊除以 $x-1$：$x^4+x^3+x^2+x+1=(x-\omega)(x-\omega^2)(x-\omega^3)(x-\omega^4)$，代 $x=1$</span>
+    <span class="step fragment">答：<span class="ans">(1) 0　(2) 5</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 8-6</span>何時為實數</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>求使 $(\sqrt3+i)^n$ 為實數的最小正整數 n；以及使它為純虛數的最小正整數 n。</div>
+  <div class="sol">
+    <span class="step fragment">$\sqrt3+i=2\left(\cos\frac\pi6+i\sin\frac\pi6\right)$，$(\sqrt3+i)^n=2^n\left(\cos\frac{n\pi}{6}+i\sin\frac{n\pi}{6}\right)$</span>
+    <span class="step fragment">實數 ⇔ $\sin\frac{n\pi}{6}=0$ ⇔ $\frac{n\pi}{6}=k\pi$ ⇔ n 是 6 的倍數 → 最小 6</span>
+    <span class="step fragment">純虛數 ⇔ $\cos\frac{n\pi}{6}=0$ ⇔ $\frac{n\pi}{6}=\frac\pi2+k\pi$ ⇔ $n=3+6k$ → 最小 3</span>
+    <span class="step fragment">答：<span class="ans">實數 n = 6；純虛數 n = 3</span></span>
+  </div>
+</section>
+</section>
+
+<!-- ================= 競賽題專區 ================= -->
+<section>
+<section class="cover" data-background-color="#1e3a5f" id="comp">
+  <div class="num" style="color:var(--cos)">★</div>
+  <div class="ttl">競賽題專區（17 題）</div>
+  <div class="goal">程度：數學能力競賽／TRML／AMC 12 等級的經典三角題型<br>
+  <b>每題先給「提示」，再一步步給詳解</b><br>
+  用到的工具：積化和差、和差化積、倍角、三倍角、棣美弗、根與係數、不等式</div>
+</section>
+
+<section>
+  <h2><span class="u">競賽 1</span>π/7 的 cos 連乘</h2>
+  <div class="q"><span class="tag k">競賽</span><span class="lv">★★★</span><br>求 $\cos\frac{\pi}{7}\cos\frac{2\pi}{7}\cos\frac{3\pi}{7}$。</div>
+  <div class="tip fragment">把 $\cos\frac{3\pi}{7}$ 換成 $-\cos\frac{4\pi}{7}$，角度變成 1、2、4 倍，就能「乘 sin 連鎖倍角」。</div>
+  <div class="sol">
+    <span class="step fragment">$\cos\frac{3\pi}{7}=-\cos\frac{4\pi}{7}$ ⇒ 原式 $=-\cos\frac{\pi}{7}\cos\frac{2\pi}{7}\cos\frac{4\pi}{7}$</span>
+    <span class="step fragment">$8\sin\frac\pi7\cos\frac\pi7\cos\frac{2\pi}7\cos\frac{4\pi}7=4\sin\frac{2\pi}7\cos\frac{2\pi}7\cos\frac{4\pi}7=2\sin\frac{4\pi}7\cos\frac{4\pi}7=\sin\frac{8\pi}{7}=-\sin\frac{\pi}{7}$</span>
+    <span class="step fragment">⇒ $\cos\frac{\pi}{7}\cos\frac{2\pi}{7}\cos\frac{4\pi}{7}=-\frac18$，原式 $=-(-\frac18)$</span>
+    <span class="step fragment">答：<span class="ans">$\frac18$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">競賽 2</span>π/7 的 cos 相加</h2>
+  <div class="q"><span class="tag k">競賽</span><span class="lv">★★★</span><br>求 $\cos\frac{2\pi}{7}+\cos\frac{4\pi}{7}+\cos\frac{6\pi}{7}$。</div>
+  <div class="tip fragment">等差角度的 cos 相加 → 乘上 $2\sin\frac{\text{公差}}{2}$，積化和差後會「望遠鏡相消」。</div>
+  <div class="sol">
+    <span class="step fragment">令和為 S，乘 $2\sin\frac\pi7$：$2\sin\frac\pi7\cos\frac{2k\pi}7=\sin\frac{(2k+1)\pi}7-\sin\frac{(2k-1)\pi}7$</span>
+    <span class="step fragment">$2\sin\frac\pi7\cdot S=\left(\sin\frac{3\pi}7-\sin\frac{\pi}7\right)+\left(\sin\frac{5\pi}7-\sin\frac{3\pi}7\right)+\left(\sin\pi-\sin\frac{5\pi}7\right)=-\sin\frac\pi7$</span>
+    <span class="step fragment">答：<span class="ans">$S=-\frac12$</span></span>
+  </div>
+  <div class="why fragment">幾何意義：正七邊形頂點（1 的七次方根）實部總和為 0：$1+2S=0$。</div>
+</section>
+
+<section>
+  <h2><span class="u">競賽 3</span>四個 sin 連乘</h2>
+  <div class="q"><span class="tag k">競賽</span><span class="lv">★★☆</span><br>求 $\sin10^\circ\sin30^\circ\sin50^\circ\sin70^\circ$。</div>
+  <div class="tip fragment">sin 換成餘角的 cos，就變成練習 6-4 的 $\cos20^\circ\cos40^\circ\cos80^\circ$。</div>
+  <div class="sol">
+    <span class="step fragment">$\sin10^\circ=\cos80^\circ,\ \sin50^\circ=\cos40^\circ,\ \sin70^\circ=\cos20^\circ,\ \sin30^\circ=\frac12$</span>
+    <span class="step fragment">原式 $=\frac12\cos20^\circ\cos40^\circ\cos80^\circ=\frac12\cdot\frac18$</span>
+    <span class="step fragment">答：<span class="ans">$\frac1{16}$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">競賽 4</span>tan 20° tan 40° tan 80°</h2>
+  <div class="q"><span class="tag k">競賽</span><span class="lv">★★★</span><br>求 $\tan20^\circ\tan40^\circ\tan80^\circ$。</div>
+  <div class="tip fragment">引理：$\tan\theta\tan(60^\circ-\theta)\tan(60^\circ+\theta)=\tan3\theta$。</div>
+  <div class="sol">
+    <span class="step fragment">$\sin(60^\circ-\theta)\sin(60^\circ+\theta)=\sin^260^\circ-\sin^2\theta=\frac34-\sin^2\theta$</span>
+    <span class="step fragment">乘 $\sin\theta$：$\frac{3\sin\theta-4\sin^3\theta}{4}=\frac14\sin3\theta$；同理 $\cos\theta\cos(60^\circ-\theta)\cos(60^\circ+\theta)=\frac14\cos3\theta$</span>
+    <span class="step fragment">相除得引理。取 θ = 20°：$\tan20^\circ\tan40^\circ\tan80^\circ=\tan60^\circ$</span>
+    <span class="step fragment">答：<span class="ans">$\sqrt3$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">競賽 5</span>44 個括號連乘</h2>
+  <div class="q"><span class="tag k">競賽</span><span class="lv">★★☆</span><br>$(1+\tan1^\circ)(1+\tan2^\circ)(1+\tan3^\circ)\cdots(1+\tan44^\circ)=2^n$，求 n。</div>
+  <div class="tip fragment">回想練習 6-3：$\alpha+\beta=45^\circ$ 時 $\tan\alpha+\tan\beta=1-\tan\alpha\tan\beta$。</div>
+  <div class="sol">
+    <span class="step fragment">$\alpha+\beta=45^\circ$ ⇒ $(1+\tan\alpha)(1+\tan\beta)=1+(\tan\alpha+\tan\beta)+\tan\alpha\tan\beta=1+1=2$</span>
+    <span class="step fragment">配對 (1°,44°)、(2°,43°)、…、(22°,23°)，共 22 對</span>
+    <span class="step fragment">答：<span class="ans">$n=22$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">競賽 6</span>兩個和，求一堆東西</h2>
+  <div class="q"><span class="tag k">競賽</span><span class="lv">★★☆</span><br>$\sin\alpha+\sin\beta=\frac12$，$\cos\alpha+\cos\beta=\frac13$。求 $\cos(\alpha-\beta)$、$\tan\frac{\alpha+\beta}{2}$、$\sin(\alpha+\beta)$。</div>
+  <div class="sol">
+    <span class="step fragment">兩式平方相加：$2+2(\cos\alpha\cos\beta+\sin\alpha\sin\beta)=\frac14+\frac19=\frac{13}{36}$ ⇒ $\cos(\alpha-\beta)=-\frac{59}{72}$</span>
+    <span class="step fragment">和差化積：$\dfrac{2\sin\frac{\alpha+\beta}2\cos\frac{\alpha-\beta}2}{2\cos\frac{\alpha+\beta}2\cos\frac{\alpha-\beta}2}=\dfrac{1/2}{1/3}$ ⇒ $\tan\frac{\alpha+\beta}2=\frac32$</span>
+    <span class="step fragment">萬能公式：$\sin(\alpha+\beta)=\dfrac{2\cdot\frac32}{1+\frac94}=\dfrac{12}{13}$</span>
+    <span class="step fragment">答：<span class="ans">$-\frac{59}{72}$；$\frac32$；$\frac{12}{13}$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">競賽 7</span>sin A + sin B + sin C 的最大值</h2>
+  <div class="q"><span class="tag k">競賽</span><span class="lv">★★★</span><br>△ABC 中，求 $\sin A+\sin B+\sin C$ 的最大值。</div>
+  <div class="tip fragment">和差化積：$\sin x+\sin y=2\sin\frac{x+y}2\cos\frac{x-y}2\le2\sin\frac{x+y}2$（x、y 在 [0, π]）。</div>
+  <div class="sol">
+    <span class="step fragment">加一項 $\sin60^\circ$：$\sin A+\sin B\le2\sin\frac{A+B}{2}$，$\sin C+\sin60^\circ\le2\sin\frac{C+60^\circ}{2}$</span>
+    <span class="step fragment">再用一次：$2\sin\frac{A+B}2+2\sin\frac{C+60^\circ}2\le4\sin\frac{A+B+C+60^\circ}{4}=4\sin60^\circ$</span>
+    <span class="step fragment">⇒ $\sin A+\sin B+\sin C\le3\sin60^\circ$，正三角形時等號成立</span>
+    <span class="step fragment">答：<span class="ans">$\frac{3\sqrt3}{2}$</span></span>
+  </div>
+  <div class="why fragment">這就是 Jensen 不等式：sin 在 [0, π] 是「凹」的，平均值的 sin ≥ sin 的平均。</div>
+</section>
+
+<section>
+  <h2><span class="u">競賽 8</span>銳角三角形的 tan 乘積</h2>
+  <div class="q"><span class="tag k">競賽</span><span class="lv">★★★</span><br>(1) 證明非直角△ABC 中 $\tan A+\tan B+\tan C=\tan A\tan B\tan C$　(2) 求銳角△中 $\tan A\tan B\tan C$ 的最小值。</div>
+  <div class="sol">
+    <span class="step fragment">(1) $\tan(A+B)=\tan(\pi-C)=-\tan C$ ⇒ $\tan A+\tan B=-\tan C(1-\tan A\tan B)$，移項即得</span>
+    <span class="step fragment">(2) 令 $P=\tan A\tan B\tan C$，銳角 ⇒ 三個 tan 都正，用算幾不等式：</span>
+    <span class="step fragment">$P=\tan A+\tan B+\tan C\ge3\sqrt[3]{P}$ ⇒ $P^{2/3}\ge3$ ⇒ $P\ge3\sqrt3$</span>
+    <span class="step fragment">答：<span class="ans">最小值 $3\sqrt3$（正三角形）</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">競賽 9</span>sin 18° 的精確值</h2>
+  <div class="q"><span class="tag k">競賽</span><span class="lv">★★☆</span><br>求 $\sin18^\circ$ 的精確值。</div>
+  <div class="tip fragment">θ = 18° 滿足 $2\theta=90^\circ-3\theta$。</div>
+  <div class="sol">
+    <span class="step fragment">$\sin2\theta=\cos3\theta$ ⇒ $2\sin\theta\cos\theta=4\cos^3\theta-3\cos\theta$</span>
+    <span class="step fragment">除以 $\cos\theta\ne0$：$2\sin\theta=4(1-\sin^2\theta)-3$ ⇒ $4s^2+2s-1=0$</span>
+    <span class="step fragment">$s=\dfrac{-2\pm\sqrt{20}}{8}=\dfrac{-1\pm\sqrt5}{4}$，取正</span>
+    <span class="step fragment">答：<span class="ans">$\sin18^\circ=\frac{\sqrt5-1}{4}$</span>　（順便：$\cos36^\circ=1-2\sin^218^\circ=\frac{\sqrt5+1}{4}$）</span>
+  </div>
+  <div class="why fragment">$\frac{\sqrt5+1}{2}$ 是黃金比例，所以正五邊形裡到處都是 36°、72°。</div>
+</section>
+
+<section>
+  <h2><span class="u">競賽 10</span>cos 36° − cos 72°</h2>
+  <div class="q"><span class="tag k">競賽</span><span class="lv">★★☆</span><br>不查表，求 $\cos36^\circ-\cos72^\circ$。</div>
+  <div class="sol">
+    <span class="step fragment">和差化積：$\cos36^\circ-\cos72^\circ=-2\sin54^\circ\sin(-18^\circ)=2\cos36^\circ\sin18^\circ$</span>
+    <span class="step fragment">乘 $\cos18^\circ$：$2\sin18^\circ\cos18^\circ\cos36^\circ=\sin36^\circ\cos36^\circ=\frac12\sin72^\circ=\frac12\cos18^\circ$</span>
+    <span class="step fragment">⇒ $2\cos36^\circ\sin18^\circ=\frac12$</span>
+    <span class="step fragment">答：<span class="ans">$\frac12$</span>（用競賽 9 的值驗算：$\frac{\sqrt5+1}{4}-\frac{\sqrt5-1}{4}=\frac12$ ✔）</span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">競賽 11</span>換元解方程</h2>
+  <div class="q"><span class="tag k">競賽</span><span class="lv">★★☆</span><br>解 $\sin x+\cos x=1+\sin2x$，$0\le x\lt2\pi$。</div>
+  <div class="tip fragment">令 $t=\sin x+\cos x$，則 $\sin2x=t^2-1$。</div>
+  <div class="sol">
+    <span class="step fragment">$t=1+t^2-1=t^2$ ⇒ $t=0$ 或 $t=1$</span>
+    <span class="step fragment">$t=\sqrt2\sin(x+\frac\pi4)=0$ ⇒ $x+\frac\pi4=\pi,2\pi$ ⇒ $x=\frac{3\pi}4,\frac{7\pi}{4}$</span>
+    <span class="step fragment">$\sqrt2\sin(x+\frac\pi4)=1$ ⇒ $x+\frac\pi4=\frac\pi4,\frac{3\pi}4$ ⇒ $x=0,\frac\pi2$</span>
+    <span class="step fragment">答：<span class="ans">$x=0,\ \frac\pi2,\ \frac{3\pi}4,\ \frac{7\pi}4$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">競賽 12</span>乘積的最大最小</h2>
+  <div class="q"><span class="tag k">競賽</span><span class="lv">★★☆</span><br>求 $f(x)=(\sin x+1)(\cos x+1)$ 的最大值與最小值。</div>
+  <div class="sol">
+    <span class="step fragment">展開：$f=\sin x\cos x+\sin x+\cos x+1$。令 $t=\sin x+\cos x\in[-\sqrt2,\sqrt2]$，$\sin x\cos x=\frac{t^2-1}{2}$</span>
+    <span class="step fragment">$f=\frac{t^2-1}2+t+1=\frac{(t+1)^2}{2}$</span>
+    <span class="step fragment">$t=-1$ 時最小 0；$t=\sqrt2$ 時最大 $\frac{(\sqrt2+1)^2}{2}=\frac{3+2\sqrt2}{2}$</span>
+    <span class="step fragment">答：<span class="ans">最大 $\frac{3+2\sqrt2}{2}$，最小 0</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">競賽 13</span>π/7 的 sin 連乘</h2>
+  <div class="q"><span class="tag k">競賽</span><span class="lv">★★★★</span><br>求 $\sin\frac{\pi}{7}\sin\frac{2\pi}{7}\sin\frac{3\pi}{7}$。</div>
+  <div class="tip fragment">用練習 8-5 的想法：$\prod_{k=1}^{n-1}(1-\omega^k)=n$，而 $|1-\omega^k|=2\sin\frac{k\pi}{n}$。</div>
+  <div class="sol">
+    <span class="step fragment">$|1-(\cos\theta+i\sin\theta)|^2=2-2\cos\theta=4\sin^2\frac\theta2$ ⇒ $|1-\omega^k|=2\sin\frac{k\pi}{7}$</span>
+    <span class="step fragment">取絕對值：$\prod_{k=1}^{6}2\sin\frac{k\pi}7=7$ ⇒ $\prod_{k=1}^{6}\sin\frac{k\pi}{7}=\frac{7}{64}$</span>
+    <span class="step fragment">$\sin\frac{4\pi}7=\sin\frac{3\pi}7$ 等（互補），所以 $\left(\sin\frac\pi7\sin\frac{2\pi}7\sin\frac{3\pi}7\right)^2=\frac7{64}$</span>
+    <span class="step fragment">答：<span class="ans">$\frac{\sqrt7}{8}$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">競賽 14</span>tan² 的和</h2>
+  <div class="q"><span class="tag k">競賽</span><span class="lv">★★★★</span><br>求 $\tan^2\frac{\pi}{7}+\tan^2\frac{2\pi}{7}+\tan^2\frac{3\pi}{7}$。</div>
+  <div class="tip fragment">$\theta=\frac{k\pi}{7}$ 滿足 $\tan7\theta=0$；用棣美弗展開 $(1+it)^7$ 的虛部。</div>
+  <div class="sol">
+    <span class="step fragment">$(\cos\theta+i\sin\theta)^7=\cos^7\theta(1+it)^7$，$t=\tan\theta$。$\sin7\theta=0$ ⇒ 虛部 $=0$：</span>
+    <span class="step fragment">$7t-35t^3+21t^5-t^7=0$ ⇒ $t\ne0$ 時 $t^6-21t^4+35t^2-7=0$</span>
+    <span class="step fragment">令 $u=t^2$：$u^3-21u^2+35u-7=0$ 的三根正是 $\tan^2\frac{\pi}{7},\tan^2\frac{2\pi}{7},\tan^2\frac{3\pi}{7}$（三者相異）</span>
+    <span class="step fragment">根與係數：答 <span class="ans">21</span>　（附贈：三根乘積 7 ⇒ $\tan\frac\pi7\tan\frac{2\pi}7\tan\frac{3\pi}7=\sqrt7$）</span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">競賽 15</span>4、5、6 的秘密</h2>
+  <div class="q"><span class="tag k">競賽</span><span class="lv">★★☆</span><br>三角形三邊為 4、5、6，證明最大角是最小角的 2 倍。</div>
+  <div class="sol">
+    <span class="step fragment">最小角 A 對邊 4：$\cos A=\frac{25+36-16}{60}=\frac34$</span>
+    <span class="step fragment">最大角 C 對邊 6：$\cos C=\frac{16+25-36}{40}=\frac18$</span>
+    <span class="step fragment">$\cos2A=2\cdot\frac{9}{16}-1=\frac18=\cos C$</span>
+    <span class="step fragment">A 為銳角 ⇒ $2A\in(0,\pi)$，C 也在 $(0,\pi)$，cos 在此一對一 ⇒ <span class="ans">$C=2A$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">競賽 16</span>望遠鏡求和</h2>
+  <div class="q"><span class="tag k">競賽</span><span class="lv">★★★</span><br>求 $\displaystyle\sum_{k=1}^{89}\frac{1}{\sin k^\circ\,\sin(k+1)^\circ}$，答案以 $\sin1^\circ$、$\cos1^\circ$ 表示。</div>
+  <div class="tip fragment">$\cot x-\cot y=\dfrac{\sin(y-x)}{\sin x\sin y}$。</div>
+  <div class="sol">
+    <span class="step fragment">取 $x=k^\circ,\ y=(k+1)^\circ$：$\dfrac{1}{\sin k^\circ\sin(k+1)^\circ}=\dfrac{\cot k^\circ-\cot(k+1)^\circ}{\sin1^\circ}$</span>
+    <span class="step fragment">相加後中間全部消掉：$\dfrac{\cot1^\circ-\cot90^\circ}{\sin1^\circ}=\dfrac{\cot1^\circ}{\sin1^\circ}$</span>
+    <span class="step fragment">答：<span class="ans">$\dfrac{\cos1^\circ}{\sin^21^\circ}$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">競賽 17</span>分式的最大值（斜率觀點）</h2>
+  <div class="q"><span class="tag k">競賽</span><span class="lv">★★★</span><br>求 $y=\dfrac{\sin x}{2+\cos x}$ 的最大值與最小值。</div>
+  <div class="sol">
+    <span class="step fragment"><b>代數：</b>$y(2+\cos x)=\sin x$ ⇒ $\sin x-y\cos x=2y$ ⇒ 疊合 $\sqrt{1+y^2}\sin(x-\varphi)=2y$</span>
+    <span class="step fragment">有解 ⇔ $|2y|\le\sqrt{1+y^2}$ ⇔ $3y^2\le1$ ⇔ $-\frac{\sqrt3}{3}\le y\le\frac{\sqrt3}{3}$</span>
+    <span class="step fragment"><b>幾何：</b>y 是點 $(\cos x,\sin x)$ 與 $(-2,0)$ 連線的斜率，從 $(-2,0)$ 對單位圓作切線，切線斜率 $\pm\tan30^\circ$</span>
+    <span class="step fragment">答：<span class="ans">最大 $\frac{\sqrt3}{3}$，最小 $-\frac{\sqrt3}{3}$</span></span>
+  </div>
+</section>
+</section>
+
+<!-- ================= 公式總表 ================= -->
+<section>
+<section id="sheet">
+  <h2><span class="u">總表 1</span>公式總整理（上）</h2>
+  <div class="sheet">
+    <div class="box"><h3>定義</h3>$\sin\theta=\frac yr,\ \cos\theta=\frac xr,\ \tan\theta=\frac yx$；$\csc=\frac1{\sin},\ \sec=\frac1{\cos},\ \cot=\frac1{\tan}$</div>
+    <div class="box"><h3>特殊角</h3>$\sin:0,\frac12,\frac{\sqrt2}2,\frac{\sqrt3}2,1$（0°,30°,45°,60°,90°）；cos 倒過來；$\tan30^\circ=\frac{\sqrt3}3,\tan60^\circ=\sqrt3$<br>$\sin15^\circ=\frac{\sqrt6-\sqrt2}4,\ \sin75^\circ=\frac{\sqrt6+\sqrt2}4,\ \tan15^\circ=2-\sqrt3,\ \sin18^\circ=\frac{\sqrt5-1}4$</div>
+    <div class="box"><h3>基本關係</h3>$\tan=\frac{\sin}{\cos}$；$\sin^2+\cos^2=1$；$1+\tan^2=\sec^2$；$1+\cot^2=\csc^2$；$\sin(90^\circ-\theta)=\cos\theta$</div>
+    <div class="box"><h3>誘導公式</h3>奇變偶不變，符號看象限；一全二正三切四餘<br>$\sin(-\theta)=-\sin\theta,\ \cos(-\theta)=\cos\theta$；$\sin(\pi-\theta)=\sin\theta,\ \cos(\pi-\theta)=-\cos\theta$</div>
+    <div class="box"><h3>三角形</h3>$\Delta=\frac12ab\sin C=\sqrt{s(s-a)(s-b)(s-c)}=\frac{abc}{4R}=rs$<br>$\frac a{\sin A}=\frac b{\sin B}=\frac c{\sin C}=2R$；$a^2=b^2+c^2-2bc\cos A$；$a=b\cos C+c\cos B$<br>中線：$b^2+c^2=2(m_a^2+(\frac a2)^2)$；角平分線 $t_a=\frac{2bc\cos\frac A2}{b+c}$</div>
+    <div class="box"><h3>弧度、扇形</h3>$\pi=180^\circ$；$s=r\theta$；$A=\frac12r^2\theta=\frac12rs$；$0\lt x\lt\frac\pi2$ 時 $\sin x\lt x\lt\tan x$</div>
+    <div class="box"><h3>圖形</h3>$y=a\sin(bx+c)+d$：振幅 $|a|$，週期 $\frac{2\pi}{|b|}$（tan：$\frac{\pi}{|b|}$），平移 $-\frac cb$，最大 $|a|+d$<br>疊合 $a\sin x+b\cos x=\sqrt{a^2+b^2}\sin(x+\varphi)$</div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">總表 2</span>公式總整理（下）</h2>
+  <div class="sheet">
+    <div class="box"><h3>和差角</h3>$\sin(\alpha\pm\beta)=\sin\alpha\cos\beta\pm\cos\alpha\sin\beta$<br>$\cos(\alpha\pm\beta)=\cos\alpha\cos\beta\mp\sin\alpha\sin\beta$<br>$\tan(\alpha\pm\beta)=\frac{\tan\alpha\pm\tan\beta}{1\mp\tan\alpha\tan\beta}$</div>
+    <div class="box"><h3>二倍角</h3>$\sin2\theta=2\sin\theta\cos\theta$；$\cos2\theta=\cos^2\theta-\sin^2\theta=2\cos^2\theta-1=1-2\sin^2\theta$；$\tan2\theta=\frac{2\tan\theta}{1-\tan^2\theta}$</div>
+    <div class="box"><h3>三倍角</h3>$\sin3\theta=3\sin\theta-4\sin^3\theta$；$\cos3\theta=4\cos^3\theta-3\cos\theta$；$\tan3\theta=\frac{3\tan\theta-\tan^3\theta}{1-3\tan^2\theta}$</div>
+    <div class="box"><h3>降冪／半角</h3>$\sin^2\theta=\frac{1-\cos2\theta}2,\ \cos^2\theta=\frac{1+\cos2\theta}2$；$\tan\frac\theta2=\frac{\sin\theta}{1+\cos\theta}=\frac{1-\cos\theta}{\sin\theta}$</div>
+    <div class="box"><h3>萬能公式（$t=\tan\frac\theta2$）</h3>$\sin\theta=\frac{2t}{1+t^2},\ \cos\theta=\frac{1-t^2}{1+t^2},\ \tan\theta=\frac{2t}{1-t^2}$</div>
+    <div class="box"><h3>積化和差</h3>$2\sin\alpha\cos\beta=\sin(\alpha+\beta)+\sin(\alpha-\beta)$<br>$2\cos\alpha\cos\beta=\cos(\alpha+\beta)+\cos(\alpha-\beta)$<br>$2\sin\alpha\sin\beta=\cos(\alpha-\beta)-\cos(\alpha+\beta)$</div>
+    <div class="box"><h3>和差化積</h3>$\sin A\pm\sin B=2\sin\frac{A\pm B}2\cos\frac{A\mp B}2$<br>$\cos A+\cos B=2\cos\frac{A+B}2\cos\frac{A-B}2$；$\cos A-\cos B=-2\sin\frac{A+B}2\sin\frac{A-B}2$</div>
+    <div class="box"><h3>反三角、方程</h3>arcsin∈$[-\frac\pi2,\frac\pi2]$，arccos∈$[0,\pi]$，arctan∈$(-\frac\pi2,\frac\pi2)$；$\arcsin x+\arccos x=\frac\pi2$<br>$\sin x=\sin\alpha$：$x=n\pi+(-1)^n\alpha$；$\cos x=\cos\alpha$：$x=2n\pi\pm\alpha$；$\tan x=\tan\alpha$：$x=n\pi+\alpha$</div>
+    <div class="box"><h3>極式、棣美弗</h3>$[r(\cos\theta+i\sin\theta)]^n=r^n(\cos n\theta+i\sin n\theta)$；$z^n=R(\cos\varphi+i\sin\varphi)$ 的根 $\sqrt[n]R\,\mathrm{cis}\frac{\varphi+2k\pi}{n}$</div>
+  </div>
+</section>
+</section>
+
+<section class="cover" data-background-color="#3b2f5c">
+  <div class="num">∎</div>
+  <div class="ttl">三角函數的一條主線</div>
+  <div class="goal">
+  直角三角形的比 → 單位圓上的座標 → 弧度與週期圖形<br>
+  → 和角公式（一切公式的祖先）→ 反函數與方程 → 複數平面上的旋轉<br><br>
+  <b>忘了公式不要怕：回到單位圓，回到和角公式，自己推一次。</b></div>
+</section>
+
+</div></div>
+<script src="lib/reveal/reveal.js"></script>
+<script src="lib/katex/katex.min.js"></script>
+<script src="lib/katex/auto-render.min.js"></script>
+<script src="js/widgets.js"></script>
+<script src="js/teach-tools.js"></script>
+<script>
+  renderMathInElement(document.body, {
+    delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}],
+    ignoredClasses: ['wg'], throwOnError: false
+  });
+  Reveal.initialize({
+    width: 1280, height: 760, margin: 0.03, center: false, hash: true,
+    slideNumber: 'c/t', transition: 'fade', transitionSpeed: 'fast', backgroundTransition: 'fade',
+    controlsTutorial: false, pdfSeparateFragments: false
+  }).then(() => {
+    TrigWidgets.init();
+    TeachTools.init();
+    // 自動縮放：目前這頁內容超出高度時，逐步縮小字級（遠處投影片未顯示時無法量測，所以切頁時才做）
+    const H = Reveal.getConfig().height;
+    const fit = sec => {
+      if (!sec || sec.dataset.fit) return;
+      let fs = 100;
+      while (sec.scrollHeight > H - 4 && fs > 82) { fs -= 3; sec.style.fontSize = fs + '%'; }
+      sec.dataset.fit = 1;
+    };
+    fit(Reveal.getCurrentSlide());
+    Reveal.on('slidechanged', e => fit(e.currentSlide));
+  });
+</script>
+</body>
+</html>

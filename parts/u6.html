@@ -1,0 +1,259 @@
+
+<!-- ================= 單元 6 和差角 ================= -->
+<section>
+<section class="cover" id="u6">
+  <div class="num">06</div>
+  <div class="ttl">和差角、倍角、半角、積化和差</div>
+  <div class="goal">學完你會：<br><b>① 和差角公式（所有公式的「祖先」）</b><br><b>② 二倍角、三倍角、半角（降冪）、萬能公式</b><br><b>③ 積化和差、和差化積</b><br>重點：<b>每一個都能從和角公式推出來</b>，忘了就自己推！</div>
+</section>
+
+<section>
+  <h2><span class="u">6-1</span>先證明：$\cos(\alpha-\beta)$</h2>
+  <div class="cols c64">
+    <div>
+      <p>單位圓上取 $P=(\cos\alpha,\sin\alpha)$、$Q=(\cos\beta,\sin\beta)$，$\angle POQ=\alpha-\beta$</p>
+      <p class="fragment"><b>用距離公式：</b><br>$\overline{PQ}^2=(\cos\alpha-\cos\beta)^2+(\sin\alpha-\sin\beta)^2$<br>$=2-2(\cos\alpha\cos\beta+\sin\alpha\sin\beta)$</p>
+      <p class="fragment"><b>用餘弦定理</b>（△POQ，兩邊都是 1）：<br>$\overline{PQ}^2=1+1-2\cos(\alpha-\beta)$</p>
+      <div class="box gold fragment">比較兩式：$\cos(\alpha-\beta)=\cos\alpha\cos\beta+\sin\alpha\sin\beta$</div>
+    </div>
+    <div>
+      <p class="fragment">其他的都由它推出：</p>
+      <p class="fragment">① β 換成 −β：<br>$\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta$</p>
+      <p class="fragment">② 用 $\sin\theta=\cos(\frac{\pi}{2}-\theta)$：<br>$\sin(\alpha+\beta)=\cos\left((\tfrac{\pi}{2}-\alpha)-\beta\right)$<br>$=\sin\alpha\cos\beta+\cos\alpha\sin\beta$</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">6-2</span>互動：看得見的和角公式</h2>
+  <div data-w="sumangle"></div>
+</section>
+
+<section>
+  <h2><span class="u">6-3</span>和差角公式（全部）</h2>
+  <div class="box gold big">
+    $$\sin(\alpha\pm\beta)=\sin\alpha\cos\beta\pm\cos\alpha\sin\beta$$
+    $$\cos(\alpha\pm\beta)=\cos\alpha\cos\beta\mp\sin\alpha\sin\beta$$
+    $$\tan(\alpha\pm\beta)=\frac{\tan\alpha\pm\tan\beta}{1\mp\tan\alpha\tan\beta}$$
+  </div>
+  <div class="cols">
+    <div class="tip">sin：「<b>sin cos、cos sin，符號相同</b>」<br>cos：「<b>cos cos、sin sin，符號相反</b>」</div>
+    <div class="why fragment">tan 公式：$\dfrac{\sin(\alpha+\beta)}{\cos(\alpha+\beta)}$ 分子分母同除 $\cos\alpha\cos\beta$ 就得到。</div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">例題</span>算出 15°、75° 的值</h2>
+  <div class="q"><span class="tag e">例題</span>求 $\sin75^\circ$、$\cos75^\circ$、$\tan15^\circ$。</div>
+  <div class="sol">
+    <span class="step fragment">$\sin75^\circ=\sin(45^\circ+30^\circ)=\frac{\sqrt2}{2}\cdot\frac{\sqrt3}{2}+\frac{\sqrt2}{2}\cdot\frac12=\dfrac{\sqrt6+\sqrt2}{4}$</span>
+    <span class="step fragment">$\cos75^\circ=\cos45^\circ\cos30^\circ-\sin45^\circ\sin30^\circ=\dfrac{\sqrt6-\sqrt2}{4}$</span>
+    <span class="step fragment">$\tan15^\circ=\tan(45^\circ-30^\circ)=\dfrac{1-\frac{\sqrt3}{3}}{1+\frac{\sqrt3}{3}}=\dfrac{3-\sqrt3}{3+\sqrt3}=2-\sqrt3$</span>
+  </div>
+  <div class="box fragment">建議背起來：$\sin15^\circ=\cos75^\circ=\frac{\sqrt6-\sqrt2}{4}$，$\sin75^\circ=\cos15^\circ=\frac{\sqrt6+\sqrt2}{4}$，$\tan15^\circ=2-\sqrt3$，$\tan75^\circ=2+\sqrt3$</div>
+</section>
+
+<section>
+  <h2><span class="u">6-4</span>二倍角公式（令 β = α）</h2>
+  <div class="cols">
+    <div class="box gold">
+      $$\sin2\theta=2\sin\theta\cos\theta$$
+      $$\begin{aligned}\cos2\theta&=\cos^2\theta-\sin^2\theta\\&=2\cos^2\theta-1\\&=1-2\sin^2\theta\end{aligned}$$
+      $$\tan2\theta=\frac{2\tan\theta}{1-\tan^2\theta}$$
+    </div>
+    <div>
+      <div class="why fragment">$\sin(\theta+\theta)=\sin\theta\cos\theta+\cos\theta\sin\theta$<br>$\cos(\theta+\theta)=\cos^2\theta-\sin^2\theta$，再用 $\sin^2+\cos^2=1$ 換成只剩 cos 或只剩 sin。</div>
+      <div class="tip fragment">cos 2θ 有<b>三種長相</b>，要看題目想留下 sin 還是 cos 來挑。<br>只有 sin → 用 $1-2\sin^2\theta$；只有 cos → 用 $2\cos^2\theta-1$。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">6-5</span>半角公式（降冪公式）</h2>
+  <div class="cols">
+    <div>
+      <p>把 $\cos2\theta$ 的兩種長相移項：</p>
+      <div class="box gold">
+        $$\sin^2\theta=\frac{1-\cos2\theta}{2}\qquad\cos^2\theta=\frac{1+\cos2\theta}{2}$$
+        $$\tan^2\theta=\frac{1-\cos2\theta}{1+\cos2\theta}$$
+      </div>
+      <p class="sm">「降冪」：平方（二次）變成一次的 cos 2θ，積分、求週期很好用。</p>
+    </div>
+    <div>
+      <p class="fragment">θ 換成 $\frac{\theta}{2}$ 就是<b>半角公式</b>：</p>
+      <div class="box fragment">
+        $$\sin\frac\theta2=\pm\sqrt{\frac{1-\cos\theta}{2}},\ \cos\frac\theta2=\pm\sqrt{\frac{1+\cos\theta}{2}}$$
+        $$\tan\frac\theta2=\frac{\sin\theta}{1+\cos\theta}=\frac{1-\cos\theta}{\sin\theta}$$
+      </div>
+      <div class="warn fragment">± 由 $\frac\theta2$ 落在哪個象限決定，不是兩個都對！（tan 的分式版本不必判斷正負）</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">6-6</span>三倍角公式</h2>
+  <div class="cols">
+    <div class="box gold">
+      $$\sin3\theta=3\sin\theta-4\sin^3\theta$$
+      $$\cos3\theta=4\cos^3\theta-3\cos\theta$$
+      $$\tan3\theta=\frac{3\tan\theta-\tan^3\theta}{1-3\tan^2\theta}$$
+    </div>
+    <div>
+      <p class="fragment"><b>推導 sin 3θ：</b></p>
+      <p class="fragment">$\sin(2\theta+\theta)=\sin2\theta\cos\theta+\cos2\theta\sin\theta$</p>
+      <p class="fragment">$=2\sin\theta\cos^2\theta+(1-2\sin^2\theta)\sin\theta$</p>
+      <p class="fragment">$=2\sin\theta(1-\sin^2\theta)+\sin\theta-2\sin^3\theta$</p>
+      <p class="fragment">$=3\sin\theta-4\sin^3\theta$ ✔</p>
+      <div class="tip fragment">sin 版「3 減 4」，cos 版「4 減 3」，正負號剛好相反。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">6-7</span>萬能公式（全部用 tan 半角表示）</h2>
+  <div class="cols">
+    <div>
+      <p>令 $t=\tan\dfrac\theta2$：</p>
+      <div class="box gold">
+        $$\sin\theta=\frac{2t}{1+t^2}\quad\cos\theta=\frac{1-t^2}{1+t^2}\quad\tan\theta=\frac{2t}{1-t^2}$$
+      </div>
+    </div>
+    <div>
+      <div class="why fragment">$\sin\theta=2\sin\frac\theta2\cos\frac\theta2=\dfrac{2\sin\frac\theta2\cos\frac\theta2}{\sin^2\frac\theta2+\cos^2\frac\theta2}$，分子分母同除 $\cos^2\frac\theta2$ 就得到 $\frac{2t}{1+t^2}$。</div>
+      <div class="tip fragment">常用：已知 $\tan\theta=t$，馬上得到 $\sin2\theta=\frac{2t}{1+t^2}$、$\cos2\theta=\frac{1-t^2}{1+t^2}$。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">6-8</span>積化和差</h2>
+  <div class="cols">
+    <div class="box gold">
+      $$\sin\alpha\cos\beta=\tfrac12[\sin(\alpha+\beta)+\sin(\alpha-\beta)]$$
+      $$\cos\alpha\sin\beta=\tfrac12[\sin(\alpha+\beta)-\sin(\alpha-\beta)]$$
+      $$\cos\alpha\cos\beta=\tfrac12[\cos(\alpha+\beta)+\cos(\alpha-\beta)]$$
+      $$\sin\alpha\sin\beta=-\tfrac12[\cos(\alpha+\beta)-\cos(\alpha-\beta)]$$
+    </div>
+    <div>
+      <div class="why fragment">把 $\sin(\alpha+\beta)$ 與 $\sin(\alpha-\beta)$ 兩式相加：<br>$\sin(\alpha+\beta)+\sin(\alpha-\beta)=2\sin\alpha\cos\beta$<br>其他三個同理（相減、或用 cos 的兩式）。</div>
+      <div class="warn fragment">最後一個有<b>負號</b>：$\sin\alpha\sin\beta=\frac12[\cos(\alpha-\beta)-\cos(\alpha+\beta)]$</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">6-9</span>和差化積</h2>
+  <div class="cols">
+    <div class="box gold">
+      $$\sin A+\sin B=2\sin\tfrac{A+B}{2}\cos\tfrac{A-B}{2}$$
+      $$\sin A-\sin B=2\cos\tfrac{A+B}{2}\sin\tfrac{A-B}{2}$$
+      $$\cos A+\cos B=2\cos\tfrac{A+B}{2}\cos\tfrac{A-B}{2}$$
+      $$\cos A-\cos B=-2\sin\tfrac{A+B}{2}\sin\tfrac{A-B}{2}$$
+    </div>
+    <div>
+      <div class="why fragment">在積化和差中令 $\alpha+\beta=A,\ \alpha-\beta=B$，則 $\alpha=\frac{A+B}{2},\ \beta=\frac{A-B}{2}$，代回即可。</div>
+      <div class="tip fragment">「正加正，正在前；正減正，餘在前；餘加餘，餘並肩；餘減餘，負正弦」</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">6-10</span>公式家族樹（忘了就照著推）</h2>
+  <div class="center" style="font-size:.75em;line-height:1.8">
+    <div class="box gold" style="display:inline-block">$\cos(\alpha-\beta)$（距離公式＋餘弦定理證明）</div><br>
+    ↓ β→−β、餘角關係<br>
+    <div class="box" style="display:inline-block">和差角 sin、cos、tan</div><br>
+    <span style="display:inline-grid;grid-template-columns:1fr 1fr 1fr;gap:1em;width:100%">
+      <span>↙ β = α<br><span class="box" style="display:inline-block">二倍角</span><br>↓ 移項<br><span class="box" style="display:inline-block">降冪／半角</span><br>↓ 除以 cos²<br><span class="box" style="display:inline-block">萬能公式</span></span>
+      <span>↓ 2θ + θ<br><span class="box" style="display:inline-block">三倍角</span></span>
+      <span>↘ 兩式相加減<br><span class="box" style="display:inline-block">積化和差</span><br>↓ 換變數<br><span class="box" style="display:inline-block">和差化積</span></span>
+    </span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 6-1</span>和角求值</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>α、β 皆為銳角，$\sin\alpha=\frac35,\ \cos\beta=\frac{5}{13}$，求 $\sin(\alpha+\beta)$、$\cos(\alpha+\beta)$，並判斷 α + β 是銳角還是鈍角。</div>
+  <div class="sol">
+    <span class="step fragment">$\cos\alpha=\frac45$，$\sin\beta=\frac{12}{13}$（銳角都取正）</span>
+    <span class="step fragment">$\sin(\alpha+\beta)=\frac35\cdot\frac5{13}+\frac45\cdot\frac{12}{13}=\frac{15+48}{65}=\frac{63}{65}$</span>
+    <span class="step fragment">$\cos(\alpha+\beta)=\frac45\cdot\frac5{13}-\frac35\cdot\frac{12}{13}=\frac{20-36}{65}=-\frac{16}{65}$</span>
+    <span class="step fragment">cos 為負 ⇒ α+β 為鈍角。答：<span class="ans">$\frac{63}{65}$；$-\frac{16}{65}$；鈍角</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 6-2</span>已知 tan 求倍角</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★☆☆</span><br>$\tan\alpha=2$，求 $\sin2\alpha$、$\cos2\alpha$、$\tan2\alpha$。</div>
+  <div class="sol">
+    <span class="step fragment">萬能公式：$\sin2\alpha=\frac{2\cdot2}{1+4}=\frac45$</span>
+    <span class="step fragment">$\cos2\alpha=\frac{1-4}{1+4}=-\frac35$</span>
+    <span class="step fragment">$\tan2\alpha=\frac{2\cdot2}{1-4}=-\frac43$</span>
+    <span class="step fragment">答：<span class="ans">$\frac45,\ -\frac35,\ -\frac43$</span>（不用判斷 α 在哪個象限！）</span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 6-3</span>tan 和角的逆用</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>求 $\tan20^\circ+\tan25^\circ+\tan20^\circ\tan25^\circ$。</div>
+  <div class="sol">
+    <span class="step fragment">$20^\circ+25^\circ=45^\circ$：$\tan45^\circ=\dfrac{\tan20^\circ+\tan25^\circ}{1-\tan20^\circ\tan25^\circ}=1$</span>
+    <span class="step fragment">⇒ $\tan20^\circ+\tan25^\circ=1-\tan20^\circ\tan25^\circ$</span>
+    <span class="step fragment">答：<span class="ans">1</span></span>
+  </div>
+  <div class="tip fragment">推廣：$\alpha+\beta=45^\circ$ ⇒ $(1+\tan\alpha)(1+\tan\beta)=2$（競賽題會用到！）</div>
+</section>
+
+<section>
+  <h2><span class="u">練習 6-4</span>連乘 cos：乘上 sin 的技巧</h2>
+  <div class="q"><span class="tag f">分科題型</span><span class="lv">★★★</span><br>求 $\cos20^\circ\cos40^\circ\cos80^\circ$。</div>
+  <div class="sol">
+    <span class="step fragment">令原式 = P，兩邊乘 $\sin20^\circ$，反覆用 $2\sin x\cos x=\sin2x$：</span>
+    <span class="step fragment">$8\sin20^\circ\cdot P=4\cdot(2\sin20^\circ\cos20^\circ)\cos40^\circ\cos80^\circ=4\sin40^\circ\cos40^\circ\cos80^\circ$</span>
+    <span class="step fragment">$=2\sin80^\circ\cos80^\circ=\sin160^\circ=\sin20^\circ$</span>
+    <span class="step fragment">⇒ $P=\dfrac{\sin20^\circ}{8\sin20^\circ}$。答：<span class="ans">$\frac18$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 6-5</span>積化和差求值</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>求 (1) $\sin75^\circ\sin15^\circ$　(2) $\cos75^\circ\cos15^\circ$　(3) $\sin75^\circ\cos15^\circ$</div>
+  <div class="sol">
+    <span class="step fragment">(1) $=\frac12[\cos60^\circ-\cos90^\circ]=\frac12\cdot\frac12=\frac14$</span>
+    <span class="step fragment">(2) $=\frac12[\cos90^\circ+\cos60^\circ]=\frac14$</span>
+    <span class="step fragment">(3) $=\frac12[\sin90^\circ+\sin60^\circ]=\frac12\left(1+\frac{\sqrt3}{2}\right)=\frac{2+\sqrt3}{4}$</span>
+    <span class="step fragment">答：<span class="ans">$\frac14$；$\frac14$；$\frac{2+\sqrt3}{4}$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 6-6</span>和差化積求值</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>求 $\sin20^\circ+\sin40^\circ-\sin80^\circ$。</div>
+  <div class="sol">
+    <span class="step fragment">$\sin20^\circ+\sin40^\circ=2\sin30^\circ\cos10^\circ=\cos10^\circ$</span>
+    <span class="step fragment">$\cos10^\circ=\sin80^\circ$（餘角）</span>
+    <span class="step fragment">答：<span class="ans">0</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 6-7</span>三倍角</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★☆☆</span><br>$\cos\theta=\frac13$，求 $\cos3\theta$ 與 $\cos2\theta$。</div>
+  <div class="sol">
+    <span class="step fragment">$\cos3\theta=4\cos^3\theta-3\cos\theta=\frac{4}{27}-1=-\frac{23}{27}$</span>
+    <span class="step fragment">$\cos2\theta=2\cos^2\theta-1=\frac29-1=-\frac79$</span>
+    <span class="step fragment">答：<span class="ans">$-\frac{23}{27}$；$-\frac79$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 6-8</span>半角（注意正負）</h2>
+  <div class="q"><span class="tag f">分科題型</span><span class="lv">★★☆</span><br>$\cos\theta=-\frac{7}{25}$，且 $\pi\lt\theta\lt\frac{3\pi}{2}$，求 $\sin\frac\theta2$、$\cos\frac\theta2$、$\tan\frac\theta2$。</div>
+  <div class="sol">
+    <span class="step fragment">$\frac{\pi}{2}\lt\frac\theta2\lt\frac{3\pi}{4}$ → 第二象限：sin 正、cos 負</span>
+    <span class="step fragment">$\sin\frac\theta2=\sqrt{\frac{1+\frac{7}{25}}{2}}=\sqrt{\frac{16}{25}}=\frac45$；$\cos\frac\theta2=-\sqrt{\frac{1-\frac7{25}}{2}}=-\frac35$</span>
+    <span class="step fragment">$\tan\frac\theta2=\frac{4/5}{-3/5}=-\frac43$</span>
+    <span class="step fragment">答：<span class="ans">$\frac45,\ -\frac35,\ -\frac43$</span></span>
+  </div>
+</section>
+</section>

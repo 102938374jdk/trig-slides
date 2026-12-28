@@ -1,0 +1,140 @@
+
+<!-- ================= 單元 4 弧度 ================= -->
+<section>
+<section class="cover" id="u4">
+  <div class="num">04</div>
+  <div class="ttl">弧度與扇形</div>
+  <div class="goal">學完你會：<br><b>① 知道「1 弧度」是什麼，會跟度互換</b><br><b>② 扇形的弧長、面積公式（超好用）</b><br><b>③ 為什麼高二以後幾乎都用弧度</b></div>
+</section>
+
+<section>
+  <h2><span class="u">4-1</span>什麼是「1 弧度」？</h2>
+  <div class="cols">
+    <div>
+      <div class="box gold">在半徑為 r 的圓上，<b>弧長剛好等於半徑 r</b> 時，所對的圓心角叫做 <b>1 弧度</b>（1 rad）。</div>
+      <p class="fragment">圓心角 θ（弧度）＝ $\dfrac{\text{弧長}}{\text{半徑}}$ ＝ 「弧長是幾個半徑長」</p>
+      <p class="fragment">整個圓周長 $2\pi r$ = $2\pi$ 個半徑 ⇒ 一圈 = $2\pi$ 弧度</p>
+      <div class="box blue fragment">$$360^\circ=2\pi\ \text{rad}\quad\Longrightarrow\quad\boxed{\pi=180^\circ}$$</div>
+    </div>
+    <div>
+      <p class="fragment">$1\text{ rad}=\dfrac{180^\circ}{\pi}\approx57.3^\circ$</p>
+      <p class="fragment">$1^\circ=\dfrac{\pi}{180}\text{ rad}\approx0.01745\text{ rad}$</p>
+      <div class="tip fragment"><b>度 → 弧度：× π/180</b><br><b>弧度 → 度：把 π 換成 180°</b></div>
+      <div class="warn fragment">寫弧度時通常<b>省略單位</b>：$\sin 2$ 是「2 弧度」的 sin，不是 2°！</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">4-2</span>常用角度對照表</h2>
+  <table class="big" style="margin:0 auto">
+    <tr><th>度</th><td>0°</td><td>30°</td><td>45°</td><td>60°</td><td>90°</td><td>120°</td><td>135°</td><td>150°</td><td>180°</td><td>270°</td><td>360°</td></tr>
+    <tr><th>弧度</th><td>0</td><td>$\frac{\pi}{6}$</td><td>$\frac{\pi}{4}$</td><td>$\frac{\pi}{3}$</td><td>$\frac{\pi}{2}$</td><td>$\frac{2\pi}{3}$</td><td>$\frac{3\pi}{4}$</td><td>$\frac{5\pi}{6}$</td><td>$\pi$</td><td>$\frac{3\pi}{2}$</td><td>$2\pi$</td></tr>
+  </table>
+  <div class="cols" style="margin-top:.6em">
+    <div class="sol fragment"><b>例：</b>$135^\circ=135\times\frac{\pi}{180}=\frac{3\pi}{4}$</div>
+    <div class="sol fragment"><b>例：</b>$\frac{7\pi}{6}=\frac{7\times180^\circ}{6}=210^\circ$</div>
+  </div>
+  <div class="tip fragment">把 $\frac{\pi}{6}$（30°）當基本單位：$\frac{5\pi}{6}$ 就是 5 個 30° = 150°。</div>
+</section>
+
+<section>
+  <h2><span class="u">4-3</span>扇形的弧長與面積</h2>
+  <div class="cols">
+    <div>
+      <p>半徑 r、圓心角 θ（<b>弧度</b>）的扇形：</p>
+      <div class="box gold">
+        $$\text{弧長 } s=r\theta$$
+        $$\text{面積 } A=\frac12r^2\theta=\frac12rs$$
+      </div>
+      <p class="fragment">周長 $=2r+s=2r+r\theta$（別忘了兩條半徑！）</p>
+    </div>
+    <div>
+      <div class="why fragment">扇形是整個圓的 $\dfrac{\theta}{2\pi}$：<br>弧長 $=2\pi r\cdot\dfrac{\theta}{2\pi}=r\theta$<br>面積 $=\pi r^2\cdot\dfrac{\theta}{2\pi}=\dfrac12r^2\theta$</div>
+      <div class="tip fragment">$\frac12rs$ 長得很像三角形面積「½ × 底 × 高」：把扇形想成底為 s、高為 r 的「彎曲三角形」。</div>
+      <div class="warn fragment">這兩個公式<b>只能用弧度</b>！用度要寫成 $\frac{\theta}{360}\cdot2\pi r$。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">4-4</span>互動：弧度與扇形</h2>
+  <div data-w="radian"></div>
+</section>
+
+<section>
+  <h2><span class="u">4-5</span>為什麼要用弧度？</h2>
+  <ul>
+    <li class="fragment">角度與長度用<b>同一種單位</b>（都是實數），圖形 $y=\sin x$ 的 x 軸才有意義</li>
+    <li class="fragment">公式變簡單：弧長 $r\theta$、面積 $\frac12r^2\theta$，沒有討厭的 $\frac{\pi}{180}$</li>
+    <li class="fragment">當 x 很小時 $\sin x\approx x$（x 用弧度）：$\sin0.01\approx0.0099998$</li>
+    <li class="fragment">微積分裡 $(\sin x)'=\cos x$ 只在弧度下成立（高三會學到）</li>
+  </ul>
+  <div class="box gold fragment">重要不等式：$0\lt x\lt\frac{\pi}{2}$ 時，$\sin x\lt x\lt\tan x$<br><span class="sm">（在單位圓上比較：三角形面積 &lt; 扇形面積 &lt; 大三角形面積）</span></div>
+</section>
+
+<section>
+  <h2><span class="u">練習 4-1</span>換算</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★☆☆</span><br>(1) 把 135°、−210°、72° 化成弧度　(2) 把 $\frac{5\pi}{6}$、$\frac{11\pi}{4}$、2 化成度</div>
+  <div class="sol">
+    <span class="step fragment">(1) $135^\circ=\frac{3\pi}{4}$；$-210^\circ=-\frac{7\pi}{6}$；$72^\circ=\frac{72\pi}{180}=\frac{2\pi}{5}$</span>
+    <span class="step fragment">(2) $\frac{5\pi}{6}=150^\circ$；$\frac{11\pi}{4}=495^\circ$；$2\text{ rad}=\frac{360^\circ}{\pi}\approx114.6^\circ$</span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 4-2</span>扇形</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★☆☆</span><br>扇形半徑 6、圓心角 $\frac{2\pi}{3}$，求弧長、面積、周長。</div>
+  <div class="sol">
+    <span class="step fragment">弧長 $s=6\cdot\frac{2\pi}{3}=4\pi$</span>
+    <span class="step fragment">面積 $=\frac12\cdot36\cdot\frac{2\pi}{3}=12\pi$（或 $\frac12\cdot6\cdot4\pi$）</span>
+    <span class="step fragment">周長 $=6+6+4\pi=12+4\pi$</span>
+    <span class="step fragment">答：<span class="ans">$4\pi$；$12\pi$；$12+4\pi$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 4-3</span>周長固定，面積最大</h2>
+  <div class="q"><span class="tag f">分科題型</span><span class="lv">★★☆</span><br>用長 20 公分的鐵絲圍成扇形，問面積最大是多少？此時圓心角為幾弧度？</div>
+  <div class="sol">
+    <span class="step fragment">設半徑 r，弧長 $s=20-2r$</span>
+    <span class="step fragment">面積 $A=\frac12rs=\frac12r(20-2r)=10r-r^2=-(r-5)^2+25$</span>
+    <span class="step fragment">$r=5$ 時最大 25，此時 $s=10$，$\theta=\frac{s}{r}=2$</span>
+    <span class="step fragment">答：<span class="ans">最大面積 25 平方公分，圓心角 2 弧度</span></span>
+  </div>
+  <div class="tip fragment">面積用 $\frac12rs$ 比用 $\frac12r^2\theta$ 好算，因為 s 可以直接用 r 表示。</div>
+</section>
+
+<section>
+  <h2><span class="u">練習 4-4</span>時鐘問題</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>3 點 20 分時，時針與分針的夾角是多少弧度？</div>
+  <div class="sol">
+    <span class="step fragment">分針每分鐘走 6°：20 分 → 從 12 點方向轉 120°</span>
+    <span class="step fragment">時針每分鐘走 0.5°：3 點 20 分 → $90^\circ+20\times0.5^\circ=100^\circ$</span>
+    <span class="step fragment">夾角 $=120^\circ-100^\circ=20^\circ$</span>
+    <span class="step fragment">答：<span class="ans">$\frac{\pi}{9}$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 4-5</span>sin 1、sin 2、sin 3 比大小</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★★</span><br>（角度單位為弧度）將 $\sin1,\ \sin2,\ \sin3$ 由大到小排列。</div>
+  <div class="sol">
+    <span class="step fragment">$\pi\approx3.14$，2 和 3 都在第二象限，用 $\sin x=\sin(\pi-x)$ 拉回第一象限：</span>
+    <span class="step fragment">$\sin2=\sin(\pi-2)\approx\sin1.14$，$\sin3=\sin(\pi-3)\approx\sin0.14$</span>
+    <span class="step fragment">在 $(0,\frac{\pi}{2})$ 中 sin 遞增，且 $0.14\lt1\lt1.14$</span>
+    <span class="step fragment">答：<span class="ans">$\sin2\gt\sin1\gt\sin3$</span></span>
+  </div>
+  <div class="warn fragment">千萬別當成 1°、2°、3°！</div>
+</section>
+
+<section>
+  <h2><span class="u">練習 4-6</span>弓形面積</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>半徑 2 的圓中，圓心角 $\frac{\pi}{3}$ 的弦與弧所圍成的弓形面積是多少？</div>
+  <div class="sol">
+    <span class="step fragment">弓形 = 扇形 − 三角形</span>
+    <span class="step fragment">扇形 $=\frac12\cdot4\cdot\frac{\pi}{3}=\frac{2\pi}{3}$；三角形 $=\frac12\cdot2\cdot2\cdot\sin\frac{\pi}{3}=\sqrt3$</span>
+    <span class="step fragment">答：<span class="ans">$\frac{2\pi}{3}-\sqrt3$</span></span>
+  </div>
+</section>
+</section>

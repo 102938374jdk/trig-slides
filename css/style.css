@@ -1,0 +1,224 @@
+/* ===== 三角函數教學簡報：投影用淺色主題 ===== */
+:root{
+  --bg:#fbfaf6; --ink:#1f2430; --mute:#6b7280; --line:#e5e1d8;
+  --sin:#2563eb; --cos:#dc2626; --tan:#059669; --acc:#d97706; --pur:#7c3aed;
+  --card:#ffffff;
+}
+html,body{background:var(--bg);}
+.reveal{font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;font-size:30px;color:var(--ink);}
+.reveal .slides{text-align:left;}
+.reveal .slides section{padding:0 8px;box-sizing:border-box;height:100%;}
+.reveal h1,.reveal h2,.reveal h3{font-family:inherit;color:var(--ink);text-transform:none;letter-spacing:0;line-height:1.25;}
+.reveal h1{font-size:2.2em;font-weight:900;}
+.reveal h2{font-size:1.35em;font-weight:800;margin:0 0 .45em;padding-bottom:.25em;border-bottom:4px solid var(--ink);display:flex;align-items:baseline;gap:.5em;}
+.reveal h2 .u{font-size:.55em;font-weight:700;color:#fff;background:var(--ink);padding:.15em .6em;border-radius:6px;}
+.reveal h3{font-size:1.05em;font-weight:800;margin:.3em 0 .3em;}
+.reveal p{margin:.35em 0;line-height:1.55;}
+.reveal ul,.reveal ol{margin:.2em 0 .2em 1.2em;line-height:1.55;}
+.reveal li{margin:.18em 0;}
+.reveal strong{color:var(--ink);font-weight:800;}
+.reveal small{font-size:.72em;color:var(--mute);}
+.reveal .slide-number{font-size:16px;background:transparent;color:var(--mute);}
+.reveal .progress{color:var(--acc);height:5px;}
+.reveal .controls{color:var(--acc);}
+.reveal table{border-collapse:collapse;margin:.3em 0;font-size:.9em;}
+.reveal table th,.reveal table td{border:2px solid var(--line);padding:.25em .6em;text-align:center;}
+.reveal table th{background:#f2efe7;font-weight:800;}
+.katex{font-size:1.05em;}
+.katex-display{margin:.35em 0;}
+
+/* 顏色字 */
+.s{color:var(--sin);font-weight:700}.c{color:var(--cos);font-weight:700}.t{color:var(--tan);font-weight:700}
+.a{color:var(--acc);font-weight:800}.p{color:var(--pur);font-weight:700}.m{color:var(--mute)}
+
+/* 框 */
+.box{background:var(--card);border:3px solid var(--ink);border-radius:12px;padding:.4em .8em;margin:.35em 0;}
+.box.blue{border-color:var(--sin);}.box.red{border-color:var(--cos);}.box.green{border-color:var(--tan);}
+.box.gold{border-color:var(--acc);background:#fffaf0;}
+.tip{background:#fff7e6;border-left:8px solid var(--acc);padding:.3em .7em;margin:.35em 0;border-radius:0 10px 10px 0;}
+.tip::before{content:"💡 口訣／技巧　";font-weight:800;color:var(--acc);}
+.warn{background:#fdeeee;border-left:8px solid var(--cos);padding:.3em .7em;margin:.35em 0;border-radius:0 10px 10px 0;}
+.warn::before{content:"⚠ 易錯　";font-weight:800;color:var(--cos);}
+.why{background:#eef3fe;border-left:8px solid var(--sin);padding:.3em .7em;margin:.35em 0;border-radius:0 10px 10px 0;}
+.why::before{content:"🤔 為什麼？　";font-weight:800;color:var(--sin);}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1em;align-items:start;}
+.cols.c64{grid-template-columns:1.5fr 1fr;}.cols.c46{grid-template-columns:1fr 1.5fr;}
+.cols.c3{grid-template-columns:1fr 1fr 1fr;}
+.center{text-align:center;}
+.big{font-size:1.3em;}.sm{font-size:.82em;}.xs{font-size:.7em;}
+
+/* 單元封面 */
+section.cover{display:flex!important;flex-direction:column;justify-content:center;height:100%;}
+.cover .num{font-size:5em;font-weight:900;color:var(--acc);line-height:1;}
+.cover .ttl{font-size:2em;font-weight:900;margin:.1em 0 .3em;}
+.cover .goal{font-size:.9em;color:var(--mute);line-height:1.6;}
+.cover .goal b{color:var(--ink);}
+
+/* 題目 */
+.q{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:.4em .8em;margin:.2em 0 .4em;}
+.tag{display:inline-block;font-size:.62em;font-weight:800;color:#fff;padding:.12em .55em;border-radius:5px;margin-right:.4em;vertical-align:middle;}
+.tag.g{background:var(--sin);}.tag.f{background:var(--pur);}.tag.k{background:var(--cos);}.tag.e{background:var(--tan);}
+.lv{color:var(--acc);font-size:.75em;letter-spacing:2px;}
+.sol{border-left:5px solid var(--tan);padding:.1em .7em;margin:.25em 0;}
+.sol .step{display:block;margin:.15em 0;}
+.ans{display:inline-block;background:var(--tan);color:#fff;font-weight:800;padding:.08em .6em;border-radius:6px;}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.1em 1em;margin:.2em 0;}
+.opts.one{grid-template-columns:1fr;}
+
+/* 互動元件 */
+.wg{display:flex;gap:16px;align-items:flex-start;}
+.wg canvas{background:#fff;border:2px solid var(--line);border-radius:10px;touch-action:none;cursor:crosshair;flex:none;}
+.wg .panel{flex:1;font-size:.68em;min-width:0;}
+.wg .sl{display:grid;grid-template-columns:auto 1fr 4.6em;align-items:center;gap:.4em;margin:.25em 0;}
+.wg .sl span{font-weight:700;white-space:nowrap;}
+.wg .sl output{font-family:Consolas,monospace;text-align:right;font-weight:700;}
+.wg input[type=range]{width:100%;accent-color:var(--acc);}
+.wg .row{display:flex;flex-wrap:wrap;gap:.35em;align-items:center;margin:.3em 0;}
+.wg button,.wg select{font:inherit;font-size:.95em;padding:.15em .6em;border:2px solid var(--ink);border-radius:7px;background:#fff;cursor:pointer;}
+.wg button:hover{background:#fff3dc;}
+.wg label.ck{display:inline-flex;align-items:center;gap:.25em;cursor:pointer;}
+.wg .read{background:#f7f5ef;border-radius:10px;padding:.4em .6em;margin-top:.4em;line-height:1.6;font-family:"Noto Sans TC",Consolas,sans-serif;}
+.wg .read b{font-weight:800;}
+.wg .read .hint{color:var(--mute);font-size:.9em;}
+.wg.col{flex-direction:column;}
+.wg.col .panel{width:100%;}
+.wg.col .panel .ctrls{display:grid;grid-template-columns:1fr 1fr;gap:0 1.2em;}
+.dragtip{font-size:.62em;color:var(--mute);}
+
+/* 目錄 */
+.toc{display:grid;grid-template-columns:1fr 1fr;gap:.25em 1.2em;font-size:.82em;}
+.toc a{color:var(--ink);text-decoration:none;display:block;padding:.25em .5em;border-radius:8px;border:2px solid var(--line);background:#fff;}
+.toc a:hover{border-color:var(--acc);}
+.toc a b{color:var(--acc);margin-right:.4em;}
+.kbd{display:inline-block;border:2px solid var(--ink);border-bottom-width:4px;border-radius:6px;padding:0 .35em;font-family:Consolas,monospace;font-size:.85em;}
+
+/* 公式總表 */
+.sheet{font-size:.62em;columns:2;column-gap:1.4em;}
+.sheet .box{break-inside:avoid;margin:0 0 .4em;padding:.25em .6em;}
+.sheet h3{font-size:1.15em;margin:.1em 0;}
+
+/* 滾動保險：內容過長時可捲動 */
+.reveal .slides section.scroll{overflow-y:auto;}
+
+/* 歷屆真題 */
+section.realq .qimg{position:relative;background:#fff;border:2px solid var(--line);border-radius:12px;padding:.5em .6em .4em;text-align:center;}
+section.realq .qimg .tag,section.realq .qimg .kind{position:absolute;top:-.7em;}
+section.realq .qimg .tag{left:.6em;}
+section.realq .qimg .kind{left:7.6em;font-size:.62em;font-weight:800;background:var(--acc);color:#fff;padding:.12em .55em;border-radius:5px;}
+section.realq .qimg img{display:block;margin:.3em auto 0;max-width:100%;max-height:540px;}
+section.realq.tall .qimg img{max-height:585px;}
+section.realq .src,section.divider .src{font-size:.6em;color:var(--mute);margin-top:.3em;}
+section.reala .thumb{display:block;max-width:100%;max-height:600px;border:2px solid var(--line);border-radius:10px;background:#fff;}
+section.reala .sol{font-size:.85em;}
+section.divider .srclist{columns:2;font-size:.72em;line-height:1.6;}
+
+/* ================================================================
+   易讀性強化（依 revealjs-presenter skill：層級、對比、留白、節奏）
+   ================================================================ */
+:root{
+  --mute:#4b5563;          /* 次要字加深：對比 ≥ 7:1 */
+  --line:#d9d4c7;
+  --bg-dark:#1e293b;
+  --size-min:.7em;         /* 投影最小字級 ≈ 21px */
+}
+.reveal{font-size:30px;}
+.reveal p,.reveal li{line-height:1.65;}
+.reveal ul,.reveal ol{line-height:1.65;}
+.reveal li{margin:.25em 0;}
+.reveal li::marker{color:var(--acc);font-weight:800;}
+
+/* 標題：細分隔線 + 短色條（取代粗黑線，減少視覺噪音） */
+.reveal h2{position:relative;border-bottom:2px solid var(--line);padding-bottom:.3em;margin-bottom:.55em;letter-spacing:.02em;}
+.reveal h2::after{content:"";position:absolute;left:0;bottom:-2px;width:120px;height:6px;background:var(--acc);border-radius:3px;}
+.reveal h2 .u{font-size:.5em;letter-spacing:.04em;align-self:center;}
+.reveal h3{color:#111827;}
+.reveal h3::before{content:"";display:inline-block;width:.32em;height:.9em;background:var(--acc);border-radius:2px;margin-right:.35em;vertical-align:-.08em;}
+
+/* 最小字級保護 */
+.xs{font-size:var(--size-min);}
+.tag{font-size:var(--size-min);padding:.15em .6em;}
+.dragtip{font-size:var(--size-min);}
+.wg .panel{font-size:.72em;}
+.sheet{font-size:.66em;line-height:1.55;}
+.reveal small{font-size:.75em;}
+
+/* 卡片：柔和陰影、較寬內距 */
+.box{border-width:2px;padding:.5em .9em;box-shadow:0 2px 8px rgba(30,41,59,.06);}
+.box.blue{background:#f5f8ff;}.box.red{background:#fff6f6;}.box.green{background:#f2fbf7;}
+.tip,.warn,.why{padding:.45em .85em;line-height:1.65;border-left-width:6px;}
+.tip::before,.warn::before,.why::before{display:block;font-size:.8em;margin-bottom:.1em;}
+.cols{gap:1.3em;}
+
+/* 題目與詳解：步驟編號、目前步驟強調 */
+.q{border-width:2px;padding:.55em .9em;box-shadow:0 2px 8px rgba(30,41,59,.05);}
+.sol{counter-reset:st;border-left-width:4px;padding:.2em .9em;}
+.sol .step{position:relative;margin:.3em 0;padding-left:1.7em;line-height:1.65;}
+.sol .step::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:.3em;width:1.25em;height:1.25em;line-height:1.25em;text-align:center;font-size:.72em;font-weight:800;color:#fff;background:var(--tan);border-radius:50%;}
+.sol .step:last-child::before{content:"✓";background:var(--acc);}
+.sol .step.fragment.visible{color:#6b7280;transition:color .2s;}
+.sol .step.fragment.visible.current-fragment,.sol .step.fragment.visible:last-child{color:var(--ink);}
+.sol .step.fragment.visible.current-fragment{background:#fff8e8;border-radius:8px;}
+.ans{padding:.1em .7em;font-size:1.05em;}
+
+/* 單元封面＝深色段落分隔頁（白字） */
+section.cover{color:#f8fafc;}
+.reveal section.cover .num{color:var(--acc-cover,#fbbf24);}
+.reveal section.cover .ttl{color:#fff;}
+.reveal section.cover .goal{color:#cbd5e1;line-height:1.8;}
+.reveal section.cover .goal b{color:#fff;}
+
+/* 真題／練習分隔頁 */
+section.divider h2{border-bottom:none;}
+section.divider h2::after{bottom:-.25em;}
+section.divider > p{font-size:.9em;color:var(--mute);}
+section.divider .srclist{font-size:.78em;line-height:1.8;padding:.5em 1em .5em 2.2em;background:#fff;border:2px solid var(--line);border-radius:12px;}
+section.realq .qimg{box-shadow:0 4px 14px rgba(30,41,59,.08);}
+section.realq .qimg .kind{font-size:var(--size-min);}
+section.realq .src,section.divider .src{font-size:var(--size-min);}
+
+/* 目錄 */
+.toc{font-size:.85em;gap:.4em 1.2em;}
+.toc a{padding:.35em .7em;transition:border-color .15s,transform .15s;}
+.toc a:hover{transform:translateX(4px);}
+.reveal .slide-number{font-size:18px;}
+.reveal .slide-number{right:auto;left:14px;bottom:12px;}
+section.reala .cols{grid-template-columns:1.15fr 1fr;}
+
+/* ================= 上課工具 ================= */
+.ink-layer,.fx-layer{position:fixed;inset:0;z-index:40;pointer-events:none;}
+.fx-layer{z-index:45;}
+.tt-bar{position:fixed;left:112px;bottom:8px;z-index:50;display:flex;align-items:center;gap:2px;padding:4px 6px;background:rgba(255,255,255,.92);border:1px solid #d9d4c7;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.12);opacity:.35;transition:opacity .2s;}
+.tt-bar:hover,body:not([data-tool="none"]) .tt-bar{opacity:1;}
+.tt-bar button{position:relative;width:36px;height:34px;font-size:18px;border:0;border-radius:8px;background:transparent;cursor:pointer;line-height:1;}
+.tt-bar button:hover{background:#fff3dc;}
+.tt-bar button.on{background:#fde68a;box-shadow:inset 0 0 0 2px #d97706;}
+.tt-bar .sw{position:absolute;right:4px;bottom:4px;width:8px;height:8px;border-radius:50%;}
+.tt-bar .sep{width:1px;height:22px;background:#d9d4c7;margin:0 3px;}
+.tt-toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-30px);z-index:60;background:rgba(30,41,59,.94);color:#fff;font:600 17px/1.5 "Noto Sans TC","Microsoft JhengHei",sans-serif;padding:8px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;text-align:center;}
+.tt-toast small{font-weight:400;opacity:.8;}
+.tt-toast.show{opacity:1;transform:translate(-50%,0);}
+body[data-tool="pen"] .ink-layer{cursor:crosshair;}
+body[data-tool="hl"] .ink-layer{cursor:text;}
+body[data-tool="eraser"] .ink-layer{cursor:cell;}
+body[data-tool="laser"],body[data-tool="laser"] *,body[data-tool="spot"],body[data-tool="spot"] *{cursor:none!important;}
+
+/* ================= 活潑動畫 ================= */
+/* 答案揭曉 */
+@keyframes ansPop{0%{transform:scale(.6) rotate(-4deg)}55%{transform:scale(1.28) rotate(2deg)}80%{transform:scale(.95)}100%{transform:scale(1)}}
+.ans.pop{animation:ansPop .6s cubic-bezier(.3,1.6,.5,1);box-shadow:0 0 0 0 rgba(217,119,6,.6),0 0 24px rgba(5,150,105,.45);}
+/* 封面進場 */
+@keyframes slideInL{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.reveal section.present.cover .num{animation:slideInL .6s ease-out both;}
+.reveal section.present.cover .ttl{animation:fadeUp .6s .15s ease-out both;}
+.reveal section.present.cover .goal{animation:fadeUp .6s .35s ease-out both;}
+/* 標題色條長出來 */
+@keyframes barGrow{from{width:0}to{width:120px}}
+.reveal section.present h2::after{animation:barGrow .5s .1s ease-out both;}
+/* 片段出現：往上浮 */
+.reveal .slides section .fragment:not(.custom){transform:translateY(14px);transition:opacity .35s ease,transform .35s ease,color .2s,background .2s;}
+.reveal .slides section .fragment.visible:not(.custom){transform:none;}
+/* 提示框輕彈 */
+@keyframes boxIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.reveal section.present .tip:not(.fragment),.reveal section.present .why:not(.fragment),.reveal section.present .warn:not(.fragment){animation:boxIn .45s .2s ease-out both;}
+@media (prefers-reduced-motion:reduce){.reveal *{animation:none!important;transition:none!important;}}

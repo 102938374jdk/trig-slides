@@ -1,0 +1,269 @@
+
+<!-- ================= 單元 1 銳角三角比 ================= -->
+<section>
+<section class="cover" id="u1">
+  <div class="num">01</div>
+  <div class="ttl">銳角三角比</div>
+  <div class="goal">學完你會：<br><b>① 說出 sin、cos、tan（及 cot、sec、csc）的定義</b><br><b>② 背熟 30°、45°、60° 的值，而且知道怎麼來的</b><br><b>③ 會用倒數、商數、平方、餘角關係化簡</b></div>
+</section>
+
+<section>
+  <h2><span class="u">1-1</span>為什麼要有「三角比」？</h2>
+  <div class="cols c64">
+    <div>
+      <p>兩個直角三角形，只要有一個銳角 θ 相同，它們就<strong>相似</strong>（AA 相似）。</p>
+      <p class="fragment">相似 ⇒ 對應邊<strong>成比例</strong>，所以「對邊 ÷ 斜邊」這種比值<span class="a">只跟 θ 有關</span>，跟三角形大小無關。</p>
+      <p class="fragment">於是我們把這些比值取名字，當作「角度 θ 的函數」 → 這就是<strong>三角函數</strong>的起點。</p>
+      <div class="why fragment">測量山高、樓高時，我們量得到「角度」和「一段距離」，但量不到高度。三角比就是把「角度」翻譯成「長度比例」的工具。</div>
+    </div>
+    <div class="center">
+      <svg viewBox="0 0 300 240" width="380">
+        <polygon points="20,220 140,220 140,140" fill="#fff4e0" stroke="#1f2430" stroke-width="3"/>
+        <polygon points="20,220 280,220 280,46" fill="none" stroke="#d97706" stroke-width="3" stroke-dasharray="7 5"/>
+        <path d="M60,220 A40,40 0 0,0 53,198" fill="none" stroke="#d97706" stroke-width="3"/>
+        <text x="66" y="210" font-size="18" fill="#d97706" font-weight="700">θ</text>
+        <text x="150" y="185" font-size="16">小</text><text x="250" y="140" font-size="16" fill="#d97706">大</text>
+      </svg>
+      <p class="sm">大小不同，形狀相同 → 比值相同</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">1-2</span>六個三角比的定義</h2>
+  <div class="cols c46">
+    <div class="center">
+      <svg viewBox="0 0 300 230" width="340">
+        <polygon points="20,200 260,200 260,40" fill="#fff8ec" stroke="#1f2430" stroke-width="3"/>
+        <rect x="244" y="184" width="16" height="16" fill="none" stroke="#1f2430" stroke-width="2"/>
+        <line x1="20" y1="200" x2="260" y2="200" stroke="#dc2626" stroke-width="6"/>
+        <line x1="260" y1="200" x2="260" y2="40" stroke="#2563eb" stroke-width="6"/>
+        <path d="M62,200 A42,42 0 0,0 55,177" fill="none" stroke="#d97706" stroke-width="3"/>
+        <text x="68" y="190" font-size="20" fill="#d97706" font-weight="700">θ</text>
+        <text x="120" y="222" font-size="18" fill="#dc2626" font-weight="700">鄰邊 b</text>
+        <text x="268" y="128" font-size="18" fill="#2563eb" font-weight="700">對邊 a</text>
+        <text x="100" y="105" font-size="18" font-weight="700">斜邊 c</text>
+        <text x="4" y="210" font-size="16">A</text><text x="266" y="215" font-size="16">C</text><text x="266" y="36" font-size="16">B</text>
+      </svg>
+      <p class="sm">∠C = 90°，θ = ∠A</p>
+    </div>
+    <div>
+      <table>
+        <tr><th>名稱</th><th>定義</th><th>符號</th></tr>
+        <tr><td>正弦 sine</td><td>對邊／斜邊</td><td class="s">$\sin\theta=\dfrac{a}{c}$</td></tr>
+        <tr><td>餘弦 cosine</td><td>鄰邊／斜邊</td><td class="c">$\cos\theta=\dfrac{b}{c}$</td></tr>
+        <tr><td>正切 tangent</td><td>對邊／鄰邊</td><td class="t">$\tan\theta=\dfrac{a}{b}$</td></tr>
+        <tr class="fragment"><td>餘切 cot</td><td>鄰邊／對邊</td><td>$\cot\theta=\dfrac{b}{a}$</td></tr>
+        <tr class="fragment"><td>正割 sec</td><td>斜邊／鄰邊</td><td>$\sec\theta=\dfrac{c}{b}$</td></tr>
+        <tr class="fragment"><td>餘割 csc</td><td>斜邊／對邊</td><td>$\csc\theta=\dfrac{c}{a}$</td></tr>
+      </table>
+      <div class="tip">s-o-h、c-a-h、t-o-a：<b>sin＝對／斜，cos＝鄰／斜，tan＝對／鄰</b>。下面三個就是上面三個「倒過來」。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">1-3</span>互動：自己拉拉看</h2>
+  <div data-w="rtri"></div>
+</section>
+
+<section>
+  <h2><span class="u">1-4</span>特殊角：30°、45°、60° 從哪裡來？</h2>
+  <div class="cols">
+    <div>
+      <h3>① 45°：等腰直角三角形</h3>
+      <p>兩股都是 1，斜邊 $=\sqrt{1^2+1^2}=\sqrt2$</p>
+      <p>$\sin45^\circ=\cos45^\circ=\dfrac{1}{\sqrt2}=\dfrac{\sqrt2}{2}$，$\tan45^\circ=1$</p>
+      <h3 class="fragment" data-fragment-index="1">② 30°、60°：正三角形切一半</h3>
+      <p class="fragment" data-fragment-index="1">邊長 2 的正三角形對半切：斜邊 2、短邊 1、高 $\sqrt{2^2-1^2}=\sqrt3$</p>
+      <p class="fragment" data-fragment-index="1">30° 的對邊是 1；60° 的對邊是 $\sqrt3$</p>
+    </div>
+    <div class="center">
+      <svg viewBox="0 0 320 262" width="360">
+        <polygon points="20,120 130,120 130,10" fill="#eef3fe" stroke="#1f2430" stroke-width="3"/>
+        <text x="70" y="140" font-size="16">1</text><text x="136" y="70" font-size="16">1</text><text x="50" y="58" font-size="16">√2</text>
+        <text x="38" y="113" font-size="14" fill="#d97706">45°</text>
+        <g class="fragment" data-fragment-index="1">
+        <polygon points="60,230 300,230 300,92" fill="#fff4e0" stroke="#1f2430" stroke-width="3"/>
+        <text x="170" y="250" font-size="16">√3</text><text x="306" y="165" font-size="16">1</text><text x="170" y="150" font-size="16">2</text>
+        <text x="96" y="224" font-size="14" fill="#d97706">30°</text><text x="276" y="118" font-size="14" fill="#d97706">60°</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">1-5</span>特殊角三角比表（一定要背）</h2>
+  <table class="big" style="margin:0 auto">
+    <tr><th>θ</th><th>0°</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th></tr>
+    <tr><td class="s">sin θ</td><td>$0$</td><td>$\frac12$</td><td>$\frac{\sqrt2}{2}$</td><td>$\frac{\sqrt3}{2}$</td><td>$1$</td></tr>
+    <tr><td class="c">cos θ</td><td>$1$</td><td>$\frac{\sqrt3}{2}$</td><td>$\frac{\sqrt2}{2}$</td><td>$\frac12$</td><td>$0$</td></tr>
+    <tr><td class="t">tan θ</td><td>$0$</td><td>$\frac{\sqrt3}{3}$</td><td>$1$</td><td>$\sqrt3$</td><td>不存在</td></tr>
+  </table>
+  <div class="tip fragment">sin 那一列寫成 $\dfrac{\sqrt0}{2},\dfrac{\sqrt1}{2},\dfrac{\sqrt2}{2},\dfrac{\sqrt3}{2},\dfrac{\sqrt4}{2}$，根號裡是 0,1,2,3,4；cos 那一列就是倒過來 4,3,2,1,0。tan = sin ÷ cos。</div>
+  <div class="warn fragment">tan 90° 的鄰邊是 0，不能當分母，所以「不存在」，不是 0 也不是無限大。</div>
+</section>
+
+<section>
+  <h2><span class="u">1-6</span>基本關係 ①：倒數關係、商數關係</h2>
+  <div class="cols">
+    <div class="box blue">
+      <h3>倒數關係</h3>
+      $$\sin\theta\cdot\csc\theta=1$$
+      $$\cos\theta\cdot\sec\theta=1$$
+      $$\tan\theta\cdot\cot\theta=1$$
+      <p class="sm">理由：$\dfrac{a}{c}\cdot\dfrac{c}{a}=1$，定義本來就是倒過來。</p>
+    </div>
+    <div class="box green">
+      <h3>商數關係</h3>
+      $$\tan\theta=\frac{\sin\theta}{\cos\theta}$$
+      $$\cot\theta=\frac{\cos\theta}{\sin\theta}$$
+      <p class="sm">理由：$\dfrac{\sin\theta}{\cos\theta}=\dfrac{a/c}{b/c}=\dfrac{a}{b}=\tan\theta$</p>
+    </div>
+  </div>
+  <div class="tip">看到 tan、cot、sec、csc 不知道怎麼辦時，<b>全部換成 sin 和 cos</b>，通常就能化簡。</div>
+</section>
+
+<section>
+  <h2><span class="u">1-7</span>基本關係 ②：平方關係（最常用！）</h2>
+  <div class="cols">
+    <div>
+      <p>由畢氏定理 $a^2+b^2=c^2$，兩邊同除以 $c^2$：</p>
+      <div class="box gold">$$\left(\tfrac{a}{c}\right)^2+\left(\tfrac{b}{c}\right)^2=1\;\Rightarrow\;\boxed{\sin^2\theta+\cos^2\theta=1}$$</div>
+      <p class="fragment" data-fragment-index="1">同除以 $b^2$（除以 $\cos^2\theta$）：</p>
+      <div class="box fragment" data-fragment-index="1">$$\boxed{1+\tan^2\theta=\sec^2\theta}$$</div>
+      <p class="fragment" data-fragment-index="2">同除以 $a^2$（除以 $\sin^2\theta$）：</p>
+      <div class="box fragment" data-fragment-index="2">$$\boxed{1+\cot^2\theta=\csc^2\theta}$$</div>
+    </div>
+    <div>
+      <div class="warn">$\sin^2\theta$ 的意思是 $(\sin\theta)^2$，不是 $\sin(\theta^2)$！</div>
+      <h3 class="fragment">常用變形</h3>
+      <p class="fragment">$\sin^2\theta=1-\cos^2\theta$<br>$\cos^2\theta=1-\sin^2\theta$</p>
+      <p class="fragment">$(\sin\theta\pm\cos\theta)^2=1\pm2\sin\theta\cos\theta$</p>
+      <div class="tip fragment">看到 $\sin\theta+\cos\theta$ 就<b>平方</b>；看到 $\sin\theta\cos\theta$ 就想到 $(\sin\theta+\cos\theta)^2$。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">1-8</span>基本關係 ③：餘角關係</h2>
+  <div class="cols">
+    <div>
+      <p>直角三角形中，兩個銳角相加 90°。∠A = θ，則 ∠B = 90° − θ。</p>
+      <p class="fragment">∠A 的「對邊」正好是 ∠B 的「鄰邊」！所以：</p>
+      <div class="box gold fragment">
+        $$\sin(90^\circ-\theta)=\cos\theta$$
+        $$\cos(90^\circ-\theta)=\sin\theta$$
+        $$\tan(90^\circ-\theta)=\cot\theta$$
+      </div>
+    </div>
+    <div>
+      <div class="why fragment">cosine 的 "co" 就是 complementary（餘角）：<br><b>cos θ ＝ 「θ 的餘角」的 sin</b>。<br>sin/cos、tan/cot、sec/csc 都是「一對餘角好朋友」。</div>
+      <h3 class="fragment">例</h3>
+      <p class="fragment">$\sin 70^\circ=\cos20^\circ$<br>$\tan 35^\circ\cdot\tan55^\circ=\tan35^\circ\cdot\cot35^\circ=1$</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">例題</span>已知一個三角比，求其他</h2>
+  <div class="q"><span class="tag e">例題</span>θ 為銳角，$\sin\theta=\dfrac{3}{5}$，求 $\cos\theta,\ \tan\theta$。</div>
+  <div class="cols">
+    <div class="sol">
+      <h3>方法一：畫三角形</h3>
+      <span class="step fragment">對邊 3、斜邊 5 → 鄰邊 $=\sqrt{5^2-3^2}=4$</span>
+      <span class="step fragment">$\cos\theta=\dfrac45,\ \tan\theta=\dfrac34$</span>
+    </div>
+    <div class="sol">
+      <h3>方法二：平方關係</h3>
+      <span class="step fragment">$\cos^2\theta=1-\dfrac{9}{25}=\dfrac{16}{25}$</span>
+      <span class="step fragment">銳角 ⇒ $\cos\theta\gt0$ ⇒ $\cos\theta=\dfrac45$</span>
+      <span class="step fragment">$\tan\theta=\dfrac{3/5}{4/5}=\dfrac34$</span>
+    </div>
+  </div>
+  <div class="tip fragment">常見的整數直角三角形：(3,4,5)、(5,12,13)、(8,15,17)、(7,24,25)，看到要有感覺！</div>
+</section>
+
+<section>
+  <h2><span class="u">練習 1-1</span>直角三角形求三角比</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★☆☆</span><br>△ABC 中 ∠C = 90°，AB = 13，BC = 5。求 sin A、cos A、tan A。</div>
+  <div class="sol">
+    <span class="step fragment">畢氏定理：$AC=\sqrt{13^2-5^2}=\sqrt{144}=12$</span>
+    <span class="step fragment">∠A 的對邊是 BC = 5，鄰邊 AC = 12，斜邊 AB = 13</span>
+    <span class="step fragment">答：<span class="ans">$\sin A=\frac{5}{13},\ \cos A=\frac{12}{13},\ \tan A=\frac{5}{12}$</span></span>
+  </div>
+  <div class="warn fragment">先確認「是哪個角」的對邊、鄰邊，對邊是「角對面那條邊」。</div>
+</section>
+
+<section>
+  <h2><span class="u">練習 1-2</span>已知 tan，求分式</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>θ 為銳角，$\tan\theta=\dfrac34$，求 $\dfrac{\sin\theta+2\cos\theta}{3\sin\theta-\cos\theta}$。</div>
+  <div class="sol">
+    <span class="step fragment">分子分母同除以 $\cos\theta$（不會是 0）：</span>
+    <span class="step fragment">$=\dfrac{\tan\theta+2}{3\tan\theta-1}=\dfrac{\frac34+2}{\frac94-1}=\dfrac{\frac{11}{4}}{\frac54}$</span>
+    <span class="step fragment">答：<span class="ans">$\dfrac{11}{5}$</span></span>
+  </div>
+  <div class="tip fragment">分子分母都是 sin、cos 的「一次齊次式」→ 同除 cos，全變成 tan。</div>
+</section>
+
+<section>
+  <h2><span class="u">練習 1-3</span>sin θ + cos θ 的老梗</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>θ 為銳角，$\sin\theta+\cos\theta=\dfrac75$。求 (1) $\sin\theta\cos\theta$　(2) $|\sin\theta-\cos\theta|$　(3) $\tan\theta+\cot\theta$</div>
+  <div class="sol">
+    <span class="step fragment">(1) 平方：$1+2\sin\theta\cos\theta=\dfrac{49}{25}$ ⇒ $\sin\theta\cos\theta=\dfrac{12}{25}$</span>
+    <span class="step fragment">(2) $(\sin\theta-\cos\theta)^2=1-2\cdot\dfrac{12}{25}=\dfrac1{25}$ ⇒ $|\sin\theta-\cos\theta|=\dfrac15$</span>
+    <span class="step fragment">(3) $\tan\theta+\cot\theta=\dfrac{\sin\theta}{\cos\theta}+\dfrac{\cos\theta}{\sin\theta}=\dfrac{\sin^2\theta+\cos^2\theta}{\sin\theta\cos\theta}=\dfrac{1}{\sin\theta\cos\theta}=\dfrac{25}{12}$</span>
+    <span class="step fragment">答：<span class="ans">$\frac{12}{25}$；$\frac15$；$\frac{25}{12}$</span>　（其實 sin θ、cos θ 就是 $\frac35,\frac45$ 這一組）</span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 1-4</span>餘角關係化簡</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★☆☆</span><br>求 $\sin^2 20^\circ+\sin^2 70^\circ+\tan25^\circ\tan65^\circ$ 的值。</div>
+  <div class="sol">
+    <span class="step fragment">$\sin70^\circ=\cos20^\circ$ ⇒ $\sin^220^\circ+\sin^270^\circ=\sin^220^\circ+\cos^220^\circ=1$</span>
+    <span class="step fragment">$\tan65^\circ=\cot25^\circ$ ⇒ $\tan25^\circ\tan65^\circ=1$</span>
+    <span class="step fragment">答：<span class="ans">2</span></span>
+  </div>
+  <div class="tip fragment">兩個角加起來 = 90° → 立刻想到餘角關係。</div>
+</section>
+
+<section>
+  <h2><span class="u">練習 1-5</span>測量塔高（應用題）</h2>
+  <div class="cols c64">
+    <div>
+      <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>在地面 A 點測得塔頂仰角 30°，朝塔前進 20 公尺到 B 點，測得仰角 45°。求塔高。</div>
+      <div class="sol">
+        <span class="step fragment">設塔高 h，B 到塔底距離 = $h/\tan45^\circ=h$</span>
+        <span class="step fragment">A 到塔底距離 = $h/\tan30^\circ=\sqrt3h$</span>
+        <span class="step fragment">$\sqrt3h-h=20$ ⇒ $h=\dfrac{20}{\sqrt3-1}=\dfrac{20(\sqrt3+1)}{2}$</span>
+        <span class="step fragment">答：<span class="ans">$10(\sqrt3+1)\approx27.3$ 公尺</span></span>
+      </div>
+    </div>
+    <div class="center">
+      <svg viewBox="0 0 300 220" width="330">
+        <line x1="10" y1="200" x2="290" y2="200" stroke="#9ca3af" stroke-width="2"/>
+        <line x1="260" y1="200" x2="260" y2="40" stroke="#1f2430" stroke-width="6"/>
+        <line x1="20" y1="200" x2="260" y2="40" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 4"/>
+        <line x1="100" y1="200" x2="260" y2="40" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="14" y="218" font-size="15">A</text><text x="94" y="218" font-size="15">B</text>
+        <text x="40" y="193" font-size="13" fill="#2563eb">30°</text><text x="120" y="193" font-size="13" fill="#dc2626">45°</text>
+        <text x="50" y="218" font-size="13">20</text><text x="266" y="125" font-size="15">h</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 1-6</span>89 項的和</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>求 $\cos^21^\circ+\cos^22^\circ+\cos^23^\circ+\cdots+\cos^289^\circ$。</div>
+  <div class="sol">
+    <span class="step fragment">頭尾配對：$\cos^2k^\circ+\cos^2(90-k)^\circ=\cos^2k^\circ+\sin^2k^\circ=1$</span>
+    <span class="step fragment">$k=1,2,\dots,44$ 共 44 對，每對 = 1 → 44</span>
+    <span class="step fragment">中間落單的 $\cos^245^\circ=\left(\frac{\sqrt2}{2}\right)^2=\frac12$</span>
+    <span class="step fragment">答：<span class="ans">$44\frac12=\frac{89}{2}$</span></span>
+  </div>
+  <div class="tip fragment">一長串角度相加 → 試試「頭尾配對」，常常湊出 90° 或 180°。</div>
+</section>
+</section>

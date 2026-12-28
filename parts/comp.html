@@ -1,0 +1,208 @@
+
+<!-- ================= 競賽題專區 ================= -->
+<section>
+<section class="cover" id="comp">
+  <div class="num" style="color:var(--cos)">★</div>
+  <div class="ttl">競賽題專區（17 題）</div>
+  <div class="goal">程度：數學能力競賽／TRML／AMC 12 等級的經典三角題型<br>
+  <b>每題先給「提示」，再一步步給詳解</b><br>
+  用到的工具：積化和差、和差化積、倍角、三倍角、棣美弗、根與係數、不等式</div>
+</section>
+
+<section>
+  <h2><span class="u">競賽 1</span>π/7 的 cos 連乘</h2>
+  <div class="q"><span class="tag k">競賽</span><span class="lv">★★★</span><br>求 $\cos\frac{\pi}{7}\cos\frac{2\pi}{7}\cos\frac{3\pi}{7}$。</div>
+  <div class="tip fragment">把 $\cos\frac{3\pi}{7}$ 換成 $-\cos\frac{4\pi}{7}$，角度變成 1、2、4 倍，就能「乘 sin 連鎖倍角」。</div>
+  <div class="sol">
+    <span class="step fragment">$\cos\frac{3\pi}{7}=-\cos\frac{4\pi}{7}$ ⇒ 原式 $=-\cos\frac{\pi}{7}\cos\frac{2\pi}{7}\cos\frac{4\pi}{7}$</span>
+    <span class="step fragment">$8\sin\frac\pi7\cos\frac\pi7\cos\frac{2\pi}7\cos\frac{4\pi}7=4\sin\frac{2\pi}7\cos\frac{2\pi}7\cos\frac{4\pi}7=2\sin\frac{4\pi}7\cos\frac{4\pi}7=\sin\frac{8\pi}{7}=-\sin\frac{\pi}{7}$</span>
+    <span class="step fragment">⇒ $\cos\frac{\pi}{7}\cos\frac{2\pi}{7}\cos\frac{4\pi}{7}=-\frac18$，原式 $=-(-\frac18)$</span>
+    <span class="step fragment">答：<span class="ans">$\frac18$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">競賽 2</span>π/7 的 cos 相加</h2>
+  <div class="q"><span class="tag k">競賽</span><span class="lv">★★★</span><br>求 $\cos\frac{2\pi}{7}+\cos\frac{4\pi}{7}+\cos\frac{6\pi}{7}$。</div>
+  <div class="tip fragment">等差角度的 cos 相加 → 乘上 $2\sin\frac{\text{公差}}{2}$，積化和差後會「望遠鏡相消」。</div>
+  <div class="sol">
+    <span class="step fragment">令和為 S，乘 $2\sin\frac\pi7$：$2\sin\frac\pi7\cos\frac{2k\pi}7=\sin\frac{(2k+1)\pi}7-\sin\frac{(2k-1)\pi}7$</span>
+    <span class="step fragment">$2\sin\frac\pi7\cdot S=\left(\sin\frac{3\pi}7-\sin\frac{\pi}7\right)+\left(\sin\frac{5\pi}7-\sin\frac{3\pi}7\right)+\left(\sin\pi-\sin\frac{5\pi}7\right)=-\sin\frac\pi7$</span>
+    <span class="step fragment">答：<span class="ans">$S=-\frac12$</span></span>
+  </div>
+  <div class="why fragment">幾何意義：正七邊形頂點（1 的七次方根）實部總和為 0：$1+2S=0$。</div>
+</section>
+
+<section>
+  <h2><span class="u">競賽 3</span>四個 sin 連乘</h2>
+  <div class="q"><span class="tag k">競賽</span><span class="lv">★★☆</span><br>求 $\sin10^\circ\sin30^\circ\sin50^\circ\sin70^\circ$。</div>
+  <div class="tip fragment">sin 換成餘角的 cos，就變成練習 6-4 的 $\cos20^\circ\cos40^\circ\cos80^\circ$。</div>
+  <div class="sol">
+    <span class="step fragment">$\sin10^\circ=\cos80^\circ,\ \sin50^\circ=\cos40^\circ,\ \sin70^\circ=\cos20^\circ,\ \sin30^\circ=\frac12$</span>
+    <span class="step fragment">原式 $=\frac12\cos20^\circ\cos40^\circ\cos80^\circ=\frac12\cdot\frac18$</span>
+    <span class="step fragment">答：<span class="ans">$\frac1{16}$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">競賽 4</span>tan 20° tan 40° tan 80°</h2>
+  <div class="q"><span class="tag k">競賽</span><span class="lv">★★★</span><br>求 $\tan20^\circ\tan40^\circ\tan80^\circ$。</div>
+  <div class="tip fragment">引理：$\tan\theta\tan(60^\circ-\theta)\tan(60^\circ+\theta)=\tan3\theta$。</div>
+  <div class="sol">
+    <span class="step fragment">$\sin(60^\circ-\theta)\sin(60^\circ+\theta)=\sin^260^\circ-\sin^2\theta=\frac34-\sin^2\theta$</span>
+    <span class="step fragment">乘 $\sin\theta$：$\frac{3\sin\theta-4\sin^3\theta}{4}=\frac14\sin3\theta$；同理 $\cos\theta\cos(60^\circ-\theta)\cos(60^\circ+\theta)=\frac14\cos3\theta$</span>
+    <span class="step fragment">相除得引理。取 θ = 20°：$\tan20^\circ\tan40^\circ\tan80^\circ=\tan60^\circ$</span>
+    <span class="step fragment">答：<span class="ans">$\sqrt3$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">競賽 5</span>44 個括號連乘</h2>
+  <div class="q"><span class="tag k">競賽</span><span class="lv">★★☆</span><br>$(1+\tan1^\circ)(1+\tan2^\circ)(1+\tan3^\circ)\cdots(1+\tan44^\circ)=2^n$，求 n。</div>
+  <div class="tip fragment">回想練習 6-3：$\alpha+\beta=45^\circ$ 時 $\tan\alpha+\tan\beta=1-\tan\alpha\tan\beta$。</div>
+  <div class="sol">
+    <span class="step fragment">$\alpha+\beta=45^\circ$ ⇒ $(1+\tan\alpha)(1+\tan\beta)=1+(\tan\alpha+\tan\beta)+\tan\alpha\tan\beta=1+1=2$</span>
+    <span class="step fragment">配對 (1°,44°)、(2°,43°)、…、(22°,23°)，共 22 對</span>
+    <span class="step fragment">答：<span class="ans">$n=22$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">競賽 6</span>兩個和，求一堆東西</h2>
+  <div class="q"><span class="tag k">競賽</span><span class="lv">★★☆</span><br>$\sin\alpha+\sin\beta=\frac12$，$\cos\alpha+\cos\beta=\frac13$。求 $\cos(\alpha-\beta)$、$\tan\frac{\alpha+\beta}{2}$、$\sin(\alpha+\beta)$。</div>
+  <div class="sol">
+    <span class="step fragment">兩式平方相加：$2+2(\cos\alpha\cos\beta+\sin\alpha\sin\beta)=\frac14+\frac19=\frac{13}{36}$ ⇒ $\cos(\alpha-\beta)=-\frac{59}{72}$</span>
+    <span class="step fragment">和差化積：$\dfrac{2\sin\frac{\alpha+\beta}2\cos\frac{\alpha-\beta}2}{2\cos\frac{\alpha+\beta}2\cos\frac{\alpha-\beta}2}=\dfrac{1/2}{1/3}$ ⇒ $\tan\frac{\alpha+\beta}2=\frac32$</span>
+    <span class="step fragment">萬能公式：$\sin(\alpha+\beta)=\dfrac{2\cdot\frac32}{1+\frac94}=\dfrac{12}{13}$</span>
+    <span class="step fragment">答：<span class="ans">$-\frac{59}{72}$；$\frac32$；$\frac{12}{13}$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">競賽 7</span>sin A + sin B + sin C 的最大值</h2>
+  <div class="q"><span class="tag k">競賽</span><span class="lv">★★★</span><br>△ABC 中，求 $\sin A+\sin B+\sin C$ 的最大值。</div>
+  <div class="tip fragment">和差化積：$\sin x+\sin y=2\sin\frac{x+y}2\cos\frac{x-y}2\le2\sin\frac{x+y}2$（x、y 在 [0, π]）。</div>
+  <div class="sol">
+    <span class="step fragment">加一項 $\sin60^\circ$：$\sin A+\sin B\le2\sin\frac{A+B}{2}$，$\sin C+\sin60^\circ\le2\sin\frac{C+60^\circ}{2}$</span>
+    <span class="step fragment">再用一次：$2\sin\frac{A+B}2+2\sin\frac{C+60^\circ}2\le4\sin\frac{A+B+C+60^\circ}{4}=4\sin60^\circ$</span>
+    <span class="step fragment">⇒ $\sin A+\sin B+\sin C\le3\sin60^\circ$，正三角形時等號成立</span>
+    <span class="step fragment">答：<span class="ans">$\frac{3\sqrt3}{2}$</span></span>
+  </div>
+  <div class="why fragment">這就是 Jensen 不等式：sin 在 [0, π] 是「凹」的，平均值的 sin ≥ sin 的平均。</div>
+</section>
+
+<section>
+  <h2><span class="u">競賽 8</span>銳角三角形的 tan 乘積</h2>
+  <div class="q"><span class="tag k">競賽</span><span class="lv">★★★</span><br>(1) 證明非直角△ABC 中 $\tan A+\tan B+\tan C=\tan A\tan B\tan C$　(2) 求銳角△中 $\tan A\tan B\tan C$ 的最小值。</div>
+  <div class="sol">
+    <span class="step fragment">(1) $\tan(A+B)=\tan(\pi-C)=-\tan C$ ⇒ $\tan A+\tan B=-\tan C(1-\tan A\tan B)$，移項即得</span>
+    <span class="step fragment">(2) 令 $P=\tan A\tan B\tan C$，銳角 ⇒ 三個 tan 都正，用算幾不等式：</span>
+    <span class="step fragment">$P=\tan A+\tan B+\tan C\ge3\sqrt[3]{P}$ ⇒ $P^{2/3}\ge3$ ⇒ $P\ge3\sqrt3$</span>
+    <span class="step fragment">答：<span class="ans">最小值 $3\sqrt3$（正三角形）</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">競賽 9</span>sin 18° 的精確值</h2>
+  <div class="q"><span class="tag k">競賽</span><span class="lv">★★☆</span><br>求 $\sin18^\circ$ 的精確值。</div>
+  <div class="tip fragment">θ = 18° 滿足 $2\theta=90^\circ-3\theta$。</div>
+  <div class="sol">
+    <span class="step fragment">$\sin2\theta=\cos3\theta$ ⇒ $2\sin\theta\cos\theta=4\cos^3\theta-3\cos\theta$</span>
+    <span class="step fragment">除以 $\cos\theta\ne0$：$2\sin\theta=4(1-\sin^2\theta)-3$ ⇒ $4s^2+2s-1=0$</span>
+    <span class="step fragment">$s=\dfrac{-2\pm\sqrt{20}}{8}=\dfrac{-1\pm\sqrt5}{4}$，取正</span>
+    <span class="step fragment">答：<span class="ans">$\sin18^\circ=\frac{\sqrt5-1}{4}$</span>　（順便：$\cos36^\circ=1-2\sin^218^\circ=\frac{\sqrt5+1}{4}$）</span>
+  </div>
+  <div class="why fragment">$\frac{\sqrt5+1}{2}$ 是黃金比例，所以正五邊形裡到處都是 36°、72°。</div>
+</section>
+
+<section>
+  <h2><span class="u">競賽 10</span>cos 36° − cos 72°</h2>
+  <div class="q"><span class="tag k">競賽</span><span class="lv">★★☆</span><br>不查表，求 $\cos36^\circ-\cos72^\circ$。</div>
+  <div class="sol">
+    <span class="step fragment">和差化積：$\cos36^\circ-\cos72^\circ=-2\sin54^\circ\sin(-18^\circ)=2\cos36^\circ\sin18^\circ$</span>
+    <span class="step fragment">乘 $\cos18^\circ$：$2\sin18^\circ\cos18^\circ\cos36^\circ=\sin36^\circ\cos36^\circ=\frac12\sin72^\circ=\frac12\cos18^\circ$</span>
+    <span class="step fragment">⇒ $2\cos36^\circ\sin18^\circ=\frac12$</span>
+    <span class="step fragment">答：<span class="ans">$\frac12$</span>（用競賽 9 的值驗算：$\frac{\sqrt5+1}{4}-\frac{\sqrt5-1}{4}=\frac12$ ✔）</span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">競賽 11</span>換元解方程</h2>
+  <div class="q"><span class="tag k">競賽</span><span class="lv">★★☆</span><br>解 $\sin x+\cos x=1+\sin2x$，$0\le x\lt2\pi$。</div>
+  <div class="tip fragment">令 $t=\sin x+\cos x$，則 $\sin2x=t^2-1$。</div>
+  <div class="sol">
+    <span class="step fragment">$t=1+t^2-1=t^2$ ⇒ $t=0$ 或 $t=1$</span>
+    <span class="step fragment">$t=\sqrt2\sin(x+\frac\pi4)=0$ ⇒ $x+\frac\pi4=\pi,2\pi$ ⇒ $x=\frac{3\pi}4,\frac{7\pi}{4}$</span>
+    <span class="step fragment">$\sqrt2\sin(x+\frac\pi4)=1$ ⇒ $x+\frac\pi4=\frac\pi4,\frac{3\pi}4$ ⇒ $x=0,\frac\pi2$</span>
+    <span class="step fragment">答：<span class="ans">$x=0,\ \frac\pi2,\ \frac{3\pi}4,\ \frac{7\pi}4$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">競賽 12</span>乘積的最大最小</h2>
+  <div class="q"><span class="tag k">競賽</span><span class="lv">★★☆</span><br>求 $f(x)=(\sin x+1)(\cos x+1)$ 的最大值與最小值。</div>
+  <div class="sol">
+    <span class="step fragment">展開：$f=\sin x\cos x+\sin x+\cos x+1$。令 $t=\sin x+\cos x\in[-\sqrt2,\sqrt2]$，$\sin x\cos x=\frac{t^2-1}{2}$</span>
+    <span class="step fragment">$f=\frac{t^2-1}2+t+1=\frac{(t+1)^2}{2}$</span>
+    <span class="step fragment">$t=-1$ 時最小 0；$t=\sqrt2$ 時最大 $\frac{(\sqrt2+1)^2}{2}=\frac{3+2\sqrt2}{2}$</span>
+    <span class="step fragment">答：<span class="ans">最大 $\frac{3+2\sqrt2}{2}$，最小 0</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">競賽 13</span>π/7 的 sin 連乘</h2>
+  <div class="q"><span class="tag k">競賽</span><span class="lv">★★★★</span><br>求 $\sin\frac{\pi}{7}\sin\frac{2\pi}{7}\sin\frac{3\pi}{7}$。</div>
+  <div class="tip fragment">用練習 8-5 的想法：$\prod_{k=1}^{n-1}(1-\omega^k)=n$，而 $|1-\omega^k|=2\sin\frac{k\pi}{n}$。</div>
+  <div class="sol">
+    <span class="step fragment">$|1-(\cos\theta+i\sin\theta)|^2=2-2\cos\theta=4\sin^2\frac\theta2$ ⇒ $|1-\omega^k|=2\sin\frac{k\pi}{7}$</span>
+    <span class="step fragment">取絕對值：$\prod_{k=1}^{6}2\sin\frac{k\pi}7=7$ ⇒ $\prod_{k=1}^{6}\sin\frac{k\pi}{7}=\frac{7}{64}$</span>
+    <span class="step fragment">$\sin\frac{4\pi}7=\sin\frac{3\pi}7$ 等（互補），所以 $\left(\sin\frac\pi7\sin\frac{2\pi}7\sin\frac{3\pi}7\right)^2=\frac7{64}$</span>
+    <span class="step fragment">答：<span class="ans">$\frac{\sqrt7}{8}$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">競賽 14</span>tan² 的和</h2>
+  <div class="q"><span class="tag k">競賽</span><span class="lv">★★★★</span><br>求 $\tan^2\frac{\pi}{7}+\tan^2\frac{2\pi}{7}+\tan^2\frac{3\pi}{7}$。</div>
+  <div class="tip fragment">$\theta=\frac{k\pi}{7}$ 滿足 $\tan7\theta=0$；用棣美弗展開 $(1+it)^7$ 的虛部。</div>
+  <div class="sol">
+    <span class="step fragment">$(\cos\theta+i\sin\theta)^7=\cos^7\theta(1+it)^7$，$t=\tan\theta$。$\sin7\theta=0$ ⇒ 虛部 $=0$：</span>
+    <span class="step fragment">$7t-35t^3+21t^5-t^7=0$ ⇒ $t\ne0$ 時 $t^6-21t^4+35t^2-7=0$</span>
+    <span class="step fragment">令 $u=t^2$：$u^3-21u^2+35u-7=0$ 的三根正是 $\tan^2\frac{\pi}{7},\tan^2\frac{2\pi}{7},\tan^2\frac{3\pi}{7}$（三者相異）</span>
+    <span class="step fragment">根與係數：答 <span class="ans">21</span>　（附贈：三根乘積 7 ⇒ $\tan\frac\pi7\tan\frac{2\pi}7\tan\frac{3\pi}7=\sqrt7$）</span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">競賽 15</span>4、5、6 的秘密</h2>
+  <div class="q"><span class="tag k">競賽</span><span class="lv">★★☆</span><br>三角形三邊為 4、5、6，證明最大角是最小角的 2 倍。</div>
+  <div class="sol">
+    <span class="step fragment">最小角 A 對邊 4：$\cos A=\frac{25+36-16}{60}=\frac34$</span>
+    <span class="step fragment">最大角 C 對邊 6：$\cos C=\frac{16+25-36}{40}=\frac18$</span>
+    <span class="step fragment">$\cos2A=2\cdot\frac{9}{16}-1=\frac18=\cos C$</span>
+    <span class="step fragment">A 為銳角 ⇒ $2A\in(0,\pi)$，C 也在 $(0,\pi)$，cos 在此一對一 ⇒ <span class="ans">$C=2A$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">競賽 16</span>望遠鏡求和</h2>
+  <div class="q"><span class="tag k">競賽</span><span class="lv">★★★</span><br>求 $\displaystyle\sum_{k=1}^{89}\frac{1}{\sin k^\circ\,\sin(k+1)^\circ}$，答案以 $\sin1^\circ$、$\cos1^\circ$ 表示。</div>
+  <div class="tip fragment">$\cot x-\cot y=\dfrac{\sin(y-x)}{\sin x\sin y}$。</div>
+  <div class="sol">
+    <span class="step fragment">取 $x=k^\circ,\ y=(k+1)^\circ$：$\dfrac{1}{\sin k^\circ\sin(k+1)^\circ}=\dfrac{\cot k^\circ-\cot(k+1)^\circ}{\sin1^\circ}$</span>
+    <span class="step fragment">相加後中間全部消掉：$\dfrac{\cot1^\circ-\cot90^\circ}{\sin1^\circ}=\dfrac{\cot1^\circ}{\sin1^\circ}$</span>
+    <span class="step fragment">答：<span class="ans">$\dfrac{\cos1^\circ}{\sin^21^\circ}$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">競賽 17</span>分式的最大值（斜率觀點）</h2>
+  <div class="q"><span class="tag k">競賽</span><span class="lv">★★★</span><br>求 $y=\dfrac{\sin x}{2+\cos x}$ 的最大值與最小值。</div>
+  <div class="sol">
+    <span class="step fragment"><b>代數：</b>$y(2+\cos x)=\sin x$ ⇒ $\sin x-y\cos x=2y$ ⇒ 疊合 $\sqrt{1+y^2}\sin(x-\varphi)=2y$</span>
+    <span class="step fragment">有解 ⇔ $|2y|\le\sqrt{1+y^2}$ ⇔ $3y^2\le1$ ⇔ $-\frac{\sqrt3}{3}\le y\le\frac{\sqrt3}{3}$</span>
+    <span class="step fragment"><b>幾何：</b>y 是點 $(\cos x,\sin x)$ 與 $(-2,0)$ 連線的斜率，從 $(-2,0)$ 對單位圓作切線，切線斜率 $\pm\tan30^\circ$</span>
+    <span class="step fragment">答：<span class="ans">最大 $\frac{\sqrt3}{3}$，最小 $-\frac{\sqrt3}{3}$</span></span>
+  </div>
+</section>
+</section>

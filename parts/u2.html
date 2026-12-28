@@ -1,0 +1,222 @@
+
+<!-- ================= 單元 2 廣義角與單位圓 ================= -->
+<section>
+<section class="cover" id="u2">
+  <div class="num">02</div>
+  <div class="ttl">廣義角與單位圓</div>
+  <div class="goal">學完你會：<br><b>① 角度可以超過 90°、超過 360°、甚至是負的</b><br><b>② 用座標定義三角函數，判斷各象限正負</b><br><b>③ 用「參考角」把任何角化成銳角來算</b></div>
+</section>
+
+<section>
+  <h2><span class="u">2-1</span>標準位置角、同界角</h2>
+  <div class="cols">
+    <div>
+      <p><b>標準位置</b>：頂點放原點，<b>始邊</b>放在 x 軸正向。</p>
+      <p>終邊<b>逆時針</b>轉 → 正角；<b>順時針</b>轉 → 負角。</p>
+      <p class="fragment">轉一圈 = 360°，終邊回到原位。所以</p>
+      <div class="box gold fragment">$\theta$ 與 $\theta+360^\circ\times k$（k 為整數）終邊相同，稱為<b>同界角</b></div>
+      <p class="fragment">例：30°、390°、−330°、750° 都是同界角。</p>
+    </div>
+    <div>
+      <h3 class="fragment">怎麼找「最小正同界角」？</h3>
+      <p class="fragment">一直加或減 360°，直到落在 $0^\circ\le\theta\lt360^\circ$：</p>
+      <p class="fragment">$1000^\circ-360^\circ\times2=280^\circ$</p>
+      <p class="fragment">$-500^\circ+360^\circ\times2=220^\circ$</p>
+      <div class="why fragment">同界角的終邊一樣 → 三角函數值<b>完全一樣</b>。所以先化成 0°～360° 再算。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">2-2</span>廣義角三角函數的定義</h2>
+  <div class="cols">
+    <div>
+      <p>θ 的終邊上任取一點 $P(x,y)$，$r=\overline{OP}=\sqrt{x^2+y^2}\gt0$</p>
+      <div class="box gold">
+        $$\sin\theta=\frac{y}{r},\quad\cos\theta=\frac{x}{r},\quad\tan\theta=\frac{y}{x}$$
+        $$\cot\theta=\frac{x}{y},\quad\sec\theta=\frac{r}{x},\quad\csc\theta=\frac{r}{y}$$
+      </div>
+      <p class="fragment">θ 是銳角時，x 是鄰邊、y 是對邊、r 是斜邊 → 和單元 1 <b>一模一樣</b>，只是現在 x、y 可以是負的。</p>
+    </div>
+    <div>
+      <h3 class="fragment">取 r = 1（單位圓）最方便</h3>
+      <div class="box blue fragment">單位圓上的點 $P=(\cos\theta,\ \sin\theta)$<br><span class="sm">x 座標就是 cos，y 座標就是 sin！</span></div>
+      <div class="warn fragment">x = 0（終邊在 y 軸）時 tan、sec 不存在；y = 0 時 cot、csc 不存在。</div>
+      <p class="fragment sm">前面的倒數、商數、平方關係<b>全部仍然成立</b>（因為 $x^2+y^2=r^2$）。</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">2-3</span>互動：單位圓</h2>
+  <div data-w="ucircle"></div>
+</section>
+
+<section>
+  <h2><span class="u">2-4</span>各象限的正負號</h2>
+  <div class="cols">
+    <div class="center">
+      <svg viewBox="0 0 300 300" width="330">
+        <line x1="10" y1="150" x2="290" y2="150" stroke="#9ca3af" stroke-width="2"/><line x1="150" y1="10" x2="150" y2="290" stroke="#9ca3af" stroke-width="2"/>
+        <text x="215" y="80" font-size="24" text-anchor="middle" font-weight="800">一 全正</text>
+        <text x="85" y="80" font-size="24" text-anchor="middle" font-weight="800" fill="#2563eb">二 sin 正</text>
+        <text x="85" y="225" font-size="24" text-anchor="middle" font-weight="800" fill="#059669">三 tan 正</text>
+        <text x="215" y="225" font-size="24" text-anchor="middle" font-weight="800" fill="#dc2626">四 cos 正</text>
+        <text x="215" y="110" font-size="14" text-anchor="middle">x+ y+</text><text x="85" y="110" font-size="14" text-anchor="middle">x− y+</text>
+        <text x="85" y="255" font-size="14" text-anchor="middle">x− y−</text><text x="215" y="255" font-size="14" text-anchor="middle">x+ y−</text>
+      </svg>
+    </div>
+    <div>
+      <div class="tip">「<b>一全、二正、三切、四餘</b>」<br>一：全部正　二：正弦 sin 正<br>三：正切 tan 正　四：餘弦 cos 正<br>（倒數那個跟著同號：csc 跟 sin、cot 跟 tan、sec 跟 cos）</div>
+      <div class="why fragment">sin 看 y（上正下負）；cos 看 x（右正左負）；tan = y/x，x、y 同號就是正（一、三象限）。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">2-5</span>象限角（終邊在軸上）的值</h2>
+  <table class="big" style="margin:0 auto">
+    <tr><th>θ</th><th>0°</th><th>90°</th><th>180°</th><th>270°</th><th>360°</th></tr>
+    <tr><td>點 P</td><td>(1,0)</td><td>(0,1)</td><td>(−1,0)</td><td>(0,−1)</td><td>(1,0)</td></tr>
+    <tr><td class="s">sin</td><td>0</td><td>1</td><td>0</td><td>−1</td><td>0</td></tr>
+    <tr><td class="c">cos</td><td>1</td><td>0</td><td>−1</td><td>0</td><td>1</td></tr>
+    <tr><td class="t">tan</td><td>0</td><td>不存在</td><td>0</td><td>不存在</td><td>0</td></tr>
+  </table>
+  <div class="tip fragment">不用背：在單位圓上找到那個點，<b>x 座標＝cos、y 座標＝sin</b>，直接讀出來。</div>
+  <div class="box fragment">值域：$-1\le\sin\theta\le1$，$-1\le\cos\theta\le1$，$\tan\theta$ 可以是任意實數。</div>
+</section>
+
+<section>
+  <h2><span class="u">2-6</span>參考角：把任何角變成銳角</h2>
+  <div class="cols">
+    <div>
+      <p><b>參考角</b>＝終邊與 <b>x 軸</b>所夾的銳角。</p>
+      <table>
+        <tr><th>θ 所在</th><th>參考角</th></tr>
+        <tr><td>第一象限</td><td>θ</td></tr>
+        <tr><td>第二象限</td><td>180° − θ</td></tr>
+        <tr><td>第三象限</td><td>θ − 180°</td></tr>
+        <tr><td>第四象限</td><td>360° − θ</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="box gold">三步驟求任意角三角函數值：<br>
+      ① 化成 0°～360° 的同界角<br>
+      ② 找參考角 → 算出「大小」<br>
+      ③ 依象限決定「正負號」</div>
+      <h3 class="fragment">例：$\cos 240^\circ$</h3>
+      <p class="fragment">240° 在第三象限，參考角 60°，cos 在第三象限為負</p>
+      <p class="fragment">$\cos240^\circ=-\cos60^\circ=-\dfrac12$</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">2-7</span>化簡公式（誘導公式）總整理</h2>
+  <div class="cols">
+    <div class="box">
+      <h3>負角（對稱 x 軸）</h3>
+      $\sin(-\theta)=-\sin\theta$<br>$\cos(-\theta)=\cos\theta$<br>$\tan(-\theta)=-\tan\theta$
+      <h3>180° ± θ</h3>
+      $\sin(180^\circ-\theta)=\sin\theta$，$\cos(180^\circ-\theta)=-\cos\theta$<br>
+      $\sin(180^\circ+\theta)=-\sin\theta$，$\cos(180^\circ+\theta)=-\cos\theta$<br>
+      $\tan(180^\circ\pm\theta)=\pm\tan\theta$
+      <h3>360° − θ</h3>
+      同負角：$\sin(360^\circ-\theta)=-\sin\theta$，$\cos(360^\circ-\theta)=\cos\theta$
+    </div>
+    <div>
+      <div class="box">
+      <h3>90° ± θ、270° ± θ（名稱要換）</h3>
+      $\sin(90^\circ+\theta)=\cos\theta$，$\cos(90^\circ+\theta)=-\sin\theta$<br>
+      $\tan(90^\circ+\theta)=-\cot\theta$<br>
+      $\sin(270^\circ-\theta)=-\cos\theta$，$\cos(270^\circ-\theta)=-\sin\theta$
+      </div>
+      <div class="tip fragment">「<b>奇變偶不變，符號看象限</b>」<br>90° 的<b>奇數</b>倍（90°、270°）→ sin↔cos、tan↔cot <b>名稱互換</b>；<b>偶數</b>倍（180°、360°）→ 名稱不變。<br>符號：把 θ 當成銳角，看原式落在哪個象限，用原函數判斷正負。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">例題</span>口訣怎麼用？</h2>
+  <div class="q"><span class="tag e">例題</span>化簡 $\cos(270^\circ+\theta)$。</div>
+  <div class="sol">
+    <span class="step fragment">270° = 90°×3，<b>奇數</b>倍 → cos 變成 <b>sin</b></span>
+    <span class="step fragment">把 θ 當銳角：270° + θ 在<b>第四象限</b>，原函數 cos 在第四象限為 <b>正</b></span>
+    <span class="step fragment">所以 $\cos(270^\circ+\theta)=+\sin\theta$　<span class="ans">$\sin\theta$</span></span>
+  </div>
+  <div class="q fragment"><span class="tag e">例題</span>$\sin 330^\circ$、$\tan(-135^\circ)$、$\cos 510^\circ$</div>
+  <div class="sol">
+    <span class="step fragment">$\sin330^\circ=\sin(360^\circ-30^\circ)=-\sin30^\circ=-\frac12$</span>
+    <span class="step fragment">$\tan(-135^\circ)=-\tan135^\circ=-(-\tan45^\circ)=1$</span>
+    <span class="step fragment">$\cos510^\circ=\cos150^\circ=-\cos30^\circ=-\frac{\sqrt3}{2}$</span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 2-1</span>求值</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★☆☆</span><br>求 $\sin150^\circ$、$\cos225^\circ$、$\tan300^\circ$、$\sin(-120^\circ)$、$\cos780^\circ$。</div>
+  <div class="sol">
+    <span class="step fragment">$\sin150^\circ=\sin30^\circ=\frac12$（第二象限 sin 正）</span>
+    <span class="step fragment">$\cos225^\circ=-\cos45^\circ=-\frac{\sqrt2}{2}$（第三象限 cos 負）</span>
+    <span class="step fragment">$\tan300^\circ=-\tan60^\circ=-\sqrt3$（第四象限 tan 負）</span>
+    <span class="step fragment">$\sin(-120^\circ)=-\sin120^\circ=-\frac{\sqrt3}{2}$</span>
+    <span class="step fragment">$\cos780^\circ=\cos(780^\circ-720^\circ)=\cos60^\circ=\frac12$</span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 2-2</span>終邊上一點</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★☆☆</span><br>點 $P(-3,4)$ 在標準位置角 θ 的終邊上，求 $\sin\theta,\cos\theta,\tan\theta$。</div>
+  <div class="sol">
+    <span class="step fragment">$r=\sqrt{(-3)^2+4^2}=5$</span>
+    <span class="step fragment">$\sin\theta=\frac{y}{r}=\frac45$，$\cos\theta=\frac{x}{r}=-\frac35$，$\tan\theta=\frac{y}{x}=-\frac43$</span>
+    <span class="step fragment">答：<span class="ans">$\frac45,\ -\frac35,\ -\frac43$</span></span>
+  </div>
+  <div class="warn fragment">r 永遠是正的；正負號由 x、y 自己帶。</div>
+</section>
+
+<section>
+  <h2><span class="u">練習 2-3</span>給 sin 與條件，判斷象限</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>已知 $\sin\theta=\frac35$ 且 $\tan\theta\lt0$，求 $\cos\theta$、$\tan\theta$。</div>
+  <div class="sol">
+    <span class="step fragment">sin 正 → 第一或第二象限；tan 負 → 第二或第四象限 ⇒ <b>第二象限</b></span>
+    <span class="step fragment">$\cos^2\theta=1-\frac{9}{25}=\frac{16}{25}$，第二象限 cos 負 ⇒ $\cos\theta=-\frac45$</span>
+    <span class="step fragment">$\tan\theta=\frac{3/5}{-4/5}=-\frac34$</span>
+    <span class="step fragment">答：<span class="ans">$\cos\theta=-\frac45,\ \tan\theta=-\frac34$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 2-4</span>誘導公式綜合化簡</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>化簡 $\dfrac{\sin(180^\circ-\theta)\cos(90^\circ+\theta)\tan(180^\circ+\theta)}{\cos(-\theta)\sin(360^\circ-\theta)\tan(90^\circ-\theta)}$</div>
+  <div class="sol">
+    <span class="step fragment">分子：$\sin\theta\cdot(-\sin\theta)\cdot\tan\theta=-\sin^2\theta\tan\theta$</span>
+    <span class="step fragment">分母：$\cos\theta\cdot(-\sin\theta)\cdot\cot\theta=-\sin\theta\cos\theta\cdot\frac{\cos\theta}{\sin\theta}=-\cos^2\theta$</span>
+    <span class="step fragment">相除：$\dfrac{\sin^2\theta\tan\theta}{\cos^2\theta}=\tan^2\theta\cdot\tan\theta$</span>
+    <span class="step fragment">答：<span class="ans">$\tan^3\theta$</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 2-5</span>比大小</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>設 $a=\sin160^\circ,\ b=\cos160^\circ,\ c=\tan160^\circ$，下列何者正確？<br>
+  <div class="opts"><span>(1) $a\gt b\gt c$</span><span>(2) $a\gt c\gt b$</span><span>(3) $c\gt a\gt b$</span><span>(4) $b\gt c\gt a$</span><span>(5) $c\gt b\gt a$</span></div></div>
+  <div class="sol">
+    <span class="step fragment">參考角 20°：$a=\sin20^\circ\approx0.34\gt0$</span>
+    <span class="step fragment">$b=-\cos20^\circ\approx-0.94$，$c=-\tan20^\circ\approx-0.36$</span>
+    <span class="step fragment">不用計算機：a 正、b c 負，a 最大；$\tan20^\circ\lt\tan30^\circ\approx0.58$，$\cos20^\circ\gt\cos30^\circ\approx0.87$ ⇒ $|c|\lt|b|$ ⇒ $c\gt b$</span>
+    <span class="step fragment">答：<span class="ans">(2) a &gt; c &gt; b</span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="u">練習 2-6</span>一長串 sin 相加</h2>
+  <div class="q"><span class="tag g">學測題型</span><span class="lv">★★☆</span><br>求 $\sin10^\circ+\sin20^\circ+\sin30^\circ+\cdots+\sin350^\circ$。</div>
+  <div class="sol">
+    <span class="step fragment">$\sin(360^\circ-\theta)=-\sin\theta$，所以 $\sin10^\circ+\sin350^\circ=0$、$\sin20^\circ+\sin340^\circ=0$ …</span>
+    <span class="step fragment">10°～170° 和 190°～350° 兩兩抵消，剩下 $\sin180^\circ=0$</span>
+    <span class="step fragment">答：<span class="ans">0</span></span>
+  </div>
+  <div class="tip fragment">在單位圓上看：這些點上下對稱，y 座標（sin）正負抵消。</div>
+</section>
+</section>
